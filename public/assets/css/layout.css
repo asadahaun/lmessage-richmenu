@@ -6,8 +6,9 @@
   /* ---------- 全体の枠 ---------- */
   .l-app {
     display: grid;
+    /* 今の管理画面と同じく、サイドメニューは上端から下端まで。上部バーはその右から始まる（ログ #50） */
     grid-template:
-      "topbar topbar" var(--topbar-h)
+      "sidebar topbar" var(--topbar-h)
       "sidebar main" 1fr
       / var(--sidebar-track) minmax(0, 1fr);
     min-width: var(--layout-min-width); /* これより狭いと横スクロール */
@@ -33,12 +34,6 @@
     background: var(--color-white);
   }
 
-  /* 既存の管理画面と同じく、文字ではなくロゴ画像を置く（ログ #48）。幅は縦横比から決まる */
-  .l-topbar__brand {
-    width: auto;
-    height: var(--brand-logo-h);
-  }
-
   .l-topbar__account {
     display: flex;
     justify-content: space-between;
@@ -49,6 +44,21 @@
     border: var(--border-w) solid var(--color-border);
     border-radius: var(--radius-md);
     background: var(--color-white);
+  }
+
+  /* アカウント名の右の、友だち追加の QR コード（丸いボタン） */
+  .l-topbar__qr {
+    display: grid;
+    place-items: center;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
   }
 
   .l-topbar__actions {
@@ -90,11 +100,11 @@
   .l-sidebar {
     grid-area: sidebar;
     position: sticky;
-    top: var(--topbar-h);
-    z-index: 1;
+    top: 0;
+    z-index: 3; /* 1280px未満で重ねて開いたとき、上部バーより上に出す */
     display: grid;
-    grid-template-rows: minmax(0, 1fr) auto; /* メニューだけがスクロールし、開閉ボタンは下端に残る */
-    height: calc(100dvh - var(--topbar-h));
+    grid-template-rows: var(--topbar-h) minmax(0, 1fr) auto; /* ロゴ／メニュー（ここだけスクロール）／開閉ボタン */
+    height: 100dvh;
     border-right: var(--border-w) solid var(--color-border);
     background: var(--color-white);
 
@@ -105,6 +115,22 @@
         box-shadow: var(--shadow-modal);
       }
     }
+  }
+
+  /* ロゴ（上部バーと同じ高さ）。幅は縦横比から決まる（ログ #48） */
+  .l-sidebar__brand {
+    display: grid;
+    place-items: center;
+  }
+
+  .l-sidebar__logo,
+  .l-sidebar__mark {
+    width: auto;
+    height: var(--brand-logo-h);
+  }
+
+  .l-sidebar__mark {
+    display: none;
   }
 
   .l-sidebar__nav {
@@ -211,8 +237,12 @@
     clip-path: inset(50%);
   }
 
-  .l-app[data-sidebar="collapsed"] :is(.l-sidebar__fav, .l-sidebar__more) {
+  .l-app[data-sidebar="collapsed"] :is(.l-sidebar__fav, .l-sidebar__more, .l-sidebar__logo) {
     display: none;
+  }
+
+  .l-app[data-sidebar="collapsed"] .l-sidebar__mark {
+    display: block;
   }
 
   /* 折りたたみ時はアイコンだけになるので、64pxの列の中央に置く */
@@ -229,8 +259,12 @@
       clip-path: inset(50%);
     }
 
-    .l-app:not([data-sidebar="open"]) :is(.l-sidebar__fav, .l-sidebar__more) {
+    .l-app:not([data-sidebar="open"]) :is(.l-sidebar__fav, .l-sidebar__more, .l-sidebar__logo) {
       display: none;
+    }
+
+    .l-app:not([data-sidebar="open"]) .l-sidebar__mark {
+      display: block;
     }
 
     .l-app:not([data-sidebar="open"]) .l-sidebar__link {
