@@ -19,7 +19,8 @@
 | AIへの指示と判断の経緯（主要プロンプト・意思決定ログ） | [docs/process/](docs/process/) |
 | 仕様 | [docs/04_spec-screens.md](docs/04_spec-screens.md) |
 | デザイン仕様（色・文字・余白） | [docs/05_design-system.md](docs/05_design-system.md) |
-| 作業の流れ | コミット履歴 |
+| 区切りごとの要約（決めたこと、確認したこと、スクリーンショット） | [Pull requests（マージ済み）](https://github.com/asadahaun/lmessage-richmenu/pulls?q=is%3Apr+is%3Amerged+sort%3Acreated-asc) |
+| 作業の流れ | [コミット履歴](https://github.com/asadahaun/lmessage-richmenu/commits/main)（「Merge pull request #N」が区切り） |
 
 AIとの会話は全文ではなく、判断に関わる部分を `docs/process/prompts.md`（主要な指示）と `docs/process/decision-log.md`（採用・却下の判断）に整理して載せています。
 

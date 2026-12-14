@@ -7,6 +7,8 @@
 | 何を決めたか、AIの案をどう採用・却下したか | [decision-log.md](decision-log.md) |
 | 方向を決めた主要なプロンプトと、その意図 | [prompts.md](prompts.md) |
 | 実装（Claude Code）のセッションごとの指示・結果・直したところ | [sessions/](sessions/) |
+| 区切りごとの要約（要件の整理、決めたこと、確認したこと、スクリーンショット） | [Pull requests（マージ済み）](https://github.com/asadahaun/lmessage-richmenu/pulls?q=is%3Apr+is%3Amerged+sort%3Acreated-asc) |
+| 作業の流れ | [コミット履歴](https://github.com/asadahaun/lmessage-richmenu/commits/main)。「Merge pull request #N」が区切りで、その下に意図ごとのコミットが並ぶ |
 | 仕様が固まっていく過程（ワイヤーの版） | `docs/wireframe/` とコミット履歴 |
 
 ## 会話ログの扱い
