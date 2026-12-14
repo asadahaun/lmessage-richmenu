@@ -8,6 +8,7 @@ import { initAreaScreen } from './screens/s4-area.js';
 import { initSettingsScreen } from './screens/s5-settings.js';
 import { initConfirmDialog } from './screens/s6-confirm.js';
 import { initListScreen } from './screens/s7-list.js';
+import { initUploadScreen } from './screens/e0-upload.js';
 import { initGoToUnset } from './publish.js';
 
 // screen：表示する <section>、step：左のステップ表示の現在地（編集画面以外は null）、dialog：上に開くモーダル
@@ -20,7 +21,7 @@ const ROUTES = {
   s6: { screen: 's5', step: 3, dialog: 's6' },
   s7: { screen: 's7', step: null },
   e0: { screen: 'e0', step: 1 },
-  e1: { screen: 'e1', step: 1 },
+  e1: { screen: 'e0', step: 1 }, // E0 の画面にエラーの通知を出した状態（ログ #46）
 };
 const DEFAULT_ROUTE = 's1';
 const APP_TITLE = 'リッチメニュー 編集 | L Message 改善案プロトタイプ';
@@ -140,6 +141,7 @@ initAreaScreen();
 initSettingsScreen();
 initConfirmDialog();
 initListScreen();
+initUploadScreen();
 initGoToUnset();
 render({ moveFocus: false });
 initSidebar();

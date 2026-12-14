@@ -867,4 +867,126 @@
       font-weight: var(--font-weight-medium);
     }
   }
+
+  /* ---------- E0・E1 画像をアップロード ---------- */
+  .p-upload-preview {
+    display: grid;
+    place-items: center;
+  }
+
+  .p-upload-preview__empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-1);
+    color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-upload-preview__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* 既存の画面と同じく、ドロップ領域とヒントは広い画面でも横に伸ばしすぎない（docs/05 の8章） */
+  .p-upload {
+    max-width: var(--form-max-w);
+    word-break: auto-phrase; /* 「作れ／ます」「くだ／さい」のように語の途中で折り返さない */
+  }
+
+  .p-upload__lead {
+    font-weight: var(--font-weight-medium);
+    text-align: center;
+  }
+
+  /* 既存の点線のドロップ領域。全体がファイルを選ぶボタンで、ドラッグ＆ドロップも受ける */
+  .p-upload__drop {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-1);
+    padding: var(--space-6) var(--space-4);
+    border: var(--border-w) dashed var(--color-text-disabled);
+    border-radius: var(--radius-md);
+    text-align: center;
+    cursor: pointer;
+
+    &:hover,
+    &[data-dragging] {
+      border-color: var(--color-main);
+      background: var(--color-main-weak);
+    }
+  }
+
+  .p-upload__drop-icon {
+    color: var(--color-text-sub);
+  }
+
+  .p-upload__drop-link {
+    color: var(--color-link-strong);
+    text-decoration: underline;
+  }
+
+  .p-upload__drop-note {
+    color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  /* E1 の通知は、操作ボタンを文の下に並べる（ワイヤーのとおり） */
+  .p-upload__error {
+    align-items: start;
+  }
+
+  .p-upload__error-body {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .p-upload__error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-start: var(--space-2);
+  }
+
+  .p-upload__hint {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: var(--border-w) solid var(--color-main);
+    border-radius: var(--radius-md);
+  }
+
+  .p-upload__hint-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-main-strong);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* 2つのサイズを、実際の縦横比の箱で見せる */
+  .p-upload__sizes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 160px));
+    align-items: end;
+    gap: var(--space-4);
+  }
+
+  .p-upload__size {
+    display: grid;
+    gap: var(--space-1);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-upload__size-box {
+    aspect-ratio: 2500 / 1686;
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-section);
+
+    &[data-size="small"] {
+      aspect-ratio: 2500 / 843;
+    }
+  }
 }
