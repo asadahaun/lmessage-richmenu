@@ -66,7 +66,20 @@
   .p-workspace__preview {
     position: sticky;
     top: calc(var(--topbar-h) + var(--space-4));
-    margin: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  /* プレビューの下の説明（S2 は編集中の部品、S4 は選び方） */
+  .p-workspace__caption {
+    word-break: auto-phrase; /* 「選びま／す。」のように文の切れ端だけが次の行に落ちないように */
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    color: var(--color-text-sub);
+  }
+
+  .p-workspace__current {
+    color: var(--color-text);
+    font-weight: var(--font-weight-medium);
   }
 
   .p-workspace__panel {
@@ -267,22 +280,10 @@
     }
   }
 
-  /* 編集中の部品：緑の枠と名前のラベル（色だけで示さない） */
+  /* 選んでいる部品・エリア：緑の枠。名前はプレビューの下に文字で出す（色だけで示さない。ログ #38） */
   :is(.p-menu[data-selected], .p-menu__area[data-selected]) {
-    position: relative;
     outline: var(--border-w-strong) solid var(--color-main);
     outline-offset: calc(var(--border-w-strong) * -1);
-
-    &::after {
-      content: attr(data-part-name);
-      position: absolute;
-      inset: 0 auto auto 0;
-      padding: 0 var(--space-1);
-      border-radius: 0 0 var(--radius-sm) 0;
-      background: var(--color-main-strong);
-      color: var(--color-white);
-      font: var(--font-weight-medium) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
-    }
   }
 
   /* ---------- S2 文字・色・ロゴを編集 ---------- */

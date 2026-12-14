@@ -94,6 +94,11 @@ export function initEditScreen() {
     renderMenu(preview, menu, { selected: selectedPart });
     screen.querySelector('[data-template-name]').textContent = LAYOUT_NAMES[menu.layout];
 
+    // 編集中の部品の名前はプレビューの下に出す（枠の中にラベルを置くと、小さいボタンではアイコンに重なるため）
+    const selectedArea = selectedPart === 'bg' ? null : menu.areas[selectedPart];
+    const quoted = selectedArea?.kind === 'button' && selectedArea.label ? `「${selectedArea.label}」` : '';
+    screen.querySelector('[data-selected-name]').textContent = `${partName(menu, selectedPart)}${quoted}`;
+
     // 部品のチップ（テンプレートが変わったときだけ作り直す）
     if (renderedChipsFor !== menu) {
       const parts = [...menu.areas.keys()];
