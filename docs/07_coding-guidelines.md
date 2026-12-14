@@ -197,6 +197,17 @@ public/
 - まだ押せないリンク（完了していないステップなど）は `href` を外します。`a:not([href])` はリンクの見た目にしません（base.css）。
 - JSは ES Modules（`<script type="module">`）にし、状態は `state.js` の1つのオブジェクトにまとめます。画面は状態を読んで、属性とテキストだけを書き換えます。
 
+### JS の書き方
+
+| 決まり | 理由 |
+|---|---|
+| `var` は使わない。変数は `const` を基本にし、値を入れ直すときだけ `let` | `var` は `{ }` の外に漏れ、同じ名前で宣言し直せてしまう。`const` なら「この値は変わらない」と読んだ人に伝わる |
+| 比較は `===` / `!==` | `==` は型を変換して比べるため、`0 == ''` が `true` になるなどの思わぬ一致が起きる |
+| HTML を文字列で組み立てない（`innerHTML`、`insertAdjacentHTML`、`document.write` を使わない） | HTML に最初から書いた要素の `hidden`・属性・`textContent` を書き換える。HTML を開けば画面の構造が読め、文字列から HTML を作るときの事故（タグの混入）も起きない |
+| `eval`、HTML の `onclick="…"` などのイベント属性を使わない | 処理は JS ファイルの `addEventListener` にまとめる |
+| ES Modules（`import` / `export`）で書き、グローバル変数を作らない | ファイル同士の依存が `import` 文で読める |
+| 名前つきの処理は `function` 宣言、その場で渡す短い処理はアロー関数（`() =>`） | 関数の一覧が読みやすく、イベントの処理は短く書ける |
+
 ## 8. 進め方（セッションの分け方）
 
 1回のセッションで扱うのは、1つの画面か1つの部品群だけです（CLAUDE.md）。`sessions/01_kickoff.md` の指示は4つの作業を1回でやる内容なので、2回に分けます。
@@ -214,8 +225,12 @@ public/
 | 08 | 提案ドキュメント（public/index.html） | スマホ幅でも読める |
 | 09 | Cloudflare Pages に公開 | 06 のチェックリスト |
 
-各セッションの最後に、インラインスタイルが無いことを確かめます。
+各セッションの最後に、インラインスタイルと、JS の古い書き方が無いことを確かめます。
 
 ```bash
 grep -rn 'style="\|\.style\.\|setProperty\|!important' public/
+grep -rnE '(^|[^[:alnum:]_$])var[[:space:]]+[[:alpha:]_$]' public/assets/js/   # var 宣言（CSS の var(--…) は拾わない）
+grep -rnE '[^=!]==[^=]|!=[^=]|innerHTML|insertAdjacentHTML|document\.write|eval\(| on[a-z]+="' public/
 ```
+
+どれも0件（終了コード1）であることを確かめます。
