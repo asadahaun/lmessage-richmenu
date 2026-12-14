@@ -204,12 +204,15 @@
               <a class="c-segment__item" href="#e0">画像をアップロード</a>
             </nav>
             <div class="p-workspace">
-              <figure class="c-phone p-workspace__preview">
-                <figcaption class="c-phone__label">プレビュー</figcaption>
-                <div></div>
-                <div class="c-phone__menu p-menu p-menu--editable" data-preview-menu><div class="p-menu__grid"></div></div>
-                <div class="c-phone__bar">◀ お問合せ ／ メニュー ▲</div>
-              </figure>
+              <div class="p-workspace__preview">
+                <figure class="c-phone">
+                  <figcaption class="c-phone__label">プレビュー</figcaption>
+                  <div></div>
+                  <div class="c-phone__menu p-menu p-menu--editable" data-preview-menu><div class="p-menu__grid"></div></div>
+                  <div class="c-phone__bar">◀ お問合せ ／ メニュー ▲</div>
+                </figure>
+                <p class="p-workspace__caption">編集中：<span class="p-workspace__current" data-selected-name></span></p>
+              </div>
               <div class="p-workspace__panel">
                 <div class="p-edit__head">
                   <h3 class="p-edit__title">テンプレート「<span data-template-name></span>」を編集中</h3>
@@ -374,7 +377,73 @@
         <!-- S4 タップエリアとアクション -->
         <section class="l-editor__card" id="screen-s4" data-screen="タップエリアとアクション" hidden aria-labelledby="s4-title">
           <h2 class="l-editor__head" id="s4-title" tabindex="-1">STEP② タップ時アクションの設定</h2>
-          <div class="l-editor__body"></div>
+          <div class="l-editor__body">
+            <div class="p-workspace">
+              <div class="p-workspace__preview">
+                <figure class="c-phone">
+                  <figcaption class="c-phone__label">プレビュー</figcaption>
+                  <div></div>
+                  <div class="c-phone__menu p-menu p-menu--taps" data-tap-menu><div class="p-menu__grid"></div></div>
+                  <div class="c-phone__bar">◀ お問合せ ／ メニュー ▲</div>
+                </figure>
+                <p class="p-workspace__caption">プレビューのエリアをクリックして選びます。<br><a class="p-template__blank" title="このプロトタイプでは用意していません">タップエリアの形を変える</a></p>
+              </div>
+              <div class="p-workspace__panel">
+                <section class="p-panel-section" aria-labelledby="s4-status-title">
+                  <h3 class="p-panel-section__title" id="s4-status-title">エリアの設定状況</h3>
+                  <ul class="p-area-status" role="list" data-area-status></ul>
+                </section>
+
+                <section class="p-action" aria-labelledby="s4-action-title">
+                  <div>
+                    <h3 class="p-action__title" id="s4-action-title">エリアタップ時のアクション</h3>
+                    <p class="p-action__note">一度保存した後に変更した場合、タップ回数詳細がリセットされます</p>
+                  </div>
+                  <div class="p-action__box">
+                    <div class="p-action__head">
+                      <h4 class="p-action__area"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg>エリア <span data-area-number></span>（<span data-area-name></span>）</h4>
+                      <a class="c-button c-button--small p-action__scheme" title="このプロトタイプでは用意していません"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#arrow-left-right"></use></svg>LINE URLスキーム</a>
+                    </div>
+                    <div class="c-tabs p-action__tabs" role="tablist" aria-label="アクションの種類" data-action-tabs>
+                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-elme" aria-controls="s4-action-panel" aria-selected="true" data-tab="elme">エルメアクション</button>
+                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-friend" aria-controls="s4-action-panel" aria-selected="false" tabindex="-1" data-tab="friend">友だちアクション</button>
+                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-switch" aria-controls="s4-action-panel" aria-selected="false" tabindex="-1" data-tab="switch">リッチメニュー切り替え</button>
+                    </div>
+                    <div class="p-action__panel" id="s4-action-panel" role="tabpanel" aria-labelledby="s4-tab-elme" data-action-panel>
+                      <ul class="p-action__tiles" role="list" data-tab-content="elme">
+                        <li><a class="p-action__tile" title="このプロトタイプでは用意していません"><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#file-text"></use></svg><span>テンプレートを<br>送信する</span></a></li>
+                        <li><a class="p-action__tile" title="このプロトタイプでは用意していません"><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#send"></use></svg><span>テキストを<br>送信する</span></a></li>
+                        <li><a class="p-action__tile" title="このプロトタイプでは用意していません"><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#clock-arrow-up"></use></svg><span>ステップ配信を<br>開始・停止する</span></a></li>
+                        <li><a class="p-action__tile" title="このプロトタイプでは用意していません"><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#tag"></use></svg><span>タグを<br>付け・外しする</span></a></li>
+                        <li><a class="p-action__tile" title="このプロトタイプでは用意していません"><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#ellipsis"></use></svg><span>全ての<br>アクションをみる</span></a></li>
+                      </ul>
+                      <p class="p-action__empty" data-tab-content="other" hidden>このプロトタイプでは、エルメアクションのタブだけを用意しています</p>
+                    </div>
+
+                    <!-- 設定済み：今のアクション -->
+                    <div class="c-notice c-notice--success p-action__current" data-action-current hidden>
+                      <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-check"></use></svg>
+                      <div>
+                        <p class="c-notice__title">設定済み：<span data-action-title></span></p>
+                        <p class="c-notice__text" data-action-detail></p>
+                      </div>
+                      <button type="button" class="c-button c-button--small" data-action-clear>設定を外す</button>
+                    </div>
+
+                    <!-- 未設定：テンプレートのおすすめ。送るテンプレートはユーザーが選ぶ（ログ #13） -->
+                    <div class="p-suggest" data-action-suggest hidden>
+                      <p class="p-suggest__title">おすすめ：テンプレートを送信（<span data-suggest-name></span>）</p>
+                      <p class="p-suggest__note">「<span data-template-name></span>」で <span data-suggest-label></span> によく使われる設定です。送るテンプレートを選ぶと設定されます。</p>
+                      <div class="p-suggest__actions">
+                        <button type="button" class="c-button c-button--small" data-suggest-apply>テンプレートを選ぶ</button>
+                        <a class="c-button c-button--small" title="このプロトタイプでは用意していません">新しく作る</a>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
           <footer class="l-editor__footer">
             <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
@@ -512,6 +581,15 @@
     <svg class="p-icon-option__icon" aria-hidden="true"><use href=""></use></svg>
     <img class="p-icon-option__img" alt="" hidden>
   </label>
+</template>
+
+<template id="tpl-area-status">
+  <li>
+    <button type="button" class="p-area-status__item" aria-pressed="false">
+      <span class="p-area-status__name"><span class="p-area-status__number"></span><span data-name></span></span>
+      <span class="p-area-status__state"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href=""></use></svg><span data-state></span></span>
+    </button>
+  </li>
 </template>
 
 <template id="tpl-part-chip">

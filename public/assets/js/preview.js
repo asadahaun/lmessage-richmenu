@@ -1,20 +1,18 @@
 // メニュー画像の描画。スマホプレビューとテンプレートのサムネイルで同じものを使う。
 // HTML を文字列で組み立てず、index.html の <template> を複製して、属性と textContent だけを書き換える（docs/07）。
 // 大きさは CSS のコンテナ単位（cqi）で決まるので、置く場所の幅に合わせて文字もアイコンも縮む。
-import { partName } from './templates.js';
-
 export const SPRITE = '../assets/icons/sprite.svg';
 const areaTemplate = document.getElementById('tpl-menu-area');
 
 // root は <span class="p-menu"><span class="p-menu__grid"></span></span>
-// selected：S2 で編集中の部品（'bg' か areas の番号）。枠と名前のラベルで示す
-export function renderMenu(root, menu, { selected = null } = {}) {
+// selected：選んでいる部品（S2 は 'bg' か areas の番号、S4 は areas の番号）。枠で示す
+// taps：S4 のタップエリアの表示。エリアに番号と設定状況（data-number、data-status）を付ける
+export function renderMenu(root, menu, { selected = null, taps = false } = {}) {
   root.dataset.layout = menu.layout;
   root.dataset.color = menu.bg;
   root.dataset.iconStyle = menu.iconStyle ?? 'line';
   root.dataset.iconStroke = menu.iconStroke ?? 'normal';
   root.toggleAttribute('data-selected', selected === 'bg');
-  root.dataset.partName = partName(menu, 'bg');
 
   const areas = menu.areas.map((area, index) => {
     const node = areaTemplate.content.firstElementChild.cloneNode(true);
@@ -23,8 +21,11 @@ export function renderMenu(root, menu, { selected = null } = {}) {
     node.dataset.color = area.colors.bg;
     node.dataset.border = area.border ? 'on' : 'off';
     node.dataset.radius = area.radius;
-    node.dataset.partName = partName(menu, index);
     node.toggleAttribute('data-selected', selected === index);
+    if (taps) {
+      node.dataset.number = String(index + 1);
+      node.dataset.status = area.action ? 'set' : 'unset';
+    }
     node.querySelector('.p-menu__fg').dataset.color = area.colors.fg;
 
     // 自分の画像（看板のロゴ、ボタンのアイコン）があれば、アイコンの代わりに出す

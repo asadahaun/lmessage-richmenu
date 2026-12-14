@@ -1,12 +1,13 @@
 // 状態（CLAUDE.md：JSのオブジェクトで持ち、保存しない。リロードで初期状態に戻る）。
 // 画面は subscribe() で変更を受け取り、状態を読んで属性とテキストだけを書き換える。
-import { buildTemplate } from './templates.js';
+import { buildTemplate, unsetAreas } from './templates.js';
 
 const state = {
   industry: 'salon', // 業種（S1）
   layout: 'natural', // テンプレートの型（S1）
   menu: null, // 編集中のメニュー（S2 以降）。templates.js の buildTemplate() の形
   selectedPart: null, // S2 で編集中の部品：'bg' か areas の番号
+  selectedArea: null, // S4 でアクションを設定中のエリア：areas の番号
   uploads: [], // S3 でアップロードした画像 { id, url, name }
 };
 
@@ -45,5 +46,6 @@ export function ensureMenu() {
   if (menu && menu.source.industry === industry && menu.source.layout === layout) return;
 
   const next = buildTemplate(industry, layout);
-  setState({ menu: next, selectedPart: 0 });
+  // S4 は最初の未設定のエリアから始める（どこから手を付ければよいかが分かる）
+  setState({ menu: next, selectedPart: 0, selectedArea: unsetAreas(next)[0] ?? 0 });
 }

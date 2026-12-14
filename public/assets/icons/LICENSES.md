@@ -6,6 +6,7 @@
 - ライセンス：ISC。Feather 由来の一部のアイコン（check、chevron-*、database、info、search、upload、x など）は MIT。どちらも商用利用でき、著作権表示と許諾表示を残せばよい（全文は下）
 - 使い方：`sprite.svg` に必要な分だけをまとめ、`<svg><use href="…/sprite.svg#bell"></use></svg>` で呼び出す。線の太さはファイルから外し、CSS（`stroke-width`）で決めている。UIは 1.75（docs/05 の7章）、メニュー画像は細・標準・太の3段階
 - 収録しているアイコン：
+  - `arrow-left-right`
   - `bell`
   - `book-open`
   - `bot`
@@ -23,10 +24,12 @@
   - `circle-question-mark`
   - `clipboard-list`
   - `clock`
+  - `clock-arrow-up`
   - `coffee`
   - `credit-card`
   - `database`
   - `dumbbell`
+  - `ellipsis`
   - `face-slightly-smiling`
   - `file-text`
   - `flower-2`

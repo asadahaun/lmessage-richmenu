@@ -46,6 +46,9 @@ const CONTENT = {
   },
 };
 
+// 予約ページのURLはサンプル（予約用に確保されたドメイン example.com を使う）
+const RESERVE_ACTION = { type: 'url', url: 'https://example.com/reserve' };
+
 export const HAS_OWN_CONTENT = new Set(['salon', 'restaurant']);
 
 // 業種と型から、編集できるメニューを作る。
@@ -66,8 +69,13 @@ export function buildTemplate(industryId, layoutId) {
     initial: layoutId !== 'natural' && index === 0 ? 'url' : 'suggest',
   }));
 
+  // タップしたときのアクション（S4）。予約ページのエリアだけ設定済みで始まり、ほかは未設定（null）
+  for (const area of buttons) {
+    area.action = area.initial === 'url' ? { ...RESERVE_ACTION } : null;
+  }
+
   const areas = layoutId === 'natural'
-    ? [{ kind: 'head', label: content.shopName, sub: '', icon: content.headIcon, image: null, colors: { bg: 'white', fg: 'ink' }, border: false, radius: 'none', initial: 'url' }, ...buttons]
+    ? [{ kind: 'head', label: content.shopName, sub: '', icon: content.headIcon, image: null, colors: { bg: 'white', fg: 'ink' }, border: false, radius: 'none', initial: 'url', action: { ...RESERVE_ACTION } }, ...buttons]
     : buttons;
 
   const menu = {
@@ -122,4 +130,21 @@ export function partName(menu, part) {
 
 export function buttonNumber(menu, index) {
   return menu.areas.slice(0, index + 1).filter((area) => area.kind === 'button').length;
+}
+
+// S4 のエリアの名前：看板は「看板」、ボタンはメインテキスト（空なら「ボタンN」）
+export function areaName(menu, index) {
+  const area = menu.areas[index];
+  if (area.kind === 'head') return '看板';
+  return area.label || `ボタン${buttonNumber(menu, index)}`;
+}
+
+// おすすめで送るテンプレートの名前。サブテキスト（「お店の紹介」など）があればそれ、なければメインテキスト
+export function suggestedTemplate(area) {
+  return area.sub || area.label;
+}
+
+// アクションが未設定のエリアの番号の一覧（S4 の初期の選択、S5・S6 のチェックで使う）
+export function unsetAreas(menu) {
+  return [...menu.areas.keys()].filter((index) => !menu.areas[index].action);
 }
