@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>リッチメニュー作成フロー改善 ワイヤー</title>
+<meta name="claude:search" content="L Messageのリッチメニュー作成フローを改善する提案のワイヤーフレーム。改善前の画面と課題、業種別テンプレートからの画像作成、文字や色の編集、タップエリアとアクションの設定、詳細設定と保存して表示、画像サイズエラーをタブで切り替えて見られる。PC管理画面1280px幅。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--g:#08bf5a;--gw:#f4fbf2;--gs:#23814d;--ink:#222;--sub:#888;--bd:#e0e0e0;--bg2:#f8f8f8;--err:#f44336;--errw:#fdebe9;--errs:#a10000;--warn:#fea600;--warnw:#fef5e4;--link:#5799DB;--linkw:#edf4fb;--links:#004b85}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e9ebee;color:var(--ink);font:14px/22px "Noto Sans JP",sans-serif}
+.intro{background:#fff;border-bottom:1px solid var(--bd);padding:18px 32px}
+.intro h1{margin:0;font-size:24px;line-height:32px;font-weight:500}
+.intro p{margin:4px 0 0;color:var(--sub)}
+nav.tabs{display:flex;gap:6px;padding:14px 32px 0;flex-wrap:wrap}
+nav.tabs button{font:inherit;font-size:13px;border:1px solid var(--bd);border-bottom:0;background:#fff;border-radius:6px 6px 0 0;padding:8px 14px;cursor:pointer;min-height:44px}
+nav.tabs button[aria-selected=true]{background:var(--g);color:#fff;border-color:var(--g);font-weight:500}
+.wrap{overflow-x:auto;padding:0 32px 40px}
+.screen{width:1280px;display:none;position:relative;background:#f5f6f8;border:1px solid var(--bd)}
+.screen.on{display:block}
+.note{width:1280px;background:#fffbe6;border:1px dashed #e0c060;padding:10px 16px;margin-top:12px;font-size:13px}
+.note b{font-weight:500}
+/* chrome */
+.tb{height:56px;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:14px;padding:0 20px}
+.logo{color:#2fae5a;font-weight:700;font-size:20px;width:190px}
+.acct{border:1px solid var(--bd);border-radius:6px;padding:6px 12px;width:300px;display:flex;justify-content:space-between}
+.tb .sp{flex:1}
+.upg{border:1px solid var(--link);color:var(--link);border-radius:4px;padding:3px 12px;font-size:13px}
+.tbi{font-size:12px;color:#555}
+.body{display:grid;grid-template-columns:200px 1fr}
+.side{background:#fff;border-right:1px solid var(--bd);padding:8px 0;min-height:700px;font-size:13px}
+.side .h{color:var(--sub);font-size:12px;padding:10px 16px 2px}
+.side .i{padding:7px 16px;color:#333}
+.side .cur{background:#eaf2fd;color:#2d6fd6;border-radius:0 6px 6px 0;margin-right:8px}
+.content{padding:16px}
+.card{background:#fff;border-radius:8px}
+.titlec{display:flex;justify-content:space-between;align-items:flex-end;padding:14px 22px;margin-bottom:12px}
+.crumb{color:var(--sub);font-size:12px}
+.titlec h2{margin:2px 0 0;font-size:20px;line-height:28px;font-weight:500}
+.titlec .meta{display:flex;gap:10px}
+.lbl{font-size:12px;color:#555;display:flex;justify-content:space-between}
+.inp{border:1px solid var(--bd);border-radius:4px;padding:6px 10px;background:#fff;min-height:36px}
+.ed{display:grid;grid-template-columns:200px 1fr;gap:12px}
+.steps{padding:22px 18px}
+.st{display:flex;align-items:center;gap:10px;color:#b4b4b4;font-weight:500}
+.st i{width:24px;height:24px;border-radius:50%;background:#dddddd;color:#fff;font-style:normal;font-size:13px;display:flex;align-items:center;justify-content:center}
+.st.on{color:var(--g)}.st.on i{background:var(--g)}
+.st.done{color:#555}.st.done i{background:#888}
+.st small{display:block;font-weight:400;font-size:12px;color:var(--sub);line-height:16px}
+.vl{width:2px;height:22px;background:#dddddd;margin:4px 0 4px 11px}
+.main{display:flex;flex-direction:column}
+.sh{background:var(--bg2);margin:16px 16px 0;padding:10px 16px;font-weight:700;font-size:16px;border-radius:4px}
+.mb{padding:16px 22px;flex:1}
+.foot{border-top:1px solid var(--bd);padding:12px 22px;display:flex;align-items:center;justify-content:space-between}
+.foot .tm{font-weight:500;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 18px;border-radius:6px;border:1px solid var(--bd);background:#fff;font:inherit;cursor:pointer;white-space:nowrap}
+.btn.p{background:var(--g);border-color:var(--g);color:#fff;font-weight:500}
+.btn.pl{border-color:var(--g);color:var(--gs)}
+.btn.dis{background:#dddddd;border-color:#dddddd;color:#fff}
+.btn.sm{min-height:32px;padding:0 12px;font-size:13px}
+.ai{display:inline-flex;align-items:center;gap:3px;font-size:12px;line-height:18px;padding:0 6px;border-radius:3px;background:var(--linkw);color:var(--links);border:1px solid #c9def3;white-space:nowrap}
+.okb{display:inline-block;font-size:12px;line-height:18px;padding:0 6px;border-radius:3px;background:var(--gw);color:var(--gs);border:1px solid #bfe6cc}
+.sub{color:var(--sub)}
+h3{font-size:16px;line-height:24px;font-weight:500;margin:0 0 8px}
+/* phone */
+.ph{width:250px;border:9px solid #222;border-radius:30px;overflow:hidden;background:#91a8d6;flex:none;position:relative}
+.ph .cap{position:absolute;top:0;left:50%;transform:translateX(-50%);background:#222;color:#fff;font-size:11px;padding:0 12px;border-radius:0 0 8px 8px;z-index:2}
+.ph .chat{height:190px}
+.ph .bar{background:#fff;text-align:center;font-size:12px;padding:5px;border-top:1px solid var(--bd)}
+/* menu image */
+.rm{aspect-ratio:2500/1686;overflow:hidden;display:grid;grid-template-rows:52% 48%;position:relative;width:100%}
+.rm .hd{background:#f6f2e7;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7a8bb0;font-family:Georgia,serif}
+.rm .hd svg{width:16%;height:auto}
+.rm .bt{background:#4a70c8;display:grid;grid-template-columns:repeat(3,1fr);gap:4%;padding:3% 3%}
+.rm .bt div{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4a70c8;font-family:Georgia,serif;letter-spacing:.05em}
+.rm .bt svg{width:28%;height:auto}
+.rm .tap{position:absolute;border:2px solid var(--g);background:rgba(8,191,90,.08)}
+.rm .tap b{position:absolute;top:3px;left:3px;background:var(--g);color:#fff;font-size:11px;line-height:16px;padding:0 5px;border-radius:3px;font-weight:500}
+.rm .tap.sel{border-width:3px;background:rgba(8,191,90,.18)}
+.rm .tap.bad{border-color:var(--err);background:rgba(244,67,54,.1)}.rm .tap.bad b{background:var(--err)}
+.rm .tap.ghost{border:2px dashed var(--g);background:none}
+/* misc */
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:6px;overflow:hidden;margin-bottom:14px}
+.seg span{padding:7px 18px;font-size:13px}.seg .on{background:var(--g);color:#fff;font-weight:500}
+.drop{border:1px dashed #b4b4b4;border-radius:6px;padding:10px 14px;display:flex;align-items:center;gap:14px;background:#fff}
+.aibox{border:1px solid #c9def3;background:var(--linkw);border-radius:8px;padding:14px}
+.aibox h4{margin:0 0 6px;font-size:14px;font-weight:500;color:var(--links)}
+.list{display:flex;flex-direction:column;gap:8px}
+.ar{border:1px solid var(--bd);border-radius:6px;padding:10px 12px;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;background:#fff}
+.ar.sel{border:2px solid var(--g);background:var(--gw)}
+.ar.bad{border-color:var(--err);background:var(--errw)}
+.num{width:24px;height:24px;border-radius:4px;background:var(--g);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:500}
+.ar.bad .num{background:var(--err)}
+.ar .t{font-weight:500}.ar .d{font-size:12px;color:#555;line-height:18px}
+.tabs2{display:flex;border-bottom:1px solid var(--bd);margin:10px 0}
+.tabs2 span{white-space:nowrap;padding:6px 10px;font-size:13px;color:#555}.tabs2 .on{color:var(--g);border-bottom:2px solid var(--g);font-weight:500}
+.chk{width:18px;height:18px;border:1.5px solid #b4b4b4;border-radius:3px;display:inline-block;vertical-align:middle}
+.chk.on{background:var(--g);border-color:var(--g);position:relative}.chk.on::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lays{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.lay{border:1px solid var(--bd);border-radius:3px;padding:3px;display:grid;gap:2px;aspect-ratio:2500/1686;background:#fff}
+.lay i{background:#dddddd}
+.lay.sel{border:2px solid var(--g);background:var(--gw)}.lay.sel i{background:#bfe6cc}
+.item{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:11px 12px;border-radius:6px;margin-bottom:8px}
+.item .ic{width:24px;height:24px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.item.e{background:var(--errw)}.item.e .ic{background:var(--err)}
+.item.w{background:var(--warnw)}.item.w .ic{background:var(--warn)}
+.item.k{background:var(--gw)}.item.k .ic{background:var(--g)}
+.banner{display:flex;gap:12px;border:1px solid var(--warn);background:var(--warnw);border-radius:6px;padding:12px 14px;margin-bottom:14px}
+.banner b{color:#8a5a00;font-weight:500}
+/* before */
+.bf{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px}
+.bf figure{margin:0;background:#fff;border-radius:8px;padding:12px}
+.bf img{width:100%;display:block;border:1px solid var(--bd);border-radius:4px}
+.bf figcaption{margin-top:8px}
+.bf figcaption b{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--err);color:#fff;font-size:12px;align-items:center;justify-content:center;margin-right:6px}
+.flow{grid-column:1/-1;background:#fff;border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.chain span{background:var(--bg2);border:1px solid var(--bd);border-radius:4px;padding:2px 8px}
+.chain.n span{background:var(--gw);border-color:var(--g)}
+.chain i{font-style:normal;color:var(--sub)}
+</style>
+</head>
+<body>
+<header class="intro">
+ <h1>リッチメニュー作成フローの改善：画面ワイヤー</h1>
+ <p>L Message 管理画面（PC 1280px）。既存画面の構成（上部の管理名欄、左のステップ表示、下部の反映タイミング）を引き継いでいます。店舗名や設定内容はサンプルです。</p>
+</header>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+<div class="wrap">
+ <div id="screens"></div>
+ <div class="note" id="note"></div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const ic={sc:'<path d="M6 9a3 3 0 100-6 3 3 0 000 6zM6 21a3 3 0 100-6 3 3 0 000 6zM20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>',shop:'<path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M9 20v-6h6v6"/>',st:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',mn:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'};
+const svg=(k,c='currentColor',w=1.6)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}">${ic[k]}</svg>`;
+/* menu image: header + 3 buttons */
+const btns=[['ABOUT','お店の紹介','shop'],['STYLIST','スタイリスト','st'],['MENU','メニュー','mn']];
+const img=(fs,c={})=>`<div class="hd" style="background:${c.h||'#f6f2e7'}">${c.logo?`<div style="width:22%;aspect-ratio:3/1;border:1.5px dashed #7a8bb0;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:${fs*.6}px;font-family:sans-serif">LOGO</div>`:svg('sc')}<div style="font-size:${fs}px">Hair Salon 7:00</div></div><div class="bt" style="background:${c.b||'#4a70c8'}">${btns.map(b=>`<div>${svg(b[2])}<span style="font-size:${fs*.7}px">${b[0]}</span><span style="font-size:${fs*.45}px;font-family:sans-serif">${b[1]}</span></div>`).join('')}</div>`;
+const areas=[[0,0,100,52],[3,55,30.5,42],[34.7,55,30.5,42],[66.5,55,30.5,42]];
+const taps=(o={})=>areas.map((a,i)=>`<div class="tap ${o.sel===i?'sel':''} ${(Array.isArray(o.bad)?o.bad.includes(i):o.bad===i)?'bad':''} ${o.ghost?'ghost':''}" style="left:${a[0]}%;top:${a[1]}%;width:${a[2]}%;height:${a[3]}%">${o.nonum?'':`<b>${i+1}</b>`}</div>`).join('');
+const rm=(fs,o,c)=>`<div class="rm">${img(fs,c)}${o?taps(o):''}</div>`;
+const phone=(inner,cap='プレビュー')=>`<div class="ph"><span class="cap">${cap}</span><div class="chat"></div>${inner}<div class="bar">◀ お問合せ ／ メニュー ▲</div></div>`;
+/* chrome */
+const sideItems=[['h','お気に入り'],['h','メッセージ関連'],['i','1:1チャット'],['i','テンプレート'],['i','メッセージ配信'],['i','ステップ配信'],['i','あいさつメッセージ'],['h','よく使われる機能'],['c','リッチメニュー'],['i','フォーム作成'],['i','自動応答'],['i','QRコードアクション'],['i','データ管理'],['h','その他の機能'],['i','予約管理'],['i','商品販売'],['i','データ分析'],['i','便利ツール']];
+const chrome=(inner)=>`<div class="tb"><div class="logo">L Message</div><div class="acct"><span>Hair Salon 7:00</span><span>▾</span></div><span class="sp"></span><span class="upg">アップグレード</span><span class="tbi">配信数</span><span class="tbi">サポート</span><span class="tbi">お知らせ</span></div><div class="body"><aside class="side">${sideItems.map(s=>`<div class="${s[0]==='h'?'h':s[0]==='c'?'i cur':'i'}">${s[1]}</div>`).join('')}</aside><div class="content">${inner}</div></div>`;
+const title=`<div class="card titlec"><div><div class="crumb">TOP ＞ リッチメニュー 編集</div><h2>リッチメニュー 編集</h2></div><div class="meta"><div style="width:300px"><div class="lbl"><span>管理名</span><span>7 / 50</span></div><div class="inp">メインメニュー</div></div><div style="width:200px"><div class="lbl"><span>フォルダ</span></div><div class="inp">未分類 ▾</div></div></div></div>`;
+const stepsDef=[['画像','テンプレート・アップロード'],['タップエリアとアクション','エリアごとに設定'],['詳細設定','保存して表示']];
+const steps=n=>`<div class="card steps">${stepsDef.map((s,i)=>`${i?'<div class="vl"></div>':''}<div class="st ${i===n?'on':i<n?'done':''}"><i>${i+1}</i><div>${s[0]}<small>${s[1]}</small></div></div>`).join('')}<div style="margin-top:22px;border-top:1px solid var(--bd);padding-top:12px" class="sub"><div style="font-size:12px;line-height:18px">スマホのプレビューは各ステップに常に表示し、編集がその場で反映されます。</div></div></div>`;
+const editor=(n,head,body,foot)=>chrome(title+`<div class="ed">${steps(n)}<div class="card main"><div class="sh">${head}</div><div class="mb">${body}</div><div class="foot"><span class="tm">編集内容の友だちへの反映タイミング ⓘ　<span class="sub" style="font-weight:400">保存後すぐ</span></span><div style="display:flex;gap:8px">${foot}</div></div></div></div>`);
+
+/* screens */
+const S={};
+S.before={t:'改善前：現状の課題',note:'<b>実際の管理画面（2026年12月14日に撮影）</b>：画像を作る機能が登録の流れから外れていて見つけにくく、アクション設定中は画像が読みにくく、最後は保存しても公開されない。',
+html:`<div class="bf">
+<div class="flow"><div><b style="font-weight:500">今の流れ</b><div class="chain"><span>Canva、または便利ツール内の「リッチメニュー画像作成」で画像を作る</span><i>→</i><span>ダウンロード</span><i>→</i><span>STEP① アップロード</span><i>→</i><span>STEP② タップエリア</span><i>→</i><span>STEP③ エリアごとにアクション</span><i>→</i><span>STEP④ 詳細設定・保存</span><i>→</i><span>一覧に戻って「表示」</span></div></div>
+<div><b style="font-weight:500">改善後の流れ</b><div class="chain n"><span>STEP① 業種別テンプレートを選んで編集（またはアップロード）</span><i>→</i><span>STEP② タップエリアとアクション</span><i>→</i><span>STEP③ 詳細設定・保存して表示</span></div></div></div>
+<figure><img src="../../public/assets/img/before/imagetool.jpg" alt="便利ツール内のリッチメニュー画像作成"><figcaption><b>1</b>エルメ独自の画像作成は「便利ツール」の中にあり、登録画面からの案内がない（ヒント欄はCanvaへ誘導）。白紙のレイアウトから作るしかなく、スマホのプレビューもない。作った画像はダウンロードして、登録画面にアップロードし直す。</figcaption></figure>
+<figure><img src="../../public/assets/img/before/step3.jpg" alt="STEP3 タップ時アクションの設定画面"><figcaption><b>2</b>アクション設定中は画像に暗い膜と大きな番号がかぶり、どのボタン（ABOUTなど）を設定しているのか読みにくい。</figcaption></figure>
+<figure><img src="../../public/assets/img/before/step4.jpg" alt="STEP4 詳細設定画面"><figcaption><b>3</b>最後に「保存しただけでは友だちには表示されません」。公開は一覧画面の別操作で、未設定のエリアがあっても気づかずに保存できる。</figcaption></figure>
+<figure style="display:flex;flex-direction:column;justify-content:center"><div style="font-weight:500;margin-bottom:8px">改善の方針</div><ol style="margin:0;padding-left:20px;line-height:26px"><li>画像作成を登録の流れ（STEP①）に入れ、業種別テンプレートから始められるようにする</li><li>スマホのプレビューを常に左に置き、画像を隠さずにアクションを設定できるようにする</li><li>未設定エリアを保存前に知らせ、「保存して表示する」まで1か所で終える</li></ol><div class="sub" style="font-size:12px;margin-top:10px">判定や提案はすべてルールで行い、AIの画像解析は使わない（精度の検証と実装コストを考慮）。</div></figure>
+</div>`};
+
+const lay=(c,r,n,sel)=>`<div class="lay ${sel?'sel':''}" style="grid-template-columns:repeat(${c},1fr);grid-template-rows:repeat(${r},1fr)">${'<i></i>'.repeat(n)}</div>`;
+/* template thumbnails */
+const tB=`<div style="aspect-ratio:2500/1686;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:3%;padding:3%;background:#e9e2d6">${['予約する','メニュー','スタイル','クーポン','アクセス','お問合せ'].map((t,i)=>`<div style="background:${i?'#fff':'#8b6f55'};color:${i?'#8b6f55':'#fff'};display:flex;align-items:center;justify-content:center;font-size:10px">${t}</div>`).join('')}</div>`;
+const tC=`<div style="aspect-ratio:2500/1686;display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:3%;padding:3%;background:#2f3a35"><div style="grid-row:span 2;background:#d9b26a;color:#2f3a35;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">ご予約はこちら</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:10px">メニュー・料金</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:10px">アクセス</div></div>`;
+const tpls=[['ナチュラル','看板＋ボタン3つ',rm(7),1],['ベーシック','ボタン6つ',tB,0],['予約重視','予約を大きく＋2つ',tC,0]];
+S.tpl={t:'STEP① テンプレートを選ぶ',note:'<b>この画面の狙い</b>：便利ツールに隠れていた画像作成を、登録の最初のステップに入れる（課題1）。白紙からではなく、業種ごとに用意した3つのテンプレートから始められる。テンプレートには画像の構成と、ボタンごとの「おすすめアクション」が入っている。始めたばかりのアカウントには送るテンプレートがまだないため、送信先を勝手に決めず、STEP②でおすすめとして出すだけにする（誤配信を防ぐ）。Canvaで作った画像はこれまで通りアップロードできる。',
+html:editor(0,'STEP① リッチメニュー画像',`<div class="seg"><span class="on">エルメで作る</span><span>画像をアップロード</span></div>
+<div style="display:flex;gap:28px">${phone(rm(10))}<div style="flex:1">
+<h3>業種を選ぶ</h3><div class="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">${['美容室・サロン','飲食店','スクール・教室','整体・クリニック','その他'].map((t,i)=>`<span style="border:1px solid ${i?'var(--bd)':'var(--g)'};background:${i?'#fff':'var(--gw)'};color:${i?'#333':'var(--gs)'};border-radius:16px;padding:4px 12px;font-size:13px;white-space:nowrap;${i?'':'font-weight:500'}">${t}</span>`).join('')}</div>
+<h3>テンプレートを選ぶ <span class="sub" style="font-size:12px;font-weight:400">あとから文字・色・アイコンを変えられます</span></h3>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">${tpls.map(t=>`<div style="border:${t[3]?2:1}px solid ${t[3]?'var(--g)':'var(--bd)'};border-radius:8px;padding:8px;background:${t[3]?'var(--gw)':'#fff'}">${t[2]}<div style="margin-top:6px;font-weight:500">${t[0]}</div><div class="sub" style="font-size:12px">${t[1]}</div></div>`).join('')}</div>
+<div style="margin-top:14px;border:1px solid var(--bd);border-radius:6px;padding:10px 12px;background:#fff;font-size:13px"><b style="font-weight:500">このテンプレートに入っている初期設定</b><div class="sub" style="font-size:12px;margin-top:4px">看板 → 予約ページを開く（URLを入れるだけ）／ ABOUT・STYLIST・MENU → おすすめのアクションをSTEP②で表示します（送る中身はご自身で選ぶので、まだないテンプレートに勝手につながることはありません）</div></div>
+<div style="margin-top:10px"><a href="#tpl" style="color:var(--link);font-size:13px">白紙のレイアウトから作る</a></div>
+</div></div>`,`<button class="btn">下書き保存</button><button class="btn p">このテンプレートで編集 ＞</button>`)};
+
+const C2={h:'#ffffff',b:'#2b2b2b',logo:1};
+const sw=(cs,sel)=>`<div style="display:flex;gap:6px;align-items:center;margin-top:4px">${cs.map((c,i)=>`<span style="width:24px;height:24px;border-radius:50%;background:${c};border:1px solid var(--bd);${i===sel?'outline:2px solid var(--g);outline-offset:2px':''}"></span>`).join('')}<span style="font-size:12px;color:var(--link);margin-left:6px">その他の色</span></div>`;
+S.make={t:'STEP① 文字・色・ロゴを編集',note:'<b>この画面の狙い</b>：テンプレートは1枚の画像ではなく、看板・下段・ボタンという「部品」の組み合わせ。部品ごとに色・文字・アイコンを変えられ、ロゴやアイコンは自分の画像もアップロードできる（既存の画像作成機能でもアイコン・背景の画像アップロードは可能）。保存すると 2500×1686px の画像として書き出され、そのままリッチメニューに使われる。編集は左のスマホを直接クリックして行い、変更はその場で反映される（課題1）。プレビューは1つだけにして、同じ図を2回見せない。',
+html:editor(0,'STEP① リッチメニュー画像',`<div class="seg"><span class="on">エルメで作る</span><span>画像をアップロード</span></div>
+<div style="display:flex;gap:28px">${phone(`<div class="rm">${img(10,C2)}<div class="tap" style="left:0;top:0;width:100%;height:52%;border:3px solid var(--g);background:transparent"><b>看板</b></div></div>`)}<div style="flex:1">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">テンプレート「ナチュラル」を編集中</h3><a href="#tpl" style="color:var(--link);font-size:13px">テンプレートを選び直す</a></div>
+<div class="sub" style="font-size:12px;margin:2px 0 10px">左のプレビューで編集したい部分をクリックするか、ここから選びます</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">${['看板','下段の背景','ボタン1','ボタン2','ボタン3'].map((t,i)=>`<span style="border:1px solid ${i?'var(--bd)':'var(--g)'};background:${i?'#fff':'var(--gw)'};color:${i?'#333':'var(--gs)'};border-radius:4px;padding:2px 10px;font-size:12px;${i?'':'font-weight:500'}">${t}</span>`).join('')}</div>
+<div style="display:flex;align-items:center;gap:10px;margin:12px 0 14px"><span class="lbl" style="margin:0"><span>全体の配色（まとめて変更）</span></span>${[['#f6f2e7','#4a70c8'],['#ffffff','#2b2b2b'],['#e9e2d6','#8b6f55'],['#f3f7f4','#2f6f5e']].map((p,i)=>`<span style="display:flex;border-radius:4px;overflow:hidden;border:${i===1?2:1}px solid ${i===1?'var(--g)':'var(--bd)'}"><i style="width:18px;height:22px;background:${p[0]}"></i><i style="width:18px;height:22px;background:${p[1]}"></i></span>`).join('')}</div>
+<div style="max-width:560px"><div style="border:1px solid var(--bd);border-radius:8px;padding:12px"><b style="font-weight:500">看板</b>
+<div style="margin-top:8px" class="lbl"><span>背景色</span></div>${sw(['#ffffff','#f6f2e7','#4a70c8','#2b2b2b'],0)}
+<div style="margin-top:10px" class="lbl"><span>ロゴ</span></div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px"><div style="width:72px;height:34px;flex:none;border:1px dashed #b4b4b4;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#888">LOGO</div><button class="btn sm">画像をアップロード</button><span class="sub" style="font-size:12px;width:100%">.png .jpg（背景透過可）</span></div>
+<div style="margin-top:10px"><div class="lbl"><span>店名テキスト</span><span>15 / 20</span></div><div class="inp">Hair Salon 7:00</div></div>
+<div style="margin-top:8px" class="lbl"><span>文字色</span></div>${sw(['#7a8bb0','#222222','#ffffff'],0)}
+<div class="sub" style="font-size:12px;margin-top:10px">ボタンを選ぶと、アイコン（用意したもの・自分の画像）、メイン／サブテキスト、背景色、枠線、角丸を変えられます。</div>
+</div></div></div>`,`<button class="btn">下書き保存</button><button class="btn p">次へ ＞</button>`)};
+
+const tiles=[['mn','テンプレートを\n送信する'],['chat','テキストを\n送信する'],['cal','ステップ配信を\n開始・停止'],['shop','タグを\n付け・外し'],['list','全ての\nアクション']];
+ic.chat='<path d="M4 5h16v11H9l-5 4z"/>';ic.list='<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>';
+const st=[['1','看板','設定済み'],['2','ABOUT','未設定'],['3','STYLIST','未設定'],['4','MENU','未設定']];
+S.area={t:'STEP② タップエリアとアクション',note:'<b>この画面の狙い</b>：アクションの選び方（エルメアクション／友だちアクション／リッチメニュー切り替え／LINE URLスキームのタブと、アクションのタイル）は既存の画面をそのまま使う。変えるのは3点だけ。①左のプレビューで画像に暗い膜をかけず、細い枠と小さな番号で示す（課題2）。②エリアの設定状況を上に一列で出し、未設定がすぐ分かる。③テンプレートのおすすめアクションをエリアごとに出す。送信先はユーザーが選ぶので、存在しないテンプレートを指すことはない。',
+html:editor(1,'STEP② タップ時アクションの設定',`<div style="display:flex;gap:28px">
+<div>${phone(rm(10,{sel:1,bad:[2,3]}))}<div class="sub" style="font-size:12px;margin-top:8px;width:250px">プレビューのエリアをクリックして選びます。<br><a href="#area" style="color:var(--link)">タップエリアの形を変える</a></div></div>
+<div style="flex:1">
+<h3>エリアの設定状況</h3>
+<div style="display:flex;gap:8px;margin-bottom:14px">${st.map((a,i)=>`<div style="flex:1;border:${i===1?2:1}px solid ${i===1?'var(--g)':a[2]==='未設定'?'var(--err)':'var(--bd)'};background:${i===1?'var(--gw)':a[2]==='未設定'?'var(--errw)':'#fff'};border-radius:6px;padding:6px 10px;font-size:13px"><b style="font-weight:500">${a[0]}</b> ${a[1]}<div style="font-size:12px;color:${a[2]==='未設定'?'var(--errs)':'var(--gs)'}">${a[2]}</div></div>`).join('')}</div>
+<div style="font-weight:700">エリアタップ時のアクション</div><div style="font-size:13px;margin-bottom:8px">一度保存した後に変更した場合、タップ回数詳細がリセットされます</div>
+<div style="border:1px solid var(--bd);border-radius:6px;overflow:hidden">
+<div style="background:var(--bg2);padding:8px 14px;font-weight:500;display:flex;justify-content:space-between;align-items:center">＞ エリア 2（ABOUT）<span style="border:1px solid var(--g);color:var(--gs);border-radius:4px;padding:0 10px;font-size:12px;font-weight:400;background:#fff">⇄ LINE URLスキーム</span></div>
+<div style="border-bottom:1px solid var(--bd);padding:0 14px"><div class="tabs2" style="border:0;margin:0"><span class="on">エルメアクション</span><span>友だちアクション</span><span>リッチメニュー切り替え</span></div></div>
+<div style="padding:12px 14px"><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">${tiles.map(t=>`<div style="border:1px solid var(--bd);border-radius:4px;padding:10px 4px;text-align:center;font-size:11px;line-height:15px;white-space:pre;letter-spacing:-.02em"><div style="width:26px;height:26px;margin:0 auto 6px">${svg(t[0],'#333')}</div>${t[1]}</div>`).join('')}</div>
+<div style="margin-top:12px;border:1px dashed var(--g);border-radius:6px;padding:10px 12px;background:var(--gw)"><div><div style="font-weight:500">おすすめ：テンプレートを送信（お店の紹介）</div><div class="sub" style="font-size:12px;line-height:18px">「ナチュラル」で ABOUT によく使われる設定です。送るテンプレートを選ぶと設定されます。</div></div><div style="display:flex;gap:6px;margin-top:8px"><button class="btn sm">テンプレートを選ぶ</button><button class="btn sm">新しく作る</button></div></div>
+</div></div></div></div>`,`<button class="btn">＜ 戻る</button><button class="btn p">次へ ＞</button>`)};
+
+ic.scis='<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>';
+ic.clock='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
+ic.calc='<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>';
+ic.phone='<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>';
+ic.pin='<path d="M12 22s7-7 7-12a7 7 0 10-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>';
+ic.star='<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>';
+ic.ticket='<path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M14 6v12"/>';
+ic.comb='<path d="M3 8h18v4H3zM5 12v6M8 12v6M11 12v6M14 12v6M17 12v6M20 12v6"/>';
+ic.dryer='<path d="M14 9a5 5 0 11-5-5h11v6h-6"/><path d="M8 14l-1 7h3l1-6"/>';
+const grid=[['shop',1],['calc',0],['clock',0],['phone',0],['scis',0],['comb',0],['dryer',0],['star',0],['ticket',0],['pin',0],['st',0],['cal',0]];
+S.icon={t:'STEP① アイコンを選ぶ（モーダル）',note:'<b>この画面の狙い</b>：Canvaでブランドに合うアイコンを探すのに時間がかかった体験から。①ボタンの文言（例「予約する」）から関連アイコンを先に出す（日本語の言い換え辞書によるルール判定。既存の画像作成は英語キーワード検索のみ）。②線・塗り、線の太さをメニュー全体で揃えるので、1つずつ探してもバラバラにならない。③色は配色に自動で合わせる。④自作のアイコン（SVG・PNG）もアップロードできる。中身は商用利用できるオープンソースのアイコン集（Lucide、Material Symbols など）を想定。',
+html:`<div style="position:relative">${S.make.html}<div class="veil" style="position:absolute;inset:0;z-index:50;background:rgba(34,34,34,.45);display:flex;align-items:center;justify-content:center"><div style="width:760px;background:#fff;border-radius:10px;padding:22px 24px;box-shadow:0 10px 30px rgba(0,0,0,.2)">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:20px;font-weight:500">アイコンを選ぶ：ボタン1「ABOUT（お店の紹介）」</h2><span style="font-size:20px;color:#888">×</span></div>
+<div style="display:flex;gap:8px;margin:14px 0 10px"><div class="inp" style="flex:1;color:#888">🔍 日本語で検索（例：予約、カット、クーポン）</div><button class="btn sm">自分の画像をアップロード</button></div>
+<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">
+<div class="tabs2" style="margin:0;border:0"><span class="on">「お店の紹介」に合うもの</span><span>美容室でよく使う</span><span>すべて</span><span>アップロード済み</span></div>
+<div style="display:flex;gap:10px;align-items:center;font-size:12px;white-space:nowrap"><span>スタイル</span><span class="seg" style="margin:0"><span class="on" style="padding:3px 10px">線</span><span style="padding:3px 10px">塗り</span></span><span>線の太さ</span><span class="seg" style="margin:0"><span style="padding:3px 8px">細</span><span class="on" style="padding:3px 8px">標準</span><span style="padding:3px 8px">太</span></span></div></div>
+<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px">${grid.map(g=>`<div style="aspect-ratio:1;border:${g[1]?2:1}px solid ${g[1]?'var(--g)':'var(--bd)'};background:${g[1]?'var(--gw)':'#fff'};border-radius:6px;display:flex;align-items:center;justify-content:center"><div style="width:44%">${svg(g[0],'#2b2b2b',1.6)}</div></div>`).join('')}</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;border-top:1px solid var(--bd);padding-top:12px">
+<div style="font-size:12px;color:#555;line-height:18px">色：配色「ホワイト×ブラック」に自動で合わせます（ボタンの文字色と同じ）<br><span class="sub">スタイルと線の太さは、このメニューのすべてのボタンに揃えて適用されます</span></div>
+<div style="display:flex;gap:8px"><button class="btn">キャンセル</button><button class="btn p">このアイコンにする</button></div></div>
+</div></div></div>`};
+
+S.check={t:'STEP③ 詳細設定・保存して表示',note:'<b>この画面の狙い</b>：既存のSTEP④（詳細設定）の下に、未設定エリアの知らせと「保存して表示する」を置く（課題3）。判定はルールだけ（アクション未設定のエリア、送信先テンプレートが削除されていないか）。今は保存しても表示されず、一覧画面で別に「表示」を押す必要があるが、ここで完結させる。',
+html:editor(2,'STEP③ 詳細設定',`<div style="display:flex;gap:28px">${phone(rm(10),'公開後の見え方')}<div style="flex:1">
+<h3>メニューバーのテキスト</h3><div style="max-width:420px"><div class="lbl"><span></span><span>14 / 14</span></div><div class="inp">◀ お問合せ／メニュー ▲</div></div>
+<h3 style="margin-top:16px">トーク画面の初期表示</h3><div style="font-size:13px">◉ 表示する　○ 表示しない</div>
+<h3 style="margin-top:16px">表示する友だち</h3><div class="inp" style="max-width:420px">すべての友だち ▾</div>
+<div style="margin-top:22px">
+<div class="item e" style="margin-bottom:8px"><span class="ic">!</span><div><div style="font-weight:500">アクションが未設定のエリアが1件あります</div><div class="sub" style="font-size:12px;line-height:18px">エリア4「MENU」：タップしても何も起きません</div></div><button class="btn sm">STEP②で設定する</button></div>
+<div class="item k" style="margin-bottom:0"><span class="ic">✓</span><div><div style="font-weight:500">送信先のテンプレート2件はすべて存在します</div></div><span></span></div>
+</div></div></div>`,`<button class="btn">＜ 戻る</button><button class="btn">下書き保存</button><button class="btn p">保存して友だちに表示する</button>`)};
+
+S.confirm={t:'STEP③ 表示前の確認',note:'<b>この画面の狙い</b>：「保存して友だちに表示する」を押したときに1回だけ出す確認。今表示中のメニューと入れ替わること、未設定のエリアが残っていることを、取り返しがつかなくなる前に伝える。どちらもない場合は確認を出さずにそのまま表示する。判定はルールだけ。',
+html:`<div style="position:relative">${S.check.html}<div style="position:absolute;inset:0;z-index:50;background:rgba(34,34,34,.45);display:flex;align-items:center;justify-content:center"><div style="width:560px;background:#fff;border-radius:10px;padding:22px 24px;box-shadow:0 10px 30px rgba(0,0,0,.2)">
+<h2 style="margin:0 0 6px;font-size:20px;font-weight:500">友だちに表示しますか？</h2>
+<div class="sub" style="font-size:13px;margin-bottom:14px">保存すると、すぐにトーク画面のメニューが切り替わります。</div>
+<div style="border:1px solid var(--bd);border-radius:6px;padding:12px 14px;font-size:13px;line-height:22px">
+<div>・今表示中の「秋のキャンペーン」と<b style="font-weight:500">入れ替わります</b>（表示先：すべての友だち）</div>
+<div style="color:var(--errs)">・エリア4「MENU」はアクションが未設定です。タップしても何も起きません。</div></div>
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button class="btn">STEP②に戻って設定する</button><button class="btn p">このまま表示する</button></div>
+</div></div></div>`};
+
+S.err={t:'エラー：画像サイズが合わない',note:'<b>この画面の狙い</b>：Canvaなどで作った画像のサイズが違うとき、アップロードした時点で理由と直し方を出す。テンプレートで作る道もすぐ選べるようにする。',
+html:editor(0,'STEP① リッチメニュー画像',`<div class="seg"><span>エルメで作る</span><span class="on">画像をアップロード</span></div>
+<div style="display:flex;gap:28px">${phone('<div style="aspect-ratio:2500/1686;background:#e0e0e0;display:flex;align-items:center;justify-content:center;color:#888;font-size:12px">画像が設定されていません</div>')}<div style="flex:1">
+<div class="banner" style="border-color:var(--err);background:var(--errw)"><span class="item e" style="padding:0;margin:0;background:none"><span class="ic">!</span></span><div><b style="color:var(--errs)">この画像はサイズが合わないため使えません</b><br><span style="font-size:13px">salon_menu.png は 1080 × 1080px です。2500 × 1686px（大）または 2500 × 843px（小）の画像を選んでください。</span>
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm p">別の画像を選ぶ</button><button class="btn sm">テンプレートから作る</button></div></div></div>
+<div class="drop" style="padding:22px;justify-content:center;flex-direction:column;gap:4px"><div><a href="#err" style="color:var(--link)">クリック</a>またはファイルをドラッグ＆ドロップ</div><div class="sub" style="font-size:12px">ファイル形式：.jpg .png ／ サイズ：2500×1686px または 2500×843px</div></div>
+</div></div>`,`<button class="btn">下書き保存</button><button class="btn dis" aria-disabled="true">次へ ＞</button>`)};
+
+const order=['before','tpl','make','icon','area','check','confirm','err'];
+$('tabs').innerHTML=order.map((k,i)=>`<button role="tab" data-s="${k}" aria-selected="false">${i?i+'. ':''}${S[k].t}</button>`).join('');
+$('screens').innerHTML=order.map(k=>`<section class="screen" id="s-${k}">${S[k].html}</section>`).join('');
+const tabs=[...document.querySelectorAll('#tabs button')];
+const show=k=>{if(!S[k])k='before';tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.s===k));document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id==='s-'+k));$('note').innerHTML=S[k].note};
+tabs.forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.s);show(b.dataset.s)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
