@@ -32,32 +32,39 @@
   </header>
 
   <!-- ===== サイドメニュー ===== -->
-  <!-- 項目はリッチメニュー以外、このプロトタイプでは移動しない（href なしのリンク） -->
+  <!-- 項目と並び、アイコン、「＞」（下にメニューがある）、NEW、ホバー時の☆（お気に入りに追加）は今の管理画面のとおり（ログ #49）。
+       項目はリッチメニュー以外、このプロトタイプでは移動しない（href なしのリンク） -->
   <aside class="l-sidebar" id="sidebar">
     <nav class="l-sidebar__nav" aria-label="メインメニュー">
       <h2 class="l-sidebar__heading">お気に入り</h2>
       <h2 class="l-sidebar__heading">メッセージ関連</h2>
       <ul class="l-sidebar__list" role="list">
-        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#message-circle"></use></svg><span class="l-sidebar__label">1:1チャット</span></a></li>
-        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#file-text"></use></svg><span class="l-sidebar__label">テンプレート</span></a></li>
-        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#send"></use></svg><span class="l-sidebar__label">メッセージ配信</span></a></li>
-        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#list-ordered"></use></svg><span class="l-sidebar__label">ステップ配信</span></a></li>
-        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#hand"></use></svg><span class="l-sidebar__label">あいさつメッセージ</span></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#messages-square"></use></svg><span class="l-sidebar__label">1:1チャット</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg><svg class="c-icon c-icon--sm l-sidebar__more" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#file-text"></use></svg><span class="l-sidebar__label">テンプレート</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#message-circle-more"></use></svg><span class="l-sidebar__label">メッセージ配信</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#network"></use></svg><span class="l-sidebar__label">ステップ配信</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#user-round-plus"></use></svg><span class="l-sidebar__label">あいさつメッセージ</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg><svg class="c-icon c-icon--sm l-sidebar__more" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></a></li>
       </ul>
       <h2 class="l-sidebar__heading">よく使われる機能</h2>
       <ul class="l-sidebar__list" role="list">
-        <li><a class="l-sidebar__link" href="#s7" aria-current="page"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#layout-grid"></use></svg><span class="l-sidebar__label">リッチメニュー</span></a></li>
-        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#clipboard-list"></use></svg><span class="l-sidebar__label">フォーム作成</span></a></li>
-        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#bot"></use></svg><span class="l-sidebar__label">自動応答</span></a></li>
-        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#qr-code"></use></svg><span class="l-sidebar__label">QRコードアクション</span></a></li>
-        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#database"></use></svg><span class="l-sidebar__label">データ管理</span></a></li>
+        <li><a class="l-sidebar__link" href="#s7" aria-current="page"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#table"></use></svg><span class="l-sidebar__label">リッチメニュー</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#square-menu"></use></svg><span class="l-sidebar__label">フォーム作成</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#volume-1"></use></svg><span class="l-sidebar__label">自動応答</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#qr-code"></use></svg><span class="l-sidebar__label">QRコードアクション</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#notepad-text"></use></svg><span class="l-sidebar__label">データ管理</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg><svg class="c-icon c-icon--sm l-sidebar__more" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></a></li>
       </ul>
       <h2 class="l-sidebar__heading">その他の機能</h2>
       <ul class="l-sidebar__list" role="list">
-        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#calendar-check"></use></svg><span class="l-sidebar__label">予約管理</span></a></li>
-        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#store"></use></svg><span class="l-sidebar__label">商品販売</span></a></li>
-        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#chart-column"></use></svg><span class="l-sidebar__label">データ分析</span></a></li>
-        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#wrench"></use></svg><span class="l-sidebar__label">便利ツール</span></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#calendar-check"></use></svg><span class="l-sidebar__label">予約管理</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg><svg class="c-icon c-icon--sm l-sidebar__more" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#store"></use></svg><span class="l-sidebar__label">商品販売</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#chart-column"></use></svg><span class="l-sidebar__label">データ分析</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg><svg class="c-icon c-icon--sm l-sidebar__more" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#wrench"></use></svg><span class="l-sidebar__label">便利ツール</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg><svg class="c-icon c-icon--sm l-sidebar__more" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#wallet"></use></svg><span class="l-sidebar__badge">NEW</span><span class="l-sidebar__label">有料プラン限定</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg><svg class="c-icon c-icon--sm l-sidebar__more" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></a></li>
+      </ul>
+      <h2 class="l-sidebar__heading">システム関連</h2>
+      <ul class="l-sidebar__list" role="list">
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-x"></use></svg><span class="l-sidebar__label">送信エラー</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#log-out"></use></svg><span class="l-sidebar__label">ログアウト</span><svg class="c-icon c-icon--sm l-sidebar__fav" aria-hidden="true"><use href="../assets/icons/sprite.svg#star"></use></svg></a></li>
       </ul>
     </nav>
     <button type="button" class="l-sidebar__toggle" aria-controls="sidebar" aria-expanded="true" aria-label="サイドメニューを開く・閉じる">
