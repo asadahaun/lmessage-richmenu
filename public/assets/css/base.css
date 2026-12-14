@@ -1,0 +1,77 @@
+/* =========================================================
+   Base — リセット、文字、リンク、フォーカスリング
+   書き方：docs/07_coding-guidelines.md
+   ========================================================= */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-padding-top: var(--topbar-h); /* ページ内リンクで見出しが上部バーの下に隠れないように */
+  }
+
+  body {
+    margin: 0;
+    font: var(--font-weight-regular) var(--text-body-size) / var(--text-body-lh) var(--font-family);
+    color: var(--color-text);
+    background: var(--color-bg-page);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ol,
+  ul,
+  dl,
+  dd,
+  figure {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font: inherit; /* 見出しの大きさは部品と画面で決める。ブラウザの既定の太字（700）を使わないため */
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  /* テキストリンク：#5799db は白地で 3.01:1 のため、色だけに頼らず必ず下線を付ける（05の2章） */
+  a {
+    color: var(--color-link);
+    text-underline-offset: 0.2em;
+
+    /* href の無いリンク（まだ押せないステップなど）は、リンクに見せない */
+    &:not([href]) {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+
+  /* フォーカスリング：main（#08bf5a）は白地で 2.44:1 と、枠に必要な 3:1 に届かないため main-strong を使う */
+  :focus-visible {
+    outline: var(--border-w-strong) solid var(--color-main-strong);
+    outline-offset: var(--border-w-strong);
+  }
+}
