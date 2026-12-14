@@ -69,6 +69,7 @@
   <main class="l-main">
 
     <!-- 編集画面（S1〜S6、E0、E1）。S7 のときは隠す。
+         画面の id は「screen-〈ハッシュ〉」。ハッシュと同じ id にすると、ブラウザがその要素まで自動でスクロールしてしまうため。
          data-screen の値は画面名（docs/04）で、タブのタイトルに使う。見出しの帯の文言はワイヤーのとおり -->
     <div class="l-main__view" id="editor-view">
       <div class="l-page-header">
@@ -122,9 +123,69 @@
         </nav>
 
         <!-- S1 テンプレートを選ぶ -->
-        <section class="l-editor__card" id="s1" data-screen="テンプレートを選ぶ" hidden aria-labelledby="s1-title">
+        <section class="l-editor__card" id="screen-s1" data-screen="テンプレートを選ぶ" hidden aria-labelledby="s1-title">
           <h2 class="l-editor__head" id="s1-title" tabindex="-1">STEP① リッチメニュー画像</h2>
-          <div class="l-editor__body"></div>
+          <div class="l-editor__body">
+            <nav class="c-segment" aria-label="画像の用意のしかた">
+              <a class="c-segment__item" href="#s1" aria-current="page">エルメで作る</a>
+              <a class="c-segment__item" href="#e0">画像をアップロード</a>
+            </nav>
+            <div class="p-workspace">
+              <figure class="c-phone p-workspace__preview">
+                <figcaption class="c-phone__label">プレビュー</figcaption>
+                <div></div>
+                <div class="c-phone__menu p-menu" data-preview-menu><div class="p-menu__grid"></div></div>
+                <div class="c-phone__bar">◀ お問合せ ／ メニュー ▲</div>
+              </figure>
+              <div class="p-workspace__panel">
+                <section class="p-panel-section" aria-labelledby="s1-industry-title">
+                  <h3 class="p-panel-section__title" id="s1-industry-title">業種を選ぶ</h3>
+                  <div class="c-chip-group" role="group" aria-labelledby="s1-industry-title">
+                  <button type="button" class="c-chip" data-industry="salon" aria-pressed="true">美容室・サロン</button>
+                  <button type="button" class="c-chip" data-industry="restaurant" aria-pressed="false">飲食店</button>
+                  <button type="button" class="c-chip" data-industry="school" aria-pressed="false">スクール・教室</button>
+                  <button type="button" class="c-chip" data-industry="clinic" aria-pressed="false">整体・クリニック</button>
+                  <button type="button" class="c-chip" data-industry="other" aria-pressed="false">その他</button>
+                  </div>
+                  <p class="p-panel-section__note" data-sample-note hidden>このプロトタイプでは、美容室・サロンと飲食店のテンプレートを用意しています。ほかの業種は共通の中身で表示しています。</p>
+                </section>
+                <fieldset class="p-panel-section">
+                  <legend class="p-panel-section__title">テンプレートを選ぶ<span class="p-panel-section__note">あとから文字・色・アイコンを変えられます</span></legend>
+                  <div class="p-template__list">
+                  <label class="c-option-card">
+                    <input class="c-option-card__input" type="radio" name="template" value="natural" checked>
+                    <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+                    <span class="p-menu p-template__thumb" data-thumb="natural" aria-hidden="true"><span class="p-menu__grid"></span></span>
+                    <span class="c-option-card__title">ナチュラル</span>
+                    <span class="c-option-card__note">看板＋ボタン3つ</span>
+                  </label>
+                  <label class="c-option-card">
+                    <input class="c-option-card__input" type="radio" name="template" value="basic">
+                    <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+                    <span class="p-menu p-template__thumb" data-thumb="basic" aria-hidden="true"><span class="p-menu__grid"></span></span>
+                    <span class="c-option-card__title">ベーシック</span>
+                    <span class="c-option-card__note">ボタン6つ</span>
+                  </label>
+                  <label class="c-option-card">
+                    <input class="c-option-card__input" type="radio" name="template" value="reserve">
+                    <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+                    <span class="p-menu p-template__thumb" data-thumb="reserve" aria-hidden="true"><span class="p-menu__grid"></span></span>
+                    <span class="c-option-card__title">予約重視</span>
+                    <span class="c-option-card__note">予約を大きく＋2つ</span>
+                  </label>
+                  </div>
+                </fieldset>
+                <div class="p-template__defaults">
+                  <p class="p-template__defaults-title">このテンプレートに入っている初期設定</p>
+                  <ul class="p-template__defaults-list" role="list">
+                    <li><span data-defaults="url"></span> → 予約ページを開く（URLを入れるだけ）</li>
+                    <li><span data-defaults="suggest"></span> → おすすめのアクションをSTEP②で表示します（送る中身はご自身で選ぶので、まだないテンプレートに勝手につながることはありません）</li>
+                  </ul>
+                </div>
+                <p><a class="p-template__blank" title="このプロトタイプでは用意していません">白紙のレイアウトから作る</a></p>
+              </div>
+            </div>
+          </div>
           <footer class="l-editor__footer">
             <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
@@ -135,7 +196,7 @@
         </section>
 
         <!-- S2 文字・色・ロゴを編集 -->
-        <section class="l-editor__card" id="s2" data-screen="文字・色・ロゴを編集" hidden aria-labelledby="s2-title">
+        <section class="l-editor__card" id="screen-s2" data-screen="文字・色・ロゴを編集" hidden aria-labelledby="s2-title">
           <h2 class="l-editor__head" id="s2-title" tabindex="-1">STEP① リッチメニュー画像</h2>
           <div class="l-editor__body">
             <p><a href="#s3">アイコンを選ぶ（S3 を開く）</a></p>
@@ -150,7 +211,7 @@
         </section>
 
         <!-- S4 タップエリアとアクション -->
-        <section class="l-editor__card" id="s4" data-screen="タップエリアとアクション" hidden aria-labelledby="s4-title">
+        <section class="l-editor__card" id="screen-s4" data-screen="タップエリアとアクション" hidden aria-labelledby="s4-title">
           <h2 class="l-editor__head" id="s4-title" tabindex="-1">STEP② タップ時アクションの設定</h2>
           <div class="l-editor__body"></div>
           <footer class="l-editor__footer">
@@ -163,7 +224,7 @@
         </section>
 
         <!-- S5 詳細設定 -->
-        <section class="l-editor__card" id="s5" data-screen="詳細設定" hidden aria-labelledby="s5-title">
+        <section class="l-editor__card" id="screen-s5" data-screen="詳細設定" hidden aria-labelledby="s5-title">
           <h2 class="l-editor__head" id="s5-title" tabindex="-1">STEP③ 詳細設定</h2>
           <div class="l-editor__body"></div>
           <footer class="l-editor__footer">
@@ -177,7 +238,7 @@
         </section>
 
         <!-- E0 画像をアップロード（空状態） -->
-        <section class="l-editor__card" id="e0" data-screen="画像をアップロード" hidden aria-labelledby="e0-title">
+        <section class="l-editor__card" id="screen-e0" data-screen="画像をアップロード" hidden aria-labelledby="e0-title">
           <h2 class="l-editor__head" id="e0-title" tabindex="-1">STEP① リッチメニュー画像</h2>
           <div class="l-editor__body"></div>
           <footer class="l-editor__footer">
@@ -190,7 +251,7 @@
         </section>
 
         <!-- E1 画像サイズが合わない（エラー状態） -->
-        <section class="l-editor__card" id="e1" data-screen="画像のサイズが合わない" hidden aria-labelledby="e1-title">
+        <section class="l-editor__card" id="screen-e1" data-screen="画像のサイズが合わない" hidden aria-labelledby="e1-title">
           <h2 class="l-editor__head" id="e1-title" tabindex="-1">STEP① リッチメニュー画像</h2>
           <div class="l-editor__body"></div>
           <footer class="l-editor__footer">
@@ -205,7 +266,7 @@
     </div>
 
     <!-- S7 表示完了（リッチメニュー一覧） -->
-    <section id="s7" data-screen="リッチメニュー一覧" hidden aria-labelledby="s7-title">
+    <section id="screen-s7" data-screen="リッチメニュー一覧" hidden aria-labelledby="s7-title">
       <div class="l-page-header">
         <h1 class="l-page-header__title" id="s7-title" tabindex="-1">リッチメニュー</h1>
       </div>
@@ -215,7 +276,7 @@
 
 <!-- ===== モーダル。Esc で閉じ、開いている間は背面を操作できない（<dialog> の showModal() の標準の動き） ===== -->
 <!-- S3 アイコンを選ぶ（S2 の上に開く） -->
-<dialog class="c-modal c-modal--large" id="s3" data-screen="アイコンを選ぶ" aria-labelledby="s3-title">
+<dialog class="c-modal c-modal--large" id="screen-s3" data-screen="アイコンを選ぶ" aria-labelledby="s3-title">
   <div class="c-modal__header">
     <h2 class="c-modal__title" id="s3-title">アイコンを選ぶ：ボタン1「ABOUT（お店の紹介）」</h2>
     <form method="dialog"><button class="c-modal__close" aria-label="閉じる"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg></button></form>
@@ -228,7 +289,7 @@
 </dialog>
 
 <!-- S6 表示前の確認（S5 の上に開く） -->
-<dialog class="c-modal" id="s6" data-screen="表示前の確認" aria-labelledby="s6-title">
+<dialog class="c-modal" id="screen-s6" data-screen="表示前の確認" aria-labelledby="s6-title">
   <div class="c-modal__header">
     <h2 class="c-modal__title" id="s6-title">友だちに表示しますか？</h2>
     <form method="dialog"><button class="c-modal__close" aria-label="閉じる"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg></button></form>
@@ -241,5 +302,16 @@
     <a class="c-button c-button--primary" href="#s7">このまま表示する</a>
   </div>
 </dialog>
+
+<!-- ===== 複製して使う部品（preview.js が属性と textContent だけを書き換える） ===== -->
+<template id="tpl-menu-area">
+  <span class="p-menu__area">
+    <span class="p-menu__fg">
+      <svg class="p-menu__icon" aria-hidden="true"><use href=""></use></svg>
+      <span class="p-menu__label"></span>
+      <span class="p-menu__sub"></span>
+    </span>
+  </span>
+</template>
 </body>
 </html>

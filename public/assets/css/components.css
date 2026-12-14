@@ -148,6 +148,7 @@
   /* ---------- セグメント（エルメで作る／画像をアップロード） ---------- */
   .c-segment {
     display: inline-flex;
+    justify-self: start; /* グリッドの中でも横いっぱいに伸ばさない */
     overflow: hidden;
     border: var(--border-w) solid var(--color-border);
     border-radius: var(--radius-md);
