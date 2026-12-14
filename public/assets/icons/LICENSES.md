@@ -7,6 +7,7 @@
 - 使い方：`sprite.svg` に必要な分だけをまとめ、`<svg><use href="…/sprite.svg#bell"></use></svg>` で呼び出す。線の太さは元の 2 から 1.75 に変えている（docs/05 の7章）
 - 収録しているアイコン：
   - `bell`
+  - `book-open`
   - `bot`
   - `calendar-check`
   - `chart-column`
@@ -25,14 +26,21 @@
   - `info`
   - `layout-grid`
   - `list-ordered`
+  - `map-pin`
   - `message-circle`
+  - `phone`
   - `qr-code`
+  - `scissors`
   - `search`
   - `send`
+  - `shopping-bag`
   - `sparkles`
   - `store`
+  - `ticket`
   - `triangle-exclamation-point`
   - `upload`
+  - `user-round`
+  - `utensils`
   - `wrench`
   - `x`
 
