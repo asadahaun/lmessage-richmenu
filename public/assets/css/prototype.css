@@ -53,4 +53,163 @@
   .p-catalog__stepper {
     width: var(--stepper-w);
   }
+
+  /* ---------- 編集画面の作業領域：左にスマホプレビュー、右に設定パネル ---------- */
+  .p-workspace {
+    display: grid;
+    grid-template-columns: var(--phone-w) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-8); /* プレビューを独立した列に見せる（docs/05 の4章） */
+  }
+
+  /* 長い設定パネルをスクロールしても、プレビューは見えたままにする */
+  .p-workspace__preview {
+    position: sticky;
+    top: calc(var(--topbar-h) + var(--space-4));
+    margin: 0;
+  }
+
+  .p-workspace__panel {
+    display: grid;
+    align-content: start;
+    gap: var(--space-6);
+  }
+
+  .p-panel-section {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  /* 見出しは折り返さず、幅が足りないときは補足だけを次の行に送る */
+  .p-panel-section__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-2);
+    white-space: nowrap;
+    padding: 0;
+    font: var(--font-weight-medium) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
+  }
+
+  .p-panel-section__note {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    color: var(--color-text-sub);
+    white-space: normal;
+  }
+
+  /* ---------- メニュー画像（プレビューとサムネイルで共通）。中の大きさはこの箱の幅に対する割合 ---------- */
+  .p-menu {
+    display: block;
+    container-type: inline-size;
+    aspect-ratio: 2500 / 1686;
+    overflow: hidden;
+    background: var(--menu-color);
+
+    &[data-layout="natural"] .p-menu__grid {
+      grid-template: 52fr 45fr / repeat(3, minmax(0, 1fr));
+      padding: 0 var(--menu-gap) var(--menu-gap);
+
+      /* 看板は横幅いっぱい */
+      & > :first-child {
+        grid-column: 1 / -1;
+        margin: 0 calc(var(--menu-gap) * -1);
+      }
+    }
+
+    &[data-layout="basic"] .p-menu__grid {
+      grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+    }
+
+    &[data-layout="reserve"] .p-menu__grid {
+      grid-template: repeat(2, minmax(0, 1fr)) / 1.4fr 1fr;
+
+      /* 予約のボタンを左に大きく */
+      & > :first-child {
+        grid-row: span 2;
+        --menu-font-label: var(--menu-font-name);
+      }
+    }
+  }
+
+  .p-menu__grid {
+    display: grid;
+    gap: var(--menu-gap);
+    height: 100%;
+    padding: var(--menu-gap);
+  }
+
+  .p-menu__area {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--menu-color);
+
+    &[data-kind="head"] {
+      --menu-icon: var(--menu-icon-head);
+      --menu-font-label: var(--menu-font-name);
+    }
+  }
+
+  .p-menu__fg {
+    display: grid;
+    justify-items: center;
+    gap: var(--menu-gap-sm);
+    color: var(--menu-color);
+    text-align: center;
+  }
+
+  .p-menu__icon {
+    width: var(--menu-icon);
+    height: var(--menu-icon);
+  }
+
+  .p-menu__label {
+    font: var(--font-weight-semibold) var(--menu-font-label) / var(--menu-lh) var(--font-family);
+  }
+
+  .p-menu__sub {
+    font: var(--font-weight-regular) var(--menu-font-sub) / var(--menu-lh) var(--font-family);
+  }
+
+  /* ---------- S1 テンプレートを選ぶ ---------- */
+  .p-template__list {
+    display: grid;
+    /* カードは常に3つなので auto-fit で空の列を作らず、広い画面ではカードが伸びる。1024で2列、1280以上で3列 */
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .p-template__thumb {
+    border-radius: var(--radius-sm);
+  }
+
+  .p-template__defaults {
+    display: grid;
+    max-width: var(--form-max-w); /* 説明文の行が長くなりすぎない（docs/05 の8章） */
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .p-template__defaults-title {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .p-template__defaults-list {
+    padding: 0;
+    list-style: none;
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  /* このプロトタイプでは押せない。リンクの見た目だけ残す */
+  .p-template__blank {
+    color: var(--color-link);
+    text-decoration: underline;
+  }
 }
