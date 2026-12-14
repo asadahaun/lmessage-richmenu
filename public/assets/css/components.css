@@ -9,6 +9,7 @@
     flex: none;
     width: var(--icon-md);
     height: var(--icon-md);
+    stroke-width: var(--icon-stroke); /* sprite.svg には線の太さを書いていない */
 
     &.c-icon--sm {
       width: var(--icon-sm);
@@ -67,6 +68,23 @@
       color: var(--color-white);
       cursor: not-allowed;
     }
+  }
+
+  /* ---------- ファイルを選ぶボタン。見た目はボタン、中に透明な <input type="file"> を重ねる ---------- */
+  .c-file-button {
+    position: relative;
+
+    &:has(:focus-visible) {
+      outline: var(--border-w-strong) solid var(--color-main-strong);
+      outline-offset: var(--border-w-strong);
+    }
+  }
+
+  .c-file-button__input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
   }
 
   /* ---------- 入力欄（ラベル行＋入力） ---------- */

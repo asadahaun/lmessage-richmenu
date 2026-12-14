@@ -143,6 +143,8 @@
   }
 
   .p-menu__area {
+    --area-bg: var(--menu-color); /* 塗りのアイコンの中の色に使う */
+    position: relative;
     display: grid;
     place-items: center;
     min-width: 0;
@@ -152,6 +154,20 @@
     &[data-kind="head"] {
       --menu-icon: var(--menu-icon-head);
       --menu-font-label: var(--menu-font-name);
+    }
+
+    /* 枠線・角丸（S2 のボタンの設定） */
+    &[data-border="on"] {
+      box-shadow: inset 0 0 0 calc(var(--menu-gap-sm) * 0.6) currentColor;
+      color: var(--menu-color);
+    }
+
+    &[data-radius="sm"] {
+      border-radius: var(--menu-gap);
+    }
+
+    &[data-radius="lg"] {
+      border-radius: calc(var(--menu-gap) * 3);
     }
   }
 
@@ -163,9 +179,37 @@
     text-align: center;
   }
 
-  .p-menu__icon {
+  .p-menu__icon,
+  .p-menu__img {
     width: var(--menu-icon);
     height: var(--menu-icon);
+  }
+
+  .p-menu__img {
+    object-fit: contain;
+  }
+
+  .p-menu__icon {
+    stroke-width: var(--menu-stroke-normal);
+  }
+
+  /* アイコンのスタイルと線の太さ（S3。メニュー全体でそろえる）。サムネイルと S3 の一覧でも使う */
+  :is(.p-menu, .p-icon-grid) {
+    &[data-icon-stroke="thin"] :is(.p-menu__icon, .p-icon-option__icon) {
+      stroke-width: var(--menu-stroke-thin);
+    }
+
+    &[data-icon-stroke="bold"] :is(.p-menu__icon, .p-icon-option__icon) {
+      stroke-width: var(--menu-stroke-bold);
+    }
+  }
+
+  /* 塗り：Lucide には塗りのアイコンが無いため、文字色の丸の中に地の色で線を描く（ログ #35） */
+  .p-menu[data-icon-style="fill"] .p-menu__icon {
+    padding: calc(var(--menu-icon) * 0.18);
+    border-radius: var(--radius-pill);
+    background: var(--menu-color);
+    color: var(--area-bg);
   }
 
   .p-menu__label {
@@ -211,5 +255,286 @@
   .p-template__blank {
     color: var(--color-link);
     text-decoration: underline;
+  }
+
+  /* ---------- S2 プレビューで部品を選ぶ ---------- */
+  .p-menu--editable {
+    cursor: pointer;
+
+    & .p-menu__area:hover {
+      outline: var(--border-w) dashed var(--color-main);
+      outline-offset: calc(var(--border-w) * -1);
+    }
+  }
+
+  /* 編集中の部品：緑の枠と名前のラベル（色だけで示さない） */
+  :is(.p-menu[data-selected], .p-menu__area[data-selected]) {
+    position: relative;
+    outline: var(--border-w-strong) solid var(--color-main);
+    outline-offset: calc(var(--border-w-strong) * -1);
+
+    &::after {
+      content: attr(data-part-name);
+      position: absolute;
+      inset: 0 auto auto 0;
+      padding: 0 var(--space-1);
+      border-radius: 0 0 var(--radius-sm) 0;
+      background: var(--color-main-strong);
+      color: var(--color-white);
+      font: var(--font-weight-medium) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    }
+  }
+
+  /* ---------- S2 文字・色・ロゴを編集 ---------- */
+  .p-edit__title {
+    font: var(--font-weight-medium) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
+  }
+
+  .p-edit__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .p-palette-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  /* 配色の見本：左に明るい地、右に濃い色。選択中は枠とチェック */
+  .p-palette {
+    position: relative;
+    display: flex;
+    padding: 0;
+    overflow: hidden;
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: none;
+
+    & > [data-color] {
+      width: var(--swatch-size);
+      height: var(--icon-lg);
+      background: var(--menu-color);
+    }
+
+    & .p-palette__check {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      border-radius: var(--radius-pill);
+      background: var(--color-main);
+      color: var(--color-white);
+      visibility: hidden;
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--color-main);
+      box-shadow: 0 0 0 var(--border-w) var(--color-main);
+
+      & .p-palette__check {
+        visibility: visible;
+      }
+    }
+  }
+
+  .p-part-panel {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--form-max-w);
+    padding: var(--space-4);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .p-part-panel__title {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .p-part-panel__row {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .p-part-panel__pair {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-8);
+  }
+
+  .p-part-panel__label {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-logo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .p-logo__preview {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: var(--control-h-md);
+    border: var(--border-w) dashed var(--color-text-disabled);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-logo__img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .p-icon-current {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .p-icon-current__box {
+    display: grid;
+    place-items: center;
+    width: var(--control-h-md);
+    height: var(--control-h-md);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .p-icon-current__img {
+    width: var(--icon-lg);
+    height: var(--icon-lg);
+    object-fit: contain;
+  }
+
+  /* ---------- S3 アイコンを選ぶ ---------- */
+  .p-icon-search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .p-icon-search__field {
+    position: relative;
+    flex: 1;
+  }
+
+  .p-icon-search__icon {
+    position: absolute;
+    inset: 0 auto 0 var(--space-3);
+    margin: auto 0;
+    color: var(--color-text-sub);
+  }
+
+  .p-icon-search__input {
+    padding-left: calc(var(--space-3) * 2 + var(--icon-sm));
+  }
+
+  .p-icon-style {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+
+    & .c-segment__item {
+      min-height: var(--control-h-sm);
+      padding: 0 var(--space-3);
+    }
+  }
+
+  .p-icon-style__label {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-icon-panel {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .p-icon-panel__status:empty {
+    display: none;
+  }
+
+  .p-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-2);
+    max-height: 280px; /* 一覧だけをスクロールし、フッターのボタンは見えたままにする */
+    margin: 0;
+    padding: var(--space-1);
+    overflow-y: auto;
+    border: 0;
+  }
+
+  .p-icon-grid__legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .p-icon-option {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+
+    &:has(:checked) {
+      border-color: var(--color-main);
+      box-shadow: 0 0 0 var(--border-w) var(--color-main);
+      background: var(--color-main-weak);
+    }
+
+    &:has(:focus-visible) {
+      outline: var(--border-w-strong) solid var(--color-main-strong);
+      outline-offset: var(--border-w-strong);
+    }
+  }
+
+  .p-icon-option__input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .p-icon-option__icon,
+  .p-icon-option__img {
+    width: 44%;
+    height: 44%;
+    stroke-width: var(--menu-stroke-normal);
+    object-fit: contain;
+  }
+
+  /* 一覧でも塗りの見え方を出す */
+  .p-icon-grid[data-icon-style="fill"] .p-icon-option__icon {
+    padding: 8%;
+    border-radius: var(--radius-pill);
+    background: var(--color-text);
+    color: var(--color-white);
+  }
+
+  .p-icon-footer {
+    align-items: center;
+    padding-top: var(--space-4);
+    border-top: var(--border-w) solid var(--color-border);
+  }
+
+  .p-icon-footer__note {
+    margin: 0 auto 0 0;
+    word-break: auto-phrase; /* 「適用されま／す」のように1文字だけ次の行に落ちないよう、文節で折り返す */
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 }

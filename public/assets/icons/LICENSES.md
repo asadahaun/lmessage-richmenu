@@ -4,12 +4,15 @@
 
 - 出典：https://github.com/lucide-icons/lucide （タグ `1.91.0`、2026-12-14 取得）
 - ライセンス：ISC。Feather 由来の一部のアイコン（check、chevron-*、database、info、search、upload、x など）は MIT。どちらも商用利用でき、著作権表示と許諾表示を残せばよい（全文は下）
-- 使い方：`sprite.svg` に必要な分だけをまとめ、`<svg><use href="…/sprite.svg#bell"></use></svg>` で呼び出す。線の太さは元の 2 から 1.75 に変えている（docs/05 の7章）
+- 使い方：`sprite.svg` に必要な分だけをまとめ、`<svg><use href="…/sprite.svg#bell"></use></svg>` で呼び出す。線の太さはファイルから外し、CSS（`stroke-width`）で決めている。UIは 1.75（docs/05 の7章）、メニュー画像は細・標準・太の3段階
 - 収録しているアイコン：
   - `bell`
   - `book-open`
   - `bot`
+  - `calendar`
   - `calendar-check`
+  - `camera`
+  - `car`
   - `chart-column`
   - `check`
   - `chevron-down`
@@ -19,15 +22,28 @@
   - `circle-exclamation-point`
   - `circle-question-mark`
   - `clipboard-list`
+  - `clock`
+  - `coffee`
+  - `credit-card`
   - `database`
+  - `dumbbell`
+  - `face-slightly-smiling`
   - `file-text`
+  - `flower-2`
+  - `gift`
+  - `graduation-cap`
   - `hand`
+  - `heart`
+  - `house`
   - `image`
   - `info`
   - `layout-grid`
   - `list-ordered`
+  - `mail`
   - `map-pin`
   - `message-circle`
+  - `newspaper`
+  - `percent`
   - `phone`
   - `qr-code`
   - `scissors`
@@ -35,11 +51,15 @@
   - `send`
   - `shopping-bag`
   - `sparkles`
+  - `star`
+  - `stethoscope`
   - `store`
+  - `tag`
   - `ticket`
   - `triangle-exclamation-point`
   - `upload`
   - `user-round`
+  - `users`
   - `utensils`
   - `wrench`
   - `x`

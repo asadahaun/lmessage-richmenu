@@ -203,8 +203,7 @@
     padding: var(--space-4) var(--content-pad-x) var(--space-6);
   }
 
-  /* hidden で出し入れする要素に display を書くときは :not([hidden]) を付ける（07の7章） */
-  .l-main__view:not([hidden]) {
+  .l-main__view {
     display: grid;
     gap: var(--space-4);
   }

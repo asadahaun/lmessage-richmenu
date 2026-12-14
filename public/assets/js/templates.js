@@ -1,19 +1,27 @@
-// 業種別テンプレートのデータ（docs/04 の S1）。
+// 業種別テンプレートのデータ（docs/04 の S1・S2）。
 // 色は tokens.css の --menu-color-* の名前（data-color の値）で持つ。インラインスタイルは使わない。
 // initial：そのエリアの初期設定。'url' は「予約ページを開く（URLを入れるだけ）」、'suggest' は「STEP②でおすすめを表示」。
 // 送信先のテンプレートは決めない（新しいアカウントには送るものがまだないため。意思決定ログ #13）。
+// 業種と型の並びとラベルは index.html の S1 に書いてある。
 
-// 業種（salon / restaurant / school / clinic / other）と、テンプレートの型（natural / basic / reserve）の
-// 名前と並びは index.html の S1 に書いてある。ここは中身だけを持つ。
-
-// 型ごとの配色。bg：メニュー全体の地、head：看板、button：ボタンの地と文字、primary：目立たせるボタン
-const COLORS = {
-  natural: { bg: 'blue', head: { bg: 'kinari', fg: 'dusty-blue' }, button: { bg: 'white', fg: 'blue' } },
-  basic: { bg: 'beige', button: { bg: 'white', fg: 'brown' }, primary: { bg: 'brown', fg: 'white' } },
-  reserve: { bg: 'charcoal', button: { bg: 'white', fg: 'ink' }, primary: { bg: 'gold', fg: 'charcoal' } },
+export const LAYOUT_NAMES = { natural: 'ナチュラル', basic: 'ベーシック', reserve: '予約重視' };
+export const INDUSTRY_NAMES = {
+  salon: '美容室・サロン', restaurant: '飲食店', school: 'スクール・教室', clinic: '整体・クリニック', other: 'その他',
 };
 
-// 業種ごとの中身。スクール・整体・その他は、このプロトタイプでは共通の中身を使う
+// 「全体の配色」（S2）。light：明るい地、dark：濃い地と文字、headFg：看板の文字（省略時は dark）
+export const PALETTES = [
+  { id: 'kinari-blue', name: 'キナリ×ブルー', light: 'kinari', dark: 'blue', headFg: 'dusty-blue' },
+  { id: 'white-black', name: 'ホワイト×ブラック', light: 'white', dark: 'black' },
+  { id: 'beige-brown', name: 'ベージュ×ブラウン', light: 'beige', dark: 'brown' },
+  { id: 'mint-green', name: 'ミント×グリーン', light: 'mint', dark: 'green' },
+];
+
+// 型ごとの初期の配色。予約重視だけは配色の組み合わせに無い色（チャコール×ゴールド）で始まる
+const DEFAULT_PALETTE = { natural: 'kinari-blue', basic: 'beige-brown', reserve: null };
+const RESERVE_COLORS = { bg: 'charcoal', button: { bg: 'white', fg: 'ink' }, primary: { bg: 'gold', fg: 'charcoal' } };
+
+// 業種ごとの中身。スクール・整体・その他は、このプロトタイプでは共通の中身を使う（ログ #31）
 const CONTENT = {
   salon: {
     shopName: 'Hair Salon 7:00',
@@ -40,27 +48,78 @@ const CONTENT = {
 
 export const HAS_OWN_CONTENT = new Set(['salon', 'restaurant']);
 
-// 業種と型から、メニュー画像の組み立て方を返す。
+// 業種と型から、編集できるメニューを作る。
 // areas の1つ目は、natural なら看板、basic と reserve なら目立たせるボタン（初期設定は予約ページ）
 export function buildTemplate(industryId, layoutId) {
   const content = CONTENT[HAS_OWN_CONTENT.has(industryId) ? industryId : 'common'];
-  const colors = COLORS[layoutId];
 
-  const buttons = content[layoutId].map(([label, sub, icon], index) => {
-    const isPrimary = layoutId !== 'natural' && index === 0;
-    return {
-      kind: 'button',
-      label,
-      sub,
-      icon,
-      colors: isPrimary ? colors.primary : colors.button,
-      initial: isPrimary ? 'url' : 'suggest',
-    };
-  });
+  const buttons = content[layoutId].map(([label, sub, icon], index) => ({
+    kind: 'button',
+    primary: layoutId !== 'natural' && index === 0,
+    label,
+    sub,
+    icon,
+    image: null, // 自分の画像（S3 でアップロード）
+    colors: { bg: 'white', fg: 'ink' },
+    border: false,
+    radius: 'none',
+    initial: layoutId !== 'natural' && index === 0 ? 'url' : 'suggest',
+  }));
 
   const areas = layoutId === 'natural'
-    ? [{ kind: 'head', label: content.shopName, icon: content.headIcon, colors: colors.head, initial: 'url' }, ...buttons]
+    ? [{ kind: 'head', label: content.shopName, sub: '', icon: content.headIcon, image: null, colors: { bg: 'white', fg: 'ink' }, border: false, radius: 'none', initial: 'url' }, ...buttons]
     : buttons;
 
-  return { layout: layoutId, bg: colors.bg, areas };
+  const menu = {
+    source: { industry: industryId, layout: layoutId },
+    layout: layoutId,
+    name: LAYOUT_NAMES[layoutId],
+    bg: 'white',
+    palette: null,
+    iconStyle: 'line', // 'line' | 'fill'（S3。メニュー全体でそろえる）
+    iconStroke: 'normal', // 'thin' | 'normal' | 'bold'
+    areas,
+  };
+
+  if (DEFAULT_PALETTE[layoutId]) {
+    applyPalette(menu, DEFAULT_PALETTE[layoutId]);
+  } else {
+    menu.bg = RESERVE_COLORS.bg;
+    for (const area of menu.areas) {
+      area.colors = { ...(area.primary ? RESERVE_COLORS.primary : RESERVE_COLORS.button) };
+    }
+  }
+  return menu;
+}
+
+// 「全体の配色」を当てる。看板・下段・ボタンの色をまとめて変える（docs/04 の S2）
+export function applyPalette(menu, paletteId) {
+  const { light, dark, headFg = dark } = PALETTES.find((palette) => palette.id === paletteId);
+  menu.palette = paletteId;
+
+  // ナチュラルと予約重視は濃い地にボタンを白く浮かせる。ベーシックは明るい地に白いボタン
+  menu.bg = menu.layout === 'basic' ? light : dark;
+  const plainBg = menu.layout === 'basic' && light === 'white' ? 'kinari' : 'white'; // 地とボタンが同じ白にならないように
+
+  for (const area of menu.areas) {
+    if (area.kind === 'head') {
+      area.colors = { bg: light, fg: headFg };
+    } else if (area.primary) {
+      area.colors = menu.layout === 'reserve' ? { bg: light, fg: dark } : { bg: dark, fg: 'white' };
+    } else {
+      area.colors = { bg: plainBg, fg: dark };
+    }
+  }
+}
+
+// 部品の名前（S2 のチップ、プレビューの枠のラベル）
+export function partName(menu, part) {
+  if (part === 'bg') return menu.layout === 'natural' ? '下段の背景' : '背景';
+  const area = menu.areas[part];
+  if (area.kind === 'head') return '看板';
+  return `ボタン${buttonNumber(menu, part)}`;
+}
+
+export function buttonNumber(menu, index) {
+  return menu.areas.slice(0, index + 1).filter((area) => area.kind === 'button').length;
 }
