@@ -1,12 +1,22 @@
 // 状態（CLAUDE.md：JSのオブジェクトで持ち、保存しない。リロードで初期状態に戻る）。
 // 画面は subscribe() で変更を受け取り、状態を読んで属性とテキストだけを書き換える。
+import { buildTemplate } from './templates.js';
 
 const state = {
-  industry: 'salon', // 業種（templates.js の INDUSTRIES の id）
-  layout: 'natural', // テンプレートの型（templates.js の LAYOUTS の id）
+  industry: 'salon', // 業種（S1）
+  layout: 'natural', // テンプレートの型（S1）
+  menu: null, // 編集中のメニュー（S2 以降）。templates.js の buildTemplate() の形
+  selectedPart: null, // S2 で編集中の部品：'bg' か areas の番号
+  uploads: [], // S3 でアップロードした画像 { id, url, name }
 };
 
 const listeners = new Set();
+
+function notify() {
+  for (const listener of listeners) {
+    listener(state);
+  }
+}
 
 export function getState() {
   return state;
@@ -14,12 +24,26 @@ export function getState() {
 
 export function setState(patch) {
   Object.assign(state, patch);
-  for (const listener of listeners) {
-    listener(state);
-  }
+  notify();
+}
+
+// 入れ子の値（menu の中など）を書き換えるとき
+export function update(change) {
+  change(state);
+  notify();
 }
 
 export function subscribe(listener) {
   listeners.add(listener);
   listener(state);
+}
+
+// S2 以降に入ったとき、編集中のメニューを用意する。
+// S1 で選んだテンプレートが変わっていなければ、それまでの編集を残す
+export function ensureMenu() {
+  const { menu, industry, layout } = state;
+  if (menu && menu.source.industry === industry && menu.source.layout === layout) return;
+
+  const next = buildTemplate(industry, layout);
+  setState({ menu: next, selectedPart: 0 });
 }
