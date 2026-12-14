@@ -6,8 +6,9 @@
    ========================================================= */
 
 /* 上書きの順番。後ろのレイヤーほど優先される（07の2章）。
-   すべてのCSSをどれかのレイヤーに入れ、レイヤーの外には書かない。 */
-@layer tokens, base, layout, components, page;
+   すべてのCSSをどれかのレイヤーに入れ、レイヤーの外には書かない。
+   state は hidden 属性だけを置く、いちばん強いレイヤー（base.css の末尾） */
+@layer tokens, base, layout, components, page, state;
 
 @layer tokens {
 :root {
@@ -70,6 +71,9 @@
   --menu-icon: 7cqi;
   --menu-icon-head: 9cqi;
   --menu-lh: 1.25;
+  --menu-stroke-thin: 1.25;   /* アイコンの線の太さ：細・標準・太（S3。メニュー全体でそろえる） */
+  --menu-stroke-normal: 1.75;
+  --menu-stroke-bold: 2.5;
 
   /* ---------- Typography（課題指定） ---------- */
   --font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
@@ -113,6 +117,7 @@
   --icon-sm: 16px;       /* アイコンの大きさは3段階だけ（docs/05 の7章） */
   --icon-md: 20px;
   --icon-lg: 24px;
+  --icon-stroke: 1.75;   /* UIのアイコンの線の太さ（docs/05 の7章） */
   --swatch-size: 24px;   /* 色見本の直径 */
   --phone-bezel: 8px;    /* スマホプレビューの黒枠の太さ */
   --radius-device: 32px; /* スマホプレビューの角丸 */
