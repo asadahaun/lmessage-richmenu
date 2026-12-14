@@ -1,6 +1,7 @@
 // ルーター：URL のハッシュ（#s1〜#s7、#e0、#e1）で画面を切り替える。
 // 見た目は変えず、hidden・href・aria-current・data-status の付け外しだけを行う（docs/07 の4-1）。
 import { initSidebar } from './sidebar.js';
+import { initTemplateScreen } from './screens/s1-template.js';
 
 // screen：表示する <section>、step：左のステップ表示の現在地（編集画面以外は null）、dialog：上に開くモーダル
 const ROUTES = {
@@ -23,6 +24,9 @@ const steps = document.querySelectorAll('.c-stepper__item');
 const dialogs = document.querySelectorAll('dialog[data-screen]');
 
 const currentId = () => location.hash.slice(1);
+// 画面の要素の id は「screen-〈ハッシュ〉」。ハッシュと同じ id にするとブラウザがその要素まで自動でスクロールするため
+const screenEl = (routeId) => document.getElementById(`screen-${routeId}`);
+const routeIdOf = (el) => el.id.replace('screen-', '');
 let previousRoute = null;
 const openers = new WeakMap(); // モーダルごとに、それを開いた要素
 let pendingOpener = null;
@@ -37,13 +41,13 @@ function render({ moveFocus }) {
   }
 
   for (const screen of screens) {
-    screen.hidden = screen.id !== route.screen;
+    screen.hidden = routeIdOf(screen) !== route.screen;
   }
   editorView.hidden = route.step === null;
   updateStepper(route.step);
   updateDialogs(route.dialog);
 
-  const page = document.getElementById(route.dialog ?? route.screen);
+  const page = screenEl(route.dialog ?? route.screen);
   document.title = `${page.dataset.screen} | ${APP_TITLE}`;
 
   // フォーカスの移し先（モーダルを開いたときは showModal() が中に移すので何もしない）
@@ -54,9 +58,10 @@ function render({ moveFocus }) {
   if (moveFocus && !route.dialog) {
     const closedDialog = previousRoute?.screen === route.screen ? previousRoute.dialog : null;
     if (closedDialog) {
-      openers.get(document.getElementById(closedDialog))?.focus();
+      openers.get(screenEl(closedDialog))?.focus();
     } else if (previousRoute?.screen !== route.screen) {
-      page.querySelector('[tabindex="-1"]')?.focus();
+      window.scrollTo({ top: 0 }); // 前の画面の下のほうから、新しい画面の先頭に戻す
+      page.querySelector('[tabindex="-1"]')?.focus({ preventScroll: true });
     }
   }
   previousRoute = route;
@@ -85,11 +90,12 @@ function updateStepper(current) {
 
 function updateDialogs(openId) {
   for (const dialog of dialogs) {
-    if (dialog.id === openId && !dialog.open) {
+    const id = routeIdOf(dialog);
+    if (id === openId && !dialog.open) {
       openers.set(dialog, pendingOpener ?? document.activeElement);
       pendingOpener = null;
       dialog.showModal();
-    } else if (dialog.id !== openId && dialog.open) {
+    } else if (id !== openId && dialog.open) {
       dialog.close();
     }
   }
@@ -99,8 +105,9 @@ function updateDialogs(openId) {
 // 開いた要素へのフォーカスの戻しは、ハッシュが変わったあとの render() で行う
 for (const dialog of dialogs) {
   dialog.addEventListener('close', () => {
-    if (currentId() === dialog.id) {
-      location.replace(`#${ROUTES[dialog.id].screen}`);
+    const id = routeIdOf(dialog);
+    if (currentId() === id) {
+      location.replace(`#${ROUTES[id].screen}`);
     }
   });
 }
@@ -115,5 +122,6 @@ document.addEventListener('click', (event) => {
 });
 
 window.addEventListener('hashchange', () => render({ moveFocus: true }));
+initTemplateScreen();
 render({ moveFocus: false });
 initSidebar();
