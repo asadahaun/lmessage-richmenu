@@ -5,6 +5,10 @@ import { initTemplateScreen } from './screens/s1-template.js';
 import { initEditScreen } from './screens/s2-edit.js';
 import { initIconDialog } from './screens/s3-icon.js';
 import { initAreaScreen } from './screens/s4-area.js';
+import { initSettingsScreen } from './screens/s5-settings.js';
+import { initConfirmDialog } from './screens/s6-confirm.js';
+import { initListScreen } from './screens/s7-list.js';
+import { initGoToUnset } from './publish.js';
 
 // screen：表示する <section>、step：左のステップ表示の現在地（編集画面以外は null）、dialog：上に開くモーダル
 const ROUTES = {
@@ -133,5 +137,9 @@ initTemplateScreen();
 initEditScreen();
 initIconDialog();
 initAreaScreen();
+initSettingsScreen();
+initConfirmDialog();
+initListScreen();
+initGoToUnset();
 render({ moveFocus: false });
 initSidebar();
