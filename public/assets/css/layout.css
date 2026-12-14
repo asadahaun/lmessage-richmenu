@@ -1,0 +1,260 @@
+/* =========================================================
+   Layout — 管理画面の枠（上部バー、サイドメニュー、コンテンツ領域、編集カードの枠とフッター）
+   幅の方針：docs/05_design-system.md 8章、書き方：docs/07_coding-guidelines.md 5章
+   ========================================================= */
+@layer layout {
+  /* ---------- 全体の枠 ---------- */
+  .l-app {
+    display: grid;
+    grid-template:
+      "topbar topbar" var(--topbar-h)
+      "sidebar main" 1fr
+      / var(--sidebar-track) minmax(0, 1fr);
+    min-width: var(--layout-min-width); /* これより狭いと横スクロール */
+    min-height: 100dvh;
+
+    /* 1280px以上で、利用者が手動で折りたたんだとき */
+    &[data-sidebar="collapsed"] {
+      --sidebar-track: var(--sidebar-w-collapsed);
+    }
+  }
+
+  /* ---------- 上部バー ---------- */
+  .l-topbar {
+    grid-area: topbar;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding-inline: var(--space-5);
+    border-bottom: var(--border-w) solid var(--color-border);
+    background: var(--color-white);
+  }
+
+  .l-topbar__brand {
+    font: var(--font-weight-semibold) var(--text-screen-size) / var(--text-screen-lh) var(--font-family);
+    color: var(--color-main-strong);
+    white-space: nowrap;
+  }
+
+  .l-topbar__account {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    width: 300px;
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+  }
+
+  .l-topbar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0 0 0 auto; /* 右端に寄せる */
+  }
+
+  /* ---------- サイドメニュー ---------- */
+  .l-sidebar {
+    grid-area: sidebar;
+    position: sticky;
+    top: var(--topbar-h);
+    z-index: 1;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto; /* メニューだけがスクロールし、開閉ボタンは下端に残る */
+    height: calc(100dvh - var(--topbar-h));
+    border-right: var(--border-w) solid var(--color-border);
+    background: var(--color-white);
+
+    /* 1280px未満で手動で開いたとき：列の幅（64）は変えず、中身の上に重ねて表示する */
+    @media (width < 1280px) {
+      .l-app[data-sidebar="open"] & {
+        width: var(--sidebar-w);
+        box-shadow: var(--shadow-modal);
+      }
+    }
+  }
+
+  .l-sidebar__nav {
+    overflow-y: auto;
+    padding-block: var(--space-2);
+  }
+
+  .l-sidebar__heading {
+    padding: var(--space-3) var(--space-4) var(--space-1);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    color: var(--color-text-sub);
+    white-space: nowrap;
+  }
+
+  .l-sidebar__list {
+    padding: 0;
+    list-style: none; /* Safari で一覧の意味が消えないよう、HTML 側に role="list" を付ける */
+  }
+
+  .l-sidebar__link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--tap-min);
+    margin: 0 var(--space-2) 0 0;
+    padding-inline: var(--space-4);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    color: var(--color-text);
+    text-decoration: none;
+    white-space: nowrap;
+
+    &[href]:hover {
+      background: var(--color-bg-hover);
+    }
+
+    &[aria-current="page"] {
+      background: var(--color-link-weak);
+      color: var(--color-link-strong);
+      font-weight: var(--font-weight-medium);
+    }
+  }
+
+  .l-sidebar__toggle {
+    display: grid;
+    place-items: center;
+    min-height: var(--tap-min);
+    border: 0;
+    border-top: var(--border-w) solid var(--color-border);
+    background: var(--color-white);
+    color: var(--color-text-sub);
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+
+    /* 閉じているときは「＞」の向きにする */
+    &[aria-expanded="false"] .l-sidebar__toggle-mark {
+      rotate: 180deg;
+    }
+  }
+
+  /* 折りたたみ時：見出しと文字は、読み上げのために残して見た目だけ隠す。
+     「手動で折りたたんだとき」と「1280px未満で開いていないとき」の2か所で同じ指定になる */
+  .l-app[data-sidebar="collapsed"] :is(.l-sidebar__heading, .l-sidebar__label) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  @media (width < 1280px) {
+    .l-app:not([data-sidebar="open"]) :is(.l-sidebar__heading, .l-sidebar__label) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  /* ---------- コンテンツ領域 ---------- */
+  .l-main {
+    grid-area: main;
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--content-pad-x) var(--space-6);
+  }
+
+  /* hidden で出し入れする要素に display を書くときは :not([hidden]) を付ける（07の7章） */
+  .l-main__view:not([hidden]) {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  /* ---------- タイトルカード（パンくず、画面名、管理名、フォルダ） ---------- */
+  .l-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--space-6);
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+  }
+
+  .l-page-header__crumb {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    color: var(--color-text-sub);
+  }
+
+  .l-page-header__title {
+    font: var(--font-weight-medium) var(--text-screen-size) / var(--text-screen-lh) var(--font-family);
+  }
+
+  .l-page-header__meta {
+    display: grid;
+    grid-template-columns: 300px 200px;
+    gap: var(--space-3);
+  }
+
+  /* ---------- 編集画面：左のステップ ＋ 編集カード ---------- */
+  .l-editor {
+    display: grid;
+    grid-template-columns: var(--stepper-w) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+  }
+
+  .l-editor__steps {
+    padding: var(--space-6) var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+  }
+
+  .l-editor__card {
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+  }
+
+  .l-editor__head {
+    margin: var(--space-4) var(--space-4) 0;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-section);
+    font: var(--font-weight-medium) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
+  }
+
+  .l-editor__body {
+    padding: var(--space-4) var(--space-6);
+  }
+
+  /* 反映タイミングと「戻る／次へ」。長い画面でもボタンが常に見えるよう、画面の下端に貼りつける */
+  .l-editor__footer {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-6);
+    border-top: var(--border-w) solid var(--color-border);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    background: var(--color-white);
+  }
+
+  .l-editor__timing {
+    font-weight: var(--font-weight-medium);
+
+    & .l-editor__timing-value {
+      margin: 0 0 0 var(--space-3);
+      font-weight: var(--font-weight-regular);
+      color: var(--color-text-sub);
+    }
+  }
+
+  .l-editor__actions {
+    display: flex;
+    gap: var(--space-2);
+  }
+}
