@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/prototype.css">
   <script type="module" src="../assets/js/main.js"></script>
 </head>
 <body>
@@ -19,13 +21,13 @@
   <header class="l-topbar">
     <span class="l-topbar__brand">L Message</span>
     <button type="button" class="l-topbar__account" aria-label="アカウントを切り替える（現在：Hair Salon 7:00）">
-      <span>Hair Salon 7:00</span><span aria-hidden="true">▾</span>
+      <span>Hair Salon 7:00</span><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg>
     </button>
     <div class="l-topbar__actions">
-      <button type="button">アップグレード</button>
-      <button type="button">配信数</button>
-      <button type="button">サポート</button>
-      <button type="button">お知らせ</button>
+      <button type="button" class="l-topbar__upgrade"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#sparkles"></use></svg>アップグレード</button>
+      <button type="button" class="l-topbar__action"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#message-circle"></use></svg>配信数</button>
+      <button type="button" class="l-topbar__action"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-question-mark"></use></svg>サポート</button>
+      <button type="button" class="l-topbar__action"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#bell"></use></svg>お知らせ</button>
     </div>
   </header>
 
@@ -36,30 +38,30 @@
       <h2 class="l-sidebar__heading">お気に入り</h2>
       <h2 class="l-sidebar__heading">メッセージ関連</h2>
       <ul class="l-sidebar__list" role="list">
-        <li><a class="l-sidebar__link"><span class="l-sidebar__label">1:1チャット</span></a></li>
-        <li><a class="l-sidebar__link"><span class="l-sidebar__label">テンプレート</span></a></li>
-        <li><a class="l-sidebar__link"><span class="l-sidebar__label">メッセージ配信</span></a></li>
-        <li><a class="l-sidebar__link"><span class="l-sidebar__label">ステップ配信</span></a></li>
-        <li><a class="l-sidebar__link"><span class="l-sidebar__label">あいさつメッセージ</span></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#message-circle"></use></svg><span class="l-sidebar__label">1:1チャット</span></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#file-text"></use></svg><span class="l-sidebar__label">テンプレート</span></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#send"></use></svg><span class="l-sidebar__label">メッセージ配信</span></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#list-ordered"></use></svg><span class="l-sidebar__label">ステップ配信</span></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#hand"></use></svg><span class="l-sidebar__label">あいさつメッセージ</span></a></li>
       </ul>
       <h2 class="l-sidebar__heading">よく使われる機能</h2>
       <ul class="l-sidebar__list" role="list">
-        <li><a class="l-sidebar__link" href="#s7" aria-current="page"><span class="l-sidebar__label">リッチメニュー</span></a></li>
-        <li><a class="l-sidebar__link"><span class="l-sidebar__label">フォーム作成</span></a></li>
-        <li><a class="l-sidebar__link"><span class="l-sidebar__label">自動応答</span></a></li>
-        <li><a class="l-sidebar__link"><span class="l-sidebar__label">QRコードアクション</span></a></li>
-        <li><a class="l-sidebar__link"><span class="l-sidebar__label">データ管理</span></a></li>
+        <li><a class="l-sidebar__link" href="#s7" aria-current="page"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#layout-grid"></use></svg><span class="l-sidebar__label">リッチメニュー</span></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#clipboard-list"></use></svg><span class="l-sidebar__label">フォーム作成</span></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#bot"></use></svg><span class="l-sidebar__label">自動応答</span></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#qr-code"></use></svg><span class="l-sidebar__label">QRコードアクション</span></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#database"></use></svg><span class="l-sidebar__label">データ管理</span></a></li>
       </ul>
       <h2 class="l-sidebar__heading">その他の機能</h2>
       <ul class="l-sidebar__list" role="list">
-        <li><a class="l-sidebar__link"><span class="l-sidebar__label">予約管理</span></a></li>
-        <li><a class="l-sidebar__link"><span class="l-sidebar__label">商品販売</span></a></li>
-        <li><a class="l-sidebar__link"><span class="l-sidebar__label">データ分析</span></a></li>
-        <li><a class="l-sidebar__link"><span class="l-sidebar__label">便利ツール</span></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#calendar-check"></use></svg><span class="l-sidebar__label">予約管理</span></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#store"></use></svg><span class="l-sidebar__label">商品販売</span></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#chart-column"></use></svg><span class="l-sidebar__label">データ分析</span></a></li>
+        <li><a class="l-sidebar__link"><svg class="c-icon l-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#wrench"></use></svg><span class="l-sidebar__label">便利ツール</span></a></li>
       </ul>
     </nav>
     <button type="button" class="l-sidebar__toggle" aria-controls="sidebar" aria-expanded="true" aria-label="サイドメニューを開く・閉じる">
-      <span class="l-sidebar__toggle-mark" aria-hidden="true">＜</span>
+      <svg class="c-icon l-sidebar__toggle-mark" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-left"></use></svg>
     </button>
   </aside>
 
@@ -75,36 +77,45 @@
           <h1 class="l-page-header__title">リッチメニュー 編集</h1>
         </div>
         <div class="l-page-header__meta">
-          <label>管理名 <input type="text" value="メインメニュー" maxlength="50"></label>
-          <label>フォルダ
-            <select>
+          <div class="c-field">
+            <div class="c-field__label-row">
+              <label for="menu-name">管理名</label>
+              <span class="c-field__count" aria-hidden="true">7 / 50</span>
+            </div>
+            <input class="c-input" id="menu-name" type="text" value="メインメニュー" maxlength="50">
+          </div>
+          <div class="c-field">
+            <div class="c-field__label-row">
+              <label for="menu-folder">フォルダ</label>
+            </div>
+            <select class="c-input" id="menu-folder">
               <option>未分類</option>
             </select>
-          </label>
+          </div>
         </div>
       </div>
 
       <div class="l-editor">
         <!-- ステップ表示。見た目は components.css（セッション02）で付ける。
              data-target は完了済みのときだけ main.js が href にする -->
-        <nav class="l-editor__steps c-stepper" aria-label="編集のステップ">
+        <nav class="l-editor__steps" aria-label="編集のステップ">
           <ol class="c-stepper__list" role="list">
             <li class="c-stepper__item" data-step="1">
               <a class="c-stepper__link" data-target="#s2">
-                <span class="c-stepper__num">1</span>
-                <span class="c-stepper__text">画像<small class="c-stepper__note">テンプレート・アップロード</small></span>
+                <span class="c-stepper__num"><span class="c-stepper__digit">1</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+                <span><span class="c-stepper__label">画像</span><small class="c-stepper__note">テンプレート・アップロード</small></span>
               </a>
             </li>
             <li class="c-stepper__item" data-step="2">
               <a class="c-stepper__link" data-target="#s4">
-                <span class="c-stepper__num">2</span>
-                <span class="c-stepper__text">タップエリアとアクション<small class="c-stepper__note">エリアごとに設定</small></span>
+                <span class="c-stepper__num"><span class="c-stepper__digit">2</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+                <span><span class="c-stepper__label">タップエリアとアクション</span><small class="c-stepper__note">エリアごとに設定</small></span>
               </a>
             </li>
             <li class="c-stepper__item" data-step="3">
               <a class="c-stepper__link" data-target="#s5">
-                <span class="c-stepper__num">3</span>
-                <span class="c-stepper__text">詳細設定<small class="c-stepper__note">保存して表示</small></span>
+                <span class="c-stepper__num"><span class="c-stepper__digit">3</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+                <span><span class="c-stepper__label">詳細設定</span><small class="c-stepper__note">保存して表示</small></span>
               </a>
             </li>
           </ol>
@@ -115,7 +126,7 @@
           <h2 class="l-editor__head" id="s1-title" tabindex="-1">STEP① リッチメニュー画像</h2>
           <div class="l-editor__body"></div>
           <footer class="l-editor__footer">
-            <p class="l-editor__timing">編集内容の友だちへの反映タイミング<span class="l-editor__timing-value">保存後すぐ</span></p>
+            <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
               <button type="button" class="c-button">下書き保存</button>
               <a class="c-button c-button--primary" href="#s2">このテンプレートで編集 ＞</a>
@@ -130,7 +141,7 @@
             <p><a href="#s3">アイコンを選ぶ（S3 を開く）</a></p>
           </div>
           <footer class="l-editor__footer">
-            <p class="l-editor__timing">編集内容の友だちへの反映タイミング<span class="l-editor__timing-value">保存後すぐ</span></p>
+            <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
               <button type="button" class="c-button">下書き保存</button>
               <a class="c-button c-button--primary" href="#s4">次へ ＞</a>
@@ -143,7 +154,7 @@
           <h2 class="l-editor__head" id="s4-title" tabindex="-1">STEP② タップ時アクションの設定</h2>
           <div class="l-editor__body"></div>
           <footer class="l-editor__footer">
-            <p class="l-editor__timing">編集内容の友だちへの反映タイミング<span class="l-editor__timing-value">保存後すぐ</span></p>
+            <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
               <a class="c-button" href="#s2">＜ 戻る</a>
               <a class="c-button c-button--primary" href="#s5">次へ ＞</a>
@@ -156,7 +167,7 @@
           <h2 class="l-editor__head" id="s5-title" tabindex="-1">STEP③ 詳細設定</h2>
           <div class="l-editor__body"></div>
           <footer class="l-editor__footer">
-            <p class="l-editor__timing">編集内容の友だちへの反映タイミング<span class="l-editor__timing-value">保存後すぐ</span></p>
+            <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
               <a class="c-button" href="#s4">＜ 戻る</a>
               <button type="button" class="c-button">下書き保存</button>
@@ -170,7 +181,7 @@
           <h2 class="l-editor__head" id="e0-title" tabindex="-1">STEP① リッチメニュー画像</h2>
           <div class="l-editor__body"></div>
           <footer class="l-editor__footer">
-            <p class="l-editor__timing">編集内容の友だちへの反映タイミング<span class="l-editor__timing-value">保存後すぐ</span></p>
+            <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
               <button type="button" class="c-button">下書き保存</button>
               <button type="button" class="c-button c-button--primary" disabled>次へ ＞</button>
@@ -183,7 +194,7 @@
           <h2 class="l-editor__head" id="e1-title" tabindex="-1">STEP① リッチメニュー画像</h2>
           <div class="l-editor__body"></div>
           <footer class="l-editor__footer">
-            <p class="l-editor__timing">編集内容の友だちへの反映タイミング<span class="l-editor__timing-value">保存後すぐ</span></p>
+            <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
               <button type="button" class="c-button">下書き保存</button>
               <button type="button" class="c-button c-button--primary" disabled>次へ ＞</button>
@@ -202,11 +213,15 @@
   </main>
 </div>
 
-<!-- ===== モーダル。見た目とフォーカスの閉じ込めは components.css / セッション02 ===== -->
+<!-- ===== モーダル。Esc で閉じ、開いている間は背面を操作できない（<dialog> の showModal() の標準の動き） ===== -->
 <!-- S3 アイコンを選ぶ（S2 の上に開く） -->
-<dialog class="c-modal" id="s3" data-screen="アイコンを選ぶ" aria-labelledby="s3-title">
-  <h2 id="s3-title">アイコンを選ぶ：ボタン1「ABOUT（お店の紹介）」</h2>
-  <form method="dialog">
+<dialog class="c-modal c-modal--large" id="s3" data-screen="アイコンを選ぶ" aria-labelledby="s3-title">
+  <div class="c-modal__header">
+    <h2 class="c-modal__title" id="s3-title">アイコンを選ぶ：ボタン1「ABOUT（お店の紹介）」</h2>
+    <form method="dialog"><button class="c-modal__close" aria-label="閉じる"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg></button></form>
+  </div>
+  <div class="c-modal__body"></div>
+  <form class="c-modal__footer" method="dialog">
     <button class="c-button">キャンセル</button>
     <button class="c-button c-button--primary">このアイコンにする</button>
   </form>
@@ -214,10 +229,17 @@
 
 <!-- S6 表示前の確認（S5 の上に開く） -->
 <dialog class="c-modal" id="s6" data-screen="表示前の確認" aria-labelledby="s6-title">
-  <h2 id="s6-title">友だちに表示しますか？</h2>
-  <p>保存すると、すぐにトーク画面のメニューが切り替わります。</p>
-  <a class="c-button" href="#s4">STEP②に戻って設定する</a>
-  <a class="c-button c-button--primary" href="#s7">このまま表示する</a>
+  <div class="c-modal__header">
+    <h2 class="c-modal__title" id="s6-title">友だちに表示しますか？</h2>
+    <form method="dialog"><button class="c-modal__close" aria-label="閉じる"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg></button></form>
+  </div>
+  <div class="c-modal__body">
+    <p>保存すると、すぐにトーク画面のメニューが切り替わります。</p>
+  </div>
+  <div class="c-modal__footer">
+    <a class="c-button" href="#s4">STEP②に戻って設定する</a>
+    <a class="c-button c-button--primary" href="#s7">このまま表示する</a>
+  </div>
 </dialog>
 </body>
 </html>
