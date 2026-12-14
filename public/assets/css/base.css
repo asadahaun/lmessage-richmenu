@@ -75,3 +75,12 @@
     outline-offset: var(--border-w-strong);
   }
 }
+
+/* hidden 属性を付けた要素は、どの部品が display を書いていても必ず隠す。
+   ブラウザ標準の [hidden] { display: none } は作者のCSSより弱く、部品の display に負けるため、
+   いちばん後ろのレイヤーに置き、重要度の指定（important）を使わずに勝たせる */
+@layer state {
+  [hidden] {
+    display: none;
+  }
+}
