@@ -9,7 +9,6 @@
   - `arrow-left-right`
   - `bell`
   - `book-open`
-  - `bot`
   - `calendar`
   - `calendar-check`
   - `camera`
@@ -22,12 +21,11 @@
   - `circle-check`
   - `circle-exclamation-point`
   - `circle-question-mark`
-  - `clipboard-list`
+  - `circle-x`
   - `clock`
   - `clock-arrow-up`
   - `coffee`
   - `credit-card`
-  - `database`
   - `dumbbell`
   - `ellipsis`
   - `face-slightly-smiling`
@@ -35,17 +33,19 @@
   - `flower-2`
   - `gift`
   - `graduation-cap`
-  - `hand`
   - `heart`
   - `house`
   - `image`
   - `info`
-  - `layout-grid`
-  - `list-ordered`
+  - `log-out`
   - `mail`
   - `map-pin`
   - `message-circle`
+  - `message-circle-more`
+  - `messages-square`
+  - `network`
   - `newspaper`
+  - `notepad-text`
   - `percent`
   - `phone`
   - `qr-code`
@@ -54,16 +54,21 @@
   - `send`
   - `shopping-bag`
   - `sparkles`
+  - `square-menu`
   - `star`
   - `stethoscope`
   - `store`
+  - `table`
   - `tag`
   - `ticket`
   - `triangle-exclamation-point`
   - `upload`
   - `user-round`
+  - `user-round-plus`
   - `users`
   - `utensils`
+  - `volume-1`
+  - `wallet`
   - `wrench`
   - `x`
 

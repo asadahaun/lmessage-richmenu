@@ -694,11 +694,10 @@
     color: var(--color-main-strong);
   }
 
-  /* 設定パネルは1280で約450pxしかないため、タブとタブの列の左右の余白を8に詰めて1行に収める。
+  /* 設定パネルは1280で約440pxしかないため、タブの左右の余白を8に詰め、列の余白はなくして1行に収める。
      それより狭い幅（1024など）では、3つ目のタブを次の行に送る */
   .p-action__tabs {
     flex-wrap: wrap;
-    padding-inline: var(--space-2);
 
     & .c-tabs__tab {
       padding: 0 var(--space-2);
