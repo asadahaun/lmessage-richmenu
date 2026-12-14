@@ -455,10 +455,12 @@
   }
 
   .c-notice__title {
+    word-break: auto-phrase; /* 「あり／ます」のように語の途中で折り返さない */
     font-weight: var(--font-weight-semibold);
   }
 
   .c-notice__text {
+    word-break: auto-phrase;
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 
@@ -564,5 +566,38 @@
     background: var(--color-white);
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
     text-align: center;
+  }
+
+  /* ---------- トースト（S7）。画面の下中央に重ねて出す ---------- */
+  .c-toast {
+    position: fixed;
+    inset: auto auto var(--space-6) 50%;
+    translate: -50% 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    max-width: min(560px, 100vw - var(--space-6) * 2);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-text);
+    color: var(--color-white);
+    box-shadow: var(--shadow-modal);
+  }
+
+  .c-toast__icon {
+    flex: none;
+  }
+
+  /* 濃い地の上のリンク風のボタン。白地用のリンク色は暗い地で読めないため、白に下線 */
+  .c-toast__action {
+    flex: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-white);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: underline;
   }
 }
