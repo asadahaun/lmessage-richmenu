@@ -1,8 +1,15 @@
 /* =========================================================
    Design tokens — L Message リッチメニュー改善プロトタイプ
    出典：課題ページ「6. デザイン要件」のフォント・カラー指定
-   ルール：色・文字サイズ・余白の生の値は、このファイル以外に書かない。
+   ルール：色・文字サイズ・余白・線の太さの生の値は、このファイル以外に書かない。
+   書き方：docs/07_coding-guidelines.md
    ========================================================= */
+
+/* 上書きの順番。後ろのレイヤーほど優先される（07の2章）。
+   すべてのCSSをどれかのレイヤーに入れ、レイヤーの外には書かない。 */
+@layer tokens, base, layout, components, page;
+
+@layer tokens {
 :root {
   color-scheme: light;
 
@@ -36,6 +43,22 @@
   /* ---------- Overlay（課題指定外） ---------- */
   --color-overlay: rgba(34, 34, 34, 0.45); /* モーダルの背面。テキスト色#222を45% */
 
+  /* ---------- Menu color: プレビュー内のメニュー画像の色（課題指定外。ワイヤーの値） ----------
+     管理画面のUIの色とは別物。利用者が色見本から選ぶので、名前は画面に出す色の名前と揃える。
+     配色（看板 × 下段・ボタン）の組み合わせは prototype.css の data-palette で作る。 */
+  --menu-color-white: #ffffff;    /* ホワイト */
+  --menu-color-kinari: #f6f2e7;   /* キナリ */
+  --menu-color-beige: #e9e2d6;    /* ベージュ */
+  --menu-color-mint: #f3f7f4;     /* ミント */
+  --menu-color-blue: #4a70c8;     /* ブルー */
+  --menu-color-black: #2b2b2b;    /* ブラック */
+  --menu-color-brown: #8b6f55;    /* ブラウン */
+  --menu-color-green: #2f6f5e;    /* グリーン */
+  --menu-color-charcoal: #2f3a35; /* チャコール（予約重視テンプレートの地） */
+  --menu-color-gold: #d9b26a;     /* ゴールド（予約重視テンプレートの予約ボタン） */
+  --menu-color-dusty-blue: #7a8bb0; /* ダスティブルー（文字色） */
+  --menu-color-ink: #222222;      /* インク（文字色） */
+
   /* ---------- Typography（課題指定） ---------- */
   --font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
   --font-weight-regular: 400;  /* W4 */
@@ -67,6 +90,9 @@
   --radius-pill: 999px;
   --shadow-modal: 0 10px 30px rgba(0, 0, 0, 0.2);
 
+  --border-w: 1px;         /* 枠線、区切り線 */
+  --border-w-strong: 2px;  /* 選択中の枠、タップエリアの枠、フォーカスリング、タブの下線 */
+
   --control-h-md: 40px;  /* 主要ボタン */
   --control-h-sm: 32px;  /* 小ボタン */
   --input-h: 40px;       /* 入力欄 */
@@ -76,9 +102,10 @@
   --layout-design-width: 1280px; /* デザインの基準幅（課題指定）。固定幅ではない */
   --layout-min-width: 1024px;    /* これより狭いと横スクロール */
   --topbar-h: 56px;              /* 上部バー：上に固定、横幅いっぱい */
-  --sidebar-w: 216px;            /* サイドメニュー：左に固定、縦は画面いっぱい */
-  --sidebar-w-collapsed: 64px;   /* 折りたたみ時（アイコンのみ）。1280px未満では自動で折りたたむ */
-  --content-pad-x: 24px;         /* コンテンツ領域の左右の余白（1440px以上は32px） */
+  --sidebar-w: 216px;            /* サイドメニューを開いたときの幅。左に固定、縦は画面いっぱい */
+  --sidebar-w-collapsed: 64px;   /* 折りたたみ時（アイコンのみ） */
+  --sidebar-track: var(--sidebar-w); /* 枠のグリッドでサイドメニューが占める列の幅。1280px未満で折りたたみ幅になる（下の @media） */
+  --content-pad-x: var(--space-6);   /* コンテンツ領域の左右の余白。1440px以上は32（下の @media） */
   --form-max-w: 560px;           /* 入力欄・説明文の最大幅（読みやすさのため） */
   --stepper-w: 200px;
   --phone-w: 250px;      /* スマホプレビューの幅 */
@@ -91,6 +118,18 @@
   --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* ---------- 画面幅による変数の上書き（05の8章）----------
+   @media の中では変数が使えないため、ブレイクポイントの値だけは直接書く（07の4-5）。
+   部品は変数を読むだけで、画面幅を知らなくてよい。 */
+@media (width < 1280px) {
+  :root { --sidebar-track: var(--sidebar-w-collapsed); }
+}
+
+@media (width >= 1440px) {
+  :root { --content-pad-x: var(--space-8); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root { --dur-fast: 0ms; --dur-base: 0ms; }
+}
 }
