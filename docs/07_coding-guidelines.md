@@ -51,10 +51,10 @@ public/
 `tokens.css` の先頭で、レイヤーの順番を宣言します。
 
 ```css
-@layer tokens, base, layout, components, page;
+@layer tokens, base, layout, components, page, state;
 ```
 
-各ファイルの中身は `@layer components { … }` のように囲みます（`tokens.css` は `tokens`、`prototype.css` と `proposal.css` は `page`）。**レイヤーの外には何も書きません。** レイヤーの外に書いたものは、どのレイヤーよりも優先されてしまうためです。**後ろのレイヤーほど優先されるので、セレクタの強さ（詳細度）を競わずに、画面ごとの上書きが必ず効きます。** 入れ子にすると詳細度が上がりやすいので、その対策も兼ねます。`!important` は使いません。
+各ファイルの中身は `@layer components { … }` のように囲みます（`tokens.css` は `tokens`、`prototype.css` と `proposal.css` は `page`）。`state` は `[hidden] { display: none }` だけを置くレイヤーで、`base.css` の末尾にあります（7章）。**レイヤーの外には何も書きません。** レイヤーの外に書いたものは、どのレイヤーよりも優先されてしまうためです。**後ろのレイヤーほど優先されるので、セレクタの強さ（詳細度）を競わずに、画面ごとの上書きが必ず効きます。** 入れ子にすると詳細度が上がりやすいので、その対策も兼ねます。`!important` は使いません。
 
 ## 3. クラスの名前（FLOCSS ＋ BEM）
 
@@ -196,7 +196,7 @@ public/
 - **モーダルは `<dialog>` 要素を `showModal()` で開きます。** Escキーで閉じる、背面を操作できなくする、という動きをブラウザが標準で持っているため、自前のコードが減ります。フォーカスを中に閉じ込める処理と、閉じたあと元のボタンにフォーカスを戻す処理だけを足します。
 - ボタンは `<button type="button">`、画面の移動はハッシュへの `<a href="#s2">` にします。
 - **画面の要素の id は、URL のハッシュと同じにしません**（`#s1` に対して `id="screen-s1"`）。同じにすると、ハッシュが変わるたびにブラウザがその要素まで自動でスクロールし、タイトルカードが上に隠れます。
-- **`hidden` で出し入れする要素に `display` を書くときは、`:not([hidden])` を付けます**（例：`.l-main__view:not([hidden]) { display: grid; }`）。付けないと、後ろのレイヤーの `display` がブラウザ標準の `[hidden] { display: none }` に勝ち、`hidden` が効かなくなります。`!important` で押し切らないための書き方です。
+- **`hidden` 属性は、どの部品の `display` よりも強く効きます。** ブラウザ標準の `[hidden] { display: none }` は作者のCSSより弱く、`.c-button { display: inline-flex }` などに負けて、隠したはずの要素が出てしまいます。そこで、いちばん後ろのレイヤー `state` に `[hidden] { display: none }` を置いています（`base.css`）。`!important` を使わずに勝たせるための書き方です。
 - まだ押せないリンク（完了していないステップなど）は `href` を外します。`a:not([href])` はリンクの見た目にしません（base.css）。
 - JSは ES Modules（`<script type="module">`）にし、状態は `state.js` の1つのオブジェクトにまとめます。画面は状態を読んで、属性とテキストだけを書き換えます。
 
@@ -232,7 +232,7 @@ public/
 各セッションの最後に、インラインスタイルと、JS の古い書き方が無いことを確かめます。
 
 ```bash
-grep -rn 'style="\|\.style\.\|setProperty\|!important' public/
+grep -rnE '(^|[[:space:]])style="|\.style\.|setProperty|!important' public/   # style 属性（data-icon-style などは拾わない）
 grep -rnE '(^|[^[:alnum:]_$])var[[:space:]]+[[:alpha:]_$]' public/assets/js/   # var 宣言（CSS の var(--…) は拾わない）
 grep -rnE '[^=!]==[^=]|!=[^=]|innerHTML|insertAdjacentHTML|document\.write|eval\(| on[a-z]+="' public/
 ```
