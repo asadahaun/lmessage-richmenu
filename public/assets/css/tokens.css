@@ -60,6 +60,17 @@
   --menu-color-dusty-blue: #7a8bb0; /* ダスティブルー（文字色） */
   --menu-color-ink: #222222;      /* インク（文字色） */
 
+  /* メニュー画像の中の大きさ。画像の幅に対する割合（cqi＝コンテナの幅の1%）で決め、
+     サムネイル（約190px）でもプレビュー（234px）でも同じ見え方に縮む。12px未満の文字はここだけの例外（docs/05 の3章） */
+  --menu-gap: 2.5cqi;
+  --menu-gap-sm: 1cqi;
+  --menu-font-name: 6cqi;    /* 店名、予約重視の大きいボタン */
+  --menu-font-label: 4.4cqi; /* ボタンの文字 */
+  --menu-font-sub: 2.6cqi;   /* ボタンの補足（お店の紹介 など） */
+  --menu-icon: 7cqi;
+  --menu-icon-head: 9cqi;
+  --menu-lh: 1.25;
+
   /* ---------- Typography（課題指定） ---------- */
   --font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
   --font-weight-regular: 400;  /* W4 */
