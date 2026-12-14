@@ -51,10 +51,10 @@ public/
 `tokens.css` の先頭で、レイヤーの順番を宣言します。
 
 ```css
-@layer base, layout, components, page;
+@layer tokens, base, layout, components, page;
 ```
 
-各ファイルの中身は `@layer components { … }` のように囲みます。**後ろのレイヤーほど優先されるので、セレクタの強さ（詳細度）を競わずに、画面ごとの上書きが必ず効きます。** 入れ子にすると詳細度が上がりやすいので、その対策も兼ねます。`!important` は使いません。
+各ファイルの中身は `@layer components { … }` のように囲みます（`tokens.css` は `tokens`、`prototype.css` と `proposal.css` は `page`）。**レイヤーの外には何も書きません。** レイヤーの外に書いたものは、どのレイヤーよりも優先されてしまうためです。**後ろのレイヤーほど優先されるので、セレクタの強さ（詳細度）を競わずに、画面ごとの上書きが必ず効きます。** 入れ子にすると詳細度が上がりやすいので、その対策も兼ねます。`!important` は使いません。
 
 ## 3. クラスの名前（FLOCSS ＋ BEM）
 
@@ -91,7 +91,7 @@ public/
 
 ### 4-2. 入れ子は3階層まで
 
-ルートのセレクタを1階層目と数えます。
+ルートのセレクタを1階層目と数えます。ファイル全体を囲む `@layer` は数えません。
 
 ```css
 @layer components {
@@ -215,5 +215,5 @@ public/
 各セッションの最後に、インラインスタイルが無いことを確かめます。
 
 ```bash
-grep -rn 'style="\|\.style\.\|setProperty' public/
+grep -rn 'style="\|\.style\.\|setProperty\|!important' public/
 ```
