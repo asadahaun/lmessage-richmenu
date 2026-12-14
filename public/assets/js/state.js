@@ -9,6 +9,10 @@ const state = {
   selectedPart: null, // S2 で編集中の部品：'bg' か areas の番号
   selectedArea: null, // S4 でアクションを設定中のエリア：areas の番号
   uploads: [], // S3 でアップロードした画像 { id, url, name }
+  // S5 の詳細設定（既存の STEP④ の項目）
+  settings: { barText: 'お問合せ／メニュー', openByDefault: true, audience: 'all' },
+  published: '秋のキャンペーン', // いま友だちに表示中のメニューの管理名（サンプル）
+  justPublished: null, // S7 でトーストを出すための、直前の表示の記録 { name, replaced }
 };
 
 const listeners = new Set();
