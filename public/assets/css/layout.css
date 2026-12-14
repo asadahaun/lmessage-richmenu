@@ -42,6 +42,7 @@
   .l-topbar__account {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: var(--space-2);
     width: 300px;
     padding: var(--space-1) var(--space-3);
@@ -55,6 +56,34 @@
     align-items: center;
     gap: var(--space-2);
     margin: 0 0 0 auto; /* 右端に寄せる */
+  }
+
+  .l-topbar__upgrade {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--control-h-sm);
+    padding: 0 var(--space-3);
+    border: var(--border-w) solid var(--color-link);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    color: var(--color-link-strong);
+  }
+
+  /* アイコンの下に名前（配信数・サポート・お知らせ） */
+  .l-topbar__action {
+    display: grid;
+    justify-items: center;
+    min-width: var(--tap-min);
+    padding: var(--space-1);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: none;
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
   }
 
   /* ---------- サイドメニュー ---------- */
@@ -111,10 +140,18 @@
       background: var(--color-bg-hover);
     }
 
+    & .l-sidebar__icon {
+      color: var(--color-text-sub);
+    }
+
     &[aria-current="page"] {
       background: var(--color-link-weak);
       color: var(--color-link-strong);
       font-weight: var(--font-weight-medium);
+
+      & .l-sidebar__icon {
+        color: inherit;
+      }
     }
   }
 
@@ -234,6 +271,7 @@
     position: sticky;
     bottom: 0;
     display: flex;
+    flex-wrap: wrap; /* ボタンが多い画面（S5）で幅が足りないときは、ボタンを次の行に送る */
     justify-content: space-between;
     align-items: center;
     gap: var(--space-4);
@@ -244,10 +282,14 @@
   }
 
   .l-editor__timing {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
     font-weight: var(--font-weight-medium);
+    white-space: nowrap;
 
     & .l-editor__timing-value {
-      margin: 0 0 0 var(--space-3);
+      margin: 0 0 0 var(--space-2);
       font-weight: var(--font-weight-regular);
       color: var(--color-text-sub);
     }
@@ -256,5 +298,6 @@
   .l-editor__actions {
     display: flex;
     gap: var(--space-2);
+    margin: 0 0 0 auto; /* 次の行に送られても右に寄せる */
   }
 }

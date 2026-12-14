@@ -1,0 +1,549 @@
+/* =========================================================
+   Components — 部品（docs/05 の6章）
+   状態は ARIA 属性か data-status で表し、見た目もその属性に合わせる（docs/07 の3章）
+   部品一覧の確認用ページ：public/prototype/components.html
+   ========================================================= */
+@layer components {
+  /* ---------- アイコン（Lucide。sprite.svg を <use> で呼ぶ） ---------- */
+  .c-icon {
+    flex: none;
+    width: var(--icon-md);
+    height: var(--icon-md);
+
+    &.c-icon--sm {
+      width: var(--icon-sm);
+      height: var(--icon-sm);
+    }
+
+    &.c-icon--lg {
+      width: var(--icon-lg);
+      height: var(--icon-lg);
+    }
+  }
+
+  /* ---------- ボタン ---------- */
+  .c-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--control-h-md);
+    padding: 0 var(--space-5);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    color: var(--color-text);
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+
+    /* 主ボタン：白文字×main は 2.44:1。課題の指定を優先し、文字は W6 にする（docs/05 の2章） */
+    &.c-button--primary {
+      border-color: var(--color-main);
+      background: var(--color-main);
+      color: var(--color-white);
+      font-weight: var(--font-weight-semibold);
+
+      &:hover {
+        border-color: var(--color-main-strong);
+        background: var(--color-main-strong);
+      }
+    }
+
+    &.c-button--small {
+      min-height: var(--control-h-sm);
+      padding: 0 var(--space-3);
+      font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    }
+
+    /* 押せないとき。修飾子より後ろに書き、主ボタンでも灰色にする */
+    &:disabled,
+    &[aria-disabled="true"] {
+      border-color: var(--color-fill-disabled);
+      background: var(--color-fill-disabled);
+      color: var(--color-white);
+      cursor: not-allowed;
+    }
+  }
+
+  /* ---------- 入力欄（ラベル行＋入力） ---------- */
+  .c-field {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .c-field__label-row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .c-field__count {
+    color: var(--color-text-sub);
+    font-variant-numeric: tabular-nums; /* 文字数が変わっても桁の幅がずれない */
+  }
+
+  /* エラーの文言：色に加えてアイコンを付ける */
+  .c-field__error {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    color: var(--color-error-strong);
+  }
+
+  .c-input {
+    width: 100%;
+    min-height: var(--input-h);
+    padding: 0 var(--space-3);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+
+    /* 05 は「main-weak のリング」だが白地ではほぼ見えないため、base.css の main-strong のリングを使う */
+    &:focus-visible {
+      border-color: var(--color-main);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--color-error);
+    }
+  }
+
+  /* ---------- チップ（業種、部品） ---------- */
+  .c-chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .c-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--control-h-sm);
+    padding: 0 var(--space-3);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    white-space: nowrap;
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+
+    /* 色に加えて太さでも選択中を示す */
+    &[aria-pressed="true"] {
+      border-color: var(--color-main);
+      background: var(--color-main-weak);
+      color: var(--color-main-strong);
+      font-weight: var(--font-weight-medium);
+    }
+  }
+
+  /* ---------- セグメント（エルメで作る／画像をアップロード） ---------- */
+  .c-segment {
+    display: inline-flex;
+    overflow: hidden;
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+  }
+
+  .c-segment__item {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-h-md);
+    padding: 0 var(--space-4);
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+
+    /* 画面の切り替え（<a>）なら aria-current、その場の切り替え（<button>）なら aria-pressed */
+    &:is([aria-current="page"], [aria-pressed="true"]) {
+      background: var(--color-main);
+      color: var(--color-white);
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+
+  /* ---------- タブ（既存のUI。選択中は文字 main-strong、下線 main。ログ #26） ---------- */
+  .c-tabs {
+    display: flex;
+    gap: var(--space-1);
+    border-bottom: var(--border-w) solid var(--color-border);
+  }
+
+  .c-tabs__tab {
+    min-height: var(--tap-min);
+    margin: 0 0 calc(var(--border-w) * -1); /* 下線を区切り線に重ねる */
+    padding: 0 var(--space-3);
+    border: 0;
+    border-bottom: var(--border-w-strong) solid transparent;
+    background: none;
+    white-space: nowrap;
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+
+    &[aria-selected="true"] {
+      border-bottom-color: var(--color-main);
+      color: var(--color-main-strong);
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+
+  /* ---------- 選択カード（テンプレート）。中のラジオボタンで選ぶ ---------- */
+  .c-option-card {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-text-sub);
+    }
+
+    /* 枠を2pxに見せる。border を太くすると中身が1pxずれるため、外側の影で足す */
+    &:has(:checked) {
+      border-color: var(--color-main);
+      box-shadow: 0 0 0 var(--border-w) var(--color-main);
+      background: var(--color-main-weak);
+
+      & .c-option-card__check {
+        visibility: visible;
+      }
+    }
+
+    &:has(:focus-visible) {
+      outline: var(--border-w-strong) solid var(--color-main-strong);
+      outline-offset: var(--border-w-strong);
+    }
+  }
+
+  .c-option-card__input {
+    position: absolute;
+    opacity: 0; /* 見た目はカード全体で示す。キーボードと読み上げのためにラジオボタン自体は残す */
+  }
+
+  .c-option-card__check {
+    position: absolute;
+    inset: var(--space-2) var(--space-2) auto auto;
+    display: grid;
+    place-items: center;
+    width: var(--icon-lg);
+    height: var(--icon-lg);
+    border-radius: var(--radius-pill);
+    background: var(--color-main);
+    color: var(--color-white);
+    visibility: hidden;
+  }
+
+  .c-option-card__title {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .c-option-card__note {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    color: var(--color-text-sub);
+  }
+
+  /* ---------- 色見本 ---------- */
+  .c-swatch-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .c-swatch {
+    display: grid;
+    place-items: center;
+    width: var(--swatch-size);
+    height: var(--swatch-size);
+    padding: 0;
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--menu-color);
+    color: var(--menu-on-color);
+
+    & .c-swatch__check {
+      visibility: hidden;
+    }
+
+    /* 選択中：mainのリング（間を2px空ける）＋チェック */
+    &[aria-pressed="true"] {
+      outline: var(--border-w-strong) solid var(--color-main);
+      outline-offset: var(--border-w-strong);
+
+      & .c-swatch__check {
+        visibility: visible;
+      }
+    }
+  }
+
+  /* メニュー画像の色の対応表。data-color を付けた要素は --menu-color（地）と --menu-on-color（その上の文字）を持つ */
+  [data-color="white"]      { --menu-color: var(--menu-color-white);      --menu-on-color: var(--menu-color-ink); }
+  [data-color="kinari"]     { --menu-color: var(--menu-color-kinari);     --menu-on-color: var(--menu-color-ink); }
+  [data-color="beige"]      { --menu-color: var(--menu-color-beige);      --menu-on-color: var(--menu-color-ink); }
+  [data-color="mint"]       { --menu-color: var(--menu-color-mint);       --menu-on-color: var(--menu-color-ink); }
+  [data-color="blue"]       { --menu-color: var(--menu-color-blue);       --menu-on-color: var(--menu-color-white); }
+  [data-color="black"]      { --menu-color: var(--menu-color-black);      --menu-on-color: var(--menu-color-white); }
+  [data-color="brown"]      { --menu-color: var(--menu-color-brown);      --menu-on-color: var(--menu-color-white); }
+  [data-color="green"]      { --menu-color: var(--menu-color-green);      --menu-on-color: var(--menu-color-white); }
+  [data-color="charcoal"]   { --menu-color: var(--menu-color-charcoal);   --menu-on-color: var(--menu-color-white); }
+  [data-color="gold"]       { --menu-color: var(--menu-color-gold);       --menu-on-color: var(--menu-color-ink); }
+  [data-color="dusty-blue"] { --menu-color: var(--menu-color-dusty-blue); --menu-on-color: var(--menu-color-white); }
+  [data-color="ink"]        { --menu-color: var(--menu-color-ink);        --menu-on-color: var(--menu-color-white); }
+
+  /* ---------- ステップ表示 ---------- */
+  .c-stepper__list {
+    padding: 0;
+    list-style: none; /* Safari で一覧の意味が消えないよう、HTML 側に role="list" を付ける */
+  }
+
+  .c-stepper__item {
+    color: var(--color-text-disabled);
+    font-weight: var(--font-weight-medium);
+
+    /* 丸と丸をつなぐ縦線。丸の中心に合わせる */
+    & + .c-stepper__item::before {
+      content: "";
+      display: block;
+      width: var(--border-w-strong);
+      height: var(--space-5);
+      margin: var(--space-1) 0 var(--space-1) calc((var(--icon-lg) - var(--border-w-strong)) / 2);
+      background: var(--color-fill-disabled);
+    }
+
+    /* 現在地：色に加えて太さでも示す */
+    &[data-status="current"] {
+      color: var(--color-main-strong);
+      font-weight: var(--font-weight-semibold);
+
+      & .c-stepper__num {
+        background: var(--color-main);
+      }
+    }
+
+    /* 完了：色に加えて、番号をチェックに置き換えて示す */
+    &[data-status="done"] {
+      color: var(--color-text);
+
+      & .c-stepper__num {
+        background: var(--color-text-sub);
+      }
+    }
+  }
+
+  .c-stepper__link {
+    display: grid;
+    grid-template-columns: var(--icon-lg) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-3);
+    color: inherit;
+    text-decoration: none;
+
+    &[href]:hover .c-stepper__label {
+      text-decoration: underline;
+    }
+  }
+
+  .c-stepper__num {
+    display: grid;
+    place-items: center;
+    width: var(--icon-lg);
+    height: var(--icon-lg);
+    border-radius: var(--radius-pill);
+    background: var(--color-fill-disabled);
+    color: var(--color-white);
+    font: var(--font-weight-medium) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .c-stepper__check {
+    display: none;
+  }
+
+  .c-stepper__item[data-status="done"] {
+    & .c-stepper__digit {
+      display: none;
+    }
+
+    & .c-stepper__check {
+      display: block;
+    }
+  }
+
+  /* 「タップエリアとアク／ション」のような単語の途中での折り返しを防ぎ、文節で折り返す（対応していないブラウザは従来どおり） */
+  .c-stepper__label,
+  .c-stepper__note {
+    display: block;
+    word-break: auto-phrase;
+  }
+
+  .c-stepper__note {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    color: var(--color-text-sub);
+  }
+
+  /* ---------- 通知（エラー・成功・注意） ---------- */
+  .c-notice {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+
+    &.c-notice--error {
+      border-color: var(--color-error);
+      background: var(--color-error-weak);
+
+      & .c-notice__icon {
+        color: var(--color-error-strong);
+      }
+    }
+
+    &.c-notice--success {
+      border-color: var(--color-main);
+      background: var(--color-main-weak);
+
+      & .c-notice__icon {
+        color: var(--color-main-strong);
+      }
+    }
+
+    &.c-notice--warning {
+      border-color: var(--color-warning);
+      background: var(--color-warning-weak);
+    }
+  }
+
+  .c-notice__title {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .c-notice__text {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  /* ---------- モーダル（<dialog>）。display は書かない（閉じているときの非表示をブラウザに任せる） ---------- */
+  .c-modal {
+    width: min(var(--modal-w-sm), 100vw - var(--space-6) * 2);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-modal);
+    color: var(--color-text);
+
+    &.c-modal--large {
+      width: min(var(--modal-w-lg), 100vw - var(--space-6) * 2);
+    }
+
+    &::backdrop {
+      background: var(--color-overlay);
+    }
+
+    /* 開いた直後はモーダル自体にフォーカスが入る。押せる部品ではないので枠は出さない（中のボタンには出る） */
+    &:focus-visible {
+      outline: 0;
+    }
+  }
+
+  .c-modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-4) 0 var(--space-6);
+  }
+
+  .c-modal__title {
+    font: var(--font-weight-medium) var(--text-screen-size) / var(--text-screen-lh) var(--font-family);
+  }
+
+  .c-modal__close {
+    display: grid;
+    place-items: center;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: none;
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  .c-modal__body {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-6);
+  }
+
+  .c-modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    padding: 0 var(--space-6) var(--space-6);
+  }
+
+  /* ---------- スマホプレビュー ---------- */
+  .c-phone {
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto; /* トーク画面／メニュー画像／メニューバー */
+    width: var(--phone-w);
+    aspect-ratio: 9 / 19;
+    overflow: hidden;
+    border: var(--phone-bezel) solid var(--color-text);
+    border-radius: var(--radius-device);
+    background: var(--color-preview-chat);
+  }
+
+  .c-phone__label {
+    position: absolute;
+    inset: 0 auto auto 50%;
+    translate: -50% 0;
+    padding: 0 var(--space-3);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    background: var(--color-text);
+    color: var(--color-white);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .c-phone__menu {
+    aspect-ratio: 2500 / 1686;
+    background: var(--color-bg-section);
+
+    &[data-size="small"] {
+      aspect-ratio: 2500 / 843;
+    }
+  }
+
+  .c-phone__bar {
+    padding: var(--space-1);
+    border-top: var(--border-w) solid var(--color-border);
+    background: var(--color-white);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    text-align: center;
+  }
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>部品一覧 | L Message 改善案プロトタイプ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/prototype.css">
+</head>
+<body>
+<main class="p-catalog">
+  <header class="p-catalog__header">
+    <h1 class="p-catalog__title">部品一覧</h1>
+    <p>プロトタイプで使う部品と、その状態ごとの見た目です。値はすべて <code>tokens.css</code>、書き方は <code>docs/07_coding-guidelines.md</code> に従っています。<a href="./#s1">プロトタイプへ</a></p>
+  </header>
+
+  <section class="p-catalog__section" aria-labelledby="cat-button">
+    <h2 class="p-catalog__heading" id="cat-button">ボタン</h2>
+    <div class="p-catalog__row">
+      <button type="button" class="c-button c-button--primary">保存して友だちに表示する</button>
+      <button type="button" class="c-button">下書き保存</button>
+      <button type="button" class="c-button c-button--small">テンプレートを選ぶ</button>
+      <button type="button" class="c-button c-button--primary" disabled>次へ ＞</button>
+      <button type="button" class="c-button" disabled>押せない副ボタン</button>
+    </div>
+  </section>
+
+  <section class="p-catalog__section" aria-labelledby="cat-field">
+    <h2 class="p-catalog__heading" id="cat-field">入力欄</h2>
+    <div class="p-catalog__row">
+      <div class="c-field p-catalog__field">
+        <div class="c-field__label-row"><label for="cat-name">店名テキスト</label><span class="c-field__count" aria-hidden="true">10 / 20</span></div>
+        <input class="c-input" id="cat-name" type="text" value="Hair Salon" maxlength="20">
+      </div>
+      <div class="c-field p-catalog__field">
+        <div class="c-field__label-row"><label for="cat-url">予約ページのURL（エラー）</label></div>
+        <input class="c-input" id="cat-url" type="url" value="htp://example" aria-invalid="true" aria-describedby="cat-url-error">
+        <p class="c-field__error" id="cat-url-error"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>URLは https:// から入力してください</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-catalog__section" aria-labelledby="cat-chip">
+    <h2 class="p-catalog__heading" id="cat-chip">チップ・セグメント・タブ</h2>
+    <div class="c-chip-group" role="group" aria-label="業種">
+      <button type="button" class="c-chip" aria-pressed="true">美容室・サロン</button>
+      <button type="button" class="c-chip" aria-pressed="false">飲食店</button>
+      <button type="button" class="c-chip" aria-pressed="false">スクール・教室</button>
+    </div>
+    <div class="p-catalog__row">
+      <nav class="c-segment" aria-label="作り方">
+        <a class="c-segment__item" href="#" aria-current="page">エルメで作る</a>
+        <a class="c-segment__item" href="#">画像をアップロード</a>
+      </nav>
+    </div>
+    <div class="c-tabs" role="tablist" aria-label="アクションの種類">
+      <button type="button" class="c-tabs__tab" role="tab" aria-selected="true">エルメアクション</button>
+      <button type="button" class="c-tabs__tab" role="tab" aria-selected="false">友だちアクション</button>
+      <button type="button" class="c-tabs__tab" role="tab" aria-selected="false">リッチメニュー切り替え</button>
+    </div>
+  </section>
+
+  <section class="p-catalog__section" aria-labelledby="cat-card">
+    <h2 class="p-catalog__heading" id="cat-card">選択カード</h2>
+    <div class="p-catalog__cards">
+      <label class="c-option-card">
+        <input class="c-option-card__input" type="radio" name="cat-template" checked>
+        <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+        <span class="c-option-card__title">ナチュラル</span>
+        <span class="c-option-card__note">看板＋ボタン3つ</span>
+      </label>
+      <label class="c-option-card">
+        <input class="c-option-card__input" type="radio" name="cat-template">
+        <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+        <span class="c-option-card__title">ベーシック</span>
+        <span class="c-option-card__note">ボタン6つ</span>
+      </label>
+      <label class="c-option-card">
+        <input class="c-option-card__input" type="radio" name="cat-template">
+        <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+        <span class="c-option-card__title">予約重視</span>
+        <span class="c-option-card__note">予約を大きく＋2つ</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="p-catalog__section" aria-labelledby="cat-swatch">
+    <h2 class="p-catalog__heading" id="cat-swatch">色見本（メニュー画像の色。ホバーで名前）</h2>
+    <div class="c-swatch-group" role="group" aria-label="背景色">
+          <button type="button" class="c-swatch" data-color="white" aria-pressed="false" aria-label="ホワイト" title="ホワイト"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+          <button type="button" class="c-swatch" data-color="kinari" aria-pressed="false" aria-label="キナリ" title="キナリ"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+          <button type="button" class="c-swatch" data-color="beige" aria-pressed="false" aria-label="ベージュ" title="ベージュ"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+          <button type="button" class="c-swatch" data-color="mint" aria-pressed="false" aria-label="ミント" title="ミント"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+          <button type="button" class="c-swatch" data-color="blue" aria-pressed="false" aria-label="ブルー" title="ブルー"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+          <button type="button" class="c-swatch" data-color="black" aria-pressed="true" aria-label="ブラック" title="ブラック"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+          <button type="button" class="c-swatch" data-color="brown" aria-pressed="false" aria-label="ブラウン" title="ブラウン"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+          <button type="button" class="c-swatch" data-color="green" aria-pressed="false" aria-label="グリーン" title="グリーン"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+          <button type="button" class="c-swatch" data-color="charcoal" aria-pressed="false" aria-label="チャコール" title="チャコール"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+          <button type="button" class="c-swatch" data-color="gold" aria-pressed="false" aria-label="ゴールド" title="ゴールド"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+          <button type="button" class="c-swatch" data-color="dusty-blue" aria-pressed="false" aria-label="ダスティブルー" title="ダスティブルー"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+          <button type="button" class="c-swatch" data-color="ink" aria-pressed="false" aria-label="インク" title="インク"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+    </div>
+  </section>
+
+  <section class="p-catalog__section" aria-labelledby="cat-step">
+    <h2 class="p-catalog__heading" id="cat-step">ステップ表示（完了・現在地・未到達）</h2>
+    <nav class="p-catalog__stepper" aria-label="編集のステップ（見本）">
+      <ol class="c-stepper__list" role="list">
+            <li class="c-stepper__item" data-status="done">
+              <a class="c-stepper__link" href="#">
+                <span class="c-stepper__num"><span class="c-stepper__digit">1</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+                <span><span class="c-stepper__label">画像</span><small class="c-stepper__note">テンプレート・アップロード</small></span>
+              </a>
+            </li>
+            <li class="c-stepper__item" data-status="current">
+              <a class="c-stepper__link" aria-current="step">
+                <span class="c-stepper__num"><span class="c-stepper__digit">2</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+                <span><span class="c-stepper__label">タップエリアとアクション</span><small class="c-stepper__note">エリアごとに設定</small></span>
+              </a>
+            </li>
+            <li class="c-stepper__item" data-status="todo">
+              <a class="c-stepper__link">
+                <span class="c-stepper__num"><span class="c-stepper__digit">3</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+                <span><span class="c-stepper__label">詳細設定</span><small class="c-stepper__note">保存して表示</small></span>
+              </a>
+            </li>
+      </ol>
+    </nav>
+  </section>
+
+  <section class="p-catalog__section" aria-labelledby="cat-notice">
+    <h2 class="p-catalog__heading" id="cat-notice">通知</h2>
+    <div class="c-notice c-notice--error">
+      <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>
+      <div>
+        <p class="c-notice__title">アクションが未設定のエリアが1件あります</p>
+        <p class="c-notice__text">エリア4「MENU」：タップしても何も起きません</p>
+      </div>
+      <a class="c-button c-button--small" href="#">STEP②で設定する</a>
+    </div>
+    <div class="c-notice c-notice--success">
+      <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-check"></use></svg>
+      <div>
+        <p class="c-notice__title">送信先のテンプレート2件はすべて存在します</p>
+      </div>
+    </div>
+    <div class="c-notice c-notice--warning">
+      <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#triangle-exclamation-point"></use></svg>
+      <div>
+        <p class="c-notice__title">今表示中の「秋のキャンペーン」と入れ替わります</p>
+        <p class="c-notice__text">表示先：すべての友だち</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-catalog__section" aria-labelledby="cat-modal">
+    <h2 class="p-catalog__heading" id="cat-modal">モーダル</h2>
+    <p>プロトタイプで開いて確かめます：<a href="./#s3">アイコンを選ぶ（幅760）</a>／<a href="./#s6">表示前の確認（幅560）</a></p>
+  </section>
+
+  <section class="p-catalog__section" aria-labelledby="cat-phone">
+    <h2 class="p-catalog__heading" id="cat-phone">スマホプレビュー（枠だけ。中身は画面ごとに作る）</h2>
+    <figure class="c-phone">
+      <figcaption class="c-phone__label">プレビュー</figcaption>
+      <div></div>
+      <div class="c-phone__menu"></div>
+      <div class="c-phone__bar">メニュー ▲</div>
+    </figure>
+  </section>
+</main>
+</body>
+</html>

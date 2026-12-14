@@ -1,0 +1,56 @@
+/* =========================================================
+   Page — プロトタイプの画面ごとの見た目（S1〜S7、E0、E1）と、部品一覧のページ
+   書き方：docs/07_coding-guidelines.md
+   ========================================================= */
+@layer page {
+  /* ---------- 部品一覧（components.html） ---------- */
+  .p-catalog {
+    display: grid;
+    gap: var(--space-8);
+    max-width: var(--layout-design-width);
+    margin-inline: auto;
+    padding: var(--space-8) var(--content-pad-x);
+  }
+
+  .p-catalog__header {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .p-catalog__title {
+    font: var(--font-weight-medium) var(--text-title-size) / var(--text-title-lh) var(--font-family);
+  }
+
+  .p-catalog__section {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+  }
+
+  .p-catalog__heading {
+    font: var(--font-weight-medium) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
+  }
+
+  .p-catalog__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--space-4);
+  }
+
+  .p-catalog__field {
+    width: 280px;
+  }
+
+  .p-catalog__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .p-catalog__stepper {
+    width: var(--stepper-w);
+  }
+}

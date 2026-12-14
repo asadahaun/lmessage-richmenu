@@ -23,6 +23,9 @@ const steps = document.querySelectorAll('.c-stepper__item');
 const dialogs = document.querySelectorAll('dialog[data-screen]');
 
 const currentId = () => location.hash.slice(1);
+let previousRoute = null;
+const openers = new WeakMap(); // モーダルごとに、それを開いた要素
+let pendingOpener = null;
 
 function render({ moveFocus }) {
   const id = currentId();
@@ -43,11 +46,20 @@ function render({ moveFocus }) {
   const page = document.getElementById(route.dialog ?? route.screen);
   document.title = `${page.dataset.screen} | ${APP_TITLE}`;
 
-  // 画面が切り替わったことを読み上げで伝えるため、見出しにフォーカスを移す。
-  // モーダルは showModal() が中にフォーカスを移すので何もしない
+  // フォーカスの移し先（モーダルを開いたときは showModal() が中に移すので何もしない）
+  // - モーダルを閉じて同じ画面に戻ったとき：モーダルを開いた要素に戻す
+  // - 別の画面に切り替わったとき：読み上げで切り替えが伝わるよう、その画面の見出しに移す
+  // ハッシュの書き換えでブラウザが #s2 などの要素へ移動するとフォーカスが外れるため、
+  // 書き換えが終わったあとのここで移す
   if (moveFocus && !route.dialog) {
-    page.querySelector('[tabindex="-1"]')?.focus();
+    const closedDialog = previousRoute?.screen === route.screen ? previousRoute.dialog : null;
+    if (closedDialog) {
+      openers.get(document.getElementById(closedDialog))?.focus();
+    } else if (previousRoute?.screen !== route.screen) {
+      page.querySelector('[tabindex="-1"]')?.focus();
+    }
   }
+  previousRoute = route;
 }
 
 // 現在のステップに aria-current、完了済みのステップだけをクリックできるようにする（docs/04）
@@ -74,6 +86,8 @@ function updateStepper(current) {
 function updateDialogs(openId) {
   for (const dialog of dialogs) {
     if (dialog.id === openId && !dialog.open) {
+      openers.set(dialog, pendingOpener ?? document.activeElement);
+      pendingOpener = null;
       dialog.showModal();
     } else if (dialog.id !== openId && dialog.open) {
       dialog.close();
@@ -81,7 +95,8 @@ function updateDialogs(openId) {
   }
 }
 
-// Esc や「キャンセル」でモーダルが閉じたら、下の画面のハッシュに戻す
+// Esc や「キャンセル」でモーダルが閉じたら、下の画面のハッシュに戻す。
+// 開いた要素へのフォーカスの戻しは、ハッシュが変わったあとの render() で行う
 for (const dialog of dialogs) {
   dialog.addEventListener('close', () => {
     if (currentId() === dialog.id) {
@@ -89,6 +104,15 @@ for (const dialog of dialogs) {
     }
   });
 }
+
+// モーダルを開くリンクが押されたら、その要素を覚えておく。
+// ハッシュが変わるとブラウザがフォーカスを外すため、showModal() の時点ではもう分からない
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && ROUTES[link.hash.slice(1)]?.dialog) {
+    pendingOpener = link;
+  }
+});
 
 window.addEventListener('hashchange', () => render({ moveFocus: true }));
 render({ moveFocus: false });
