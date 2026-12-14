@@ -33,10 +33,10 @@
     background: var(--color-white);
   }
 
+  /* 既存の管理画面と同じく、文字ではなくロゴ画像を置く（ログ #48）。幅は縦横比から決まる */
   .l-topbar__brand {
-    font: var(--font-weight-semibold) var(--text-screen-size) / var(--text-screen-lh) var(--font-family);
-    color: var(--color-main-strong);
-    white-space: nowrap;
+    width: auto;
+    height: var(--brand-logo-h);
   }
 
   .l-topbar__account {
