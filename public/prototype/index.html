@@ -456,13 +456,64 @@
         <!-- S5 詳細設定 -->
         <section class="l-editor__card" id="screen-s5" data-screen="詳細設定" hidden aria-labelledby="s5-title">
           <h2 class="l-editor__head" id="s5-title" tabindex="-1">STEP③ 詳細設定</h2>
-          <div class="l-editor__body"></div>
+          <div class="l-editor__body">
+            <div class="p-workspace">
+              <div class="p-workspace__preview">
+                <figure class="c-phone">
+                  <figcaption class="c-phone__label">公開後の見え方</figcaption>
+                  <div></div>
+                  <div class="c-phone__menu p-menu" data-publish-menu><div class="p-menu__grid"></div></div>
+                  <div class="c-phone__bar">◀ お問合せ／メニュー ▲</div>
+                </figure>
+              </div>
+              <div class="p-workspace__panel">
+                <div class="c-field p-settings__field">
+                  <div class="c-field__label-row"><label class="p-settings__label" for="s5-bar-text">メニューバーのテキスト</label><span class="c-field__count" aria-hidden="true"><span data-bar-count></span> / 14</span></div>
+                  <input class="c-input" id="s5-bar-text" type="text" maxlength="14" data-bar-text>
+                </div>
+                <fieldset class="p-settings__group">
+                  <legend class="p-settings__label">トーク画面の初期表示</legend>
+                  <div class="p-settings__radios">
+                    <label class="p-settings__radio"><input type="radio" name="s5-open" value="show" checked data-open-default>表示する</label>
+                    <label class="p-settings__radio"><input type="radio" name="s5-open" value="hide">表示しない</label>
+                  </div>
+                </fieldset>
+                <div class="c-field p-settings__field">
+                  <div class="c-field__label-row"><label class="p-settings__label" for="s5-audience">表示する友だち</label></div>
+                  <select class="c-input" id="s5-audience" data-audience>
+                    <option value="all">すべての友だち</option>
+                    <option value="tag">タグで絞り込んだ友だち</option>
+                  </select>
+                </div>
+
+                <!-- ルールによるチェック（AIは使わない。ログ #6） -->
+                <section class="p-check" aria-label="保存前のチェック">
+                  <div class="c-notice c-notice--error" data-check="unset" hidden>
+                    <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>
+                    <div>
+                      <p class="c-notice__title" data-check-unset-title></p>
+                      <p class="c-notice__text" data-check-unset-text></p>
+                    </div>
+                    <a class="c-button c-button--small" href="#s4" data-go-unset>STEP②で設定する</a>
+                  </div>
+                  <div class="c-notice c-notice--success" data-check="all-set" hidden>
+                    <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-check"></use></svg>
+                    <div><p class="c-notice__title">すべてのエリアにアクションが設定されています</p></div>
+                  </div>
+                  <div class="c-notice c-notice--success" data-check="templates" hidden>
+                    <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-check"></use></svg>
+                    <div><p class="c-notice__title" data-check-templates-title></p></div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
           <footer class="l-editor__footer">
             <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
               <a class="c-button" href="#s4">＜ 戻る</a>
               <button type="button" class="c-button">下書き保存</button>
-              <a class="c-button c-button--primary" href="#s6">保存して友だちに表示する</a>
+              <a class="c-button c-button--primary" href="#s6" data-publish>保存して友だちに表示する</a>
             </div>
           </footer>
         </section>
@@ -496,9 +547,49 @@
     </div>
 
     <!-- S7 表示完了（リッチメニュー一覧） -->
-    <section id="screen-s7" data-screen="リッチメニュー一覧" hidden aria-labelledby="s7-title">
+    <section class="l-main__view" id="screen-s7" data-screen="リッチメニュー一覧" hidden aria-labelledby="s7-title">
       <div class="l-page-header">
-        <h1 class="l-page-header__title" id="s7-title" tabindex="-1">リッチメニュー</h1>
+        <div>
+          <p class="l-page-header__crumb">TOP ＞ リッチメニュー</p>
+          <h1 class="l-page-header__title" id="s7-title" tabindex="-1">リッチメニュー</h1>
+        </div>
+        <a class="c-button c-button--primary" href="#s1">新規作成</a>
+      </div>
+      <div class="p-menu-list">
+        <table class="p-menu-list__table">
+          <thead>
+            <tr><th scope="col">管理名</th><th scope="col">状態</th><th scope="col">表示先</th><th scope="col">最終更新</th></tr>
+          </thead>
+          <tbody>
+            <tr data-menu-row="menu">
+              <td><a href="#s2" data-menu-name>メインメニュー</a></td>
+              <td><span class="p-menu-list__status" data-status-label>非表示</span></td>
+              <td data-audience-label>すべての友だち</td>
+              <td>2026/12/14</td>
+            </tr>
+            <tr data-menu-row="autumn">
+              <td>秋のキャンペーン</td>
+              <td><span class="p-menu-list__status" data-status-label>非表示</span></td>
+              <td data-audience-label>すべての友だち</td>
+              <td>2026/10/01</td>
+            </tr>
+            <tr data-menu-row="summer">
+              <td>夏のキャンペーン</td>
+              <td><span class="p-menu-list__status" data-status-label>非表示</span></td>
+              <td data-audience-label>すべての友だち</td>
+              <td>2026/07/01</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- トースト：5秒で消える。マウスやフォーカスが乗っている間は消さない（WCAG 2.2.1）。
+           読み上げのため、role="status" の箱は常に置いておき、中のトーストだけを出し入れする -->
+      <div role="status">
+        <div class="c-toast" data-toast hidden>
+          <svg class="c-icon c-toast__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-check"></use></svg>
+          <p class="c-toast__text" data-toast-text></p>
+          <button type="button" class="c-toast__action" data-toast-undo>元に戻す</button>
+        </div>
       </div>
     </section>
   </main>
@@ -554,12 +645,17 @@
     <h2 class="c-modal__title" id="s6-title">友だちに表示しますか？</h2>
     <form method="dialog"><button class="c-modal__close" aria-label="閉じる"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg></button></form>
   </div>
-  <div class="c-modal__body">
-    <p>保存すると、すぐにトーク画面のメニューが切り替わります。</p>
+  <div class="c-modal__body p-confirm">
+    <p class="p-confirm__lead">保存すると、すぐにトーク画面のメニューが切り替わります。</p>
+    <ul class="p-confirm__list" role="list">
+      <li data-confirm="replace">今表示中の「<span data-confirm-current></span>」と<strong>入れ替わります</strong>（表示先：<span data-confirm-audience></span>）</li>
+      <li class="p-confirm__error" data-confirm="unset"></li>
+    </ul>
   </div>
   <div class="c-modal__footer">
-    <a class="c-button" href="#s4">STEP②に戻って設定する</a>
-    <a class="c-button c-button--primary" href="#s7">このまま表示する</a>
+    <a class="c-button" href="#s4" data-go-unset>STEP②に戻って設定する</a>
+    <form method="dialog" data-confirm-cancel><button class="c-button">キャンセル</button></form>
+    <a class="c-button c-button--primary" href="#s7" data-publish-confirm>このまま表示する</a>
   </div>
 </dialog>
 
