@@ -4,6 +4,7 @@ import { initSidebar } from './sidebar.js';
 import { initTemplateScreen } from './screens/s1-template.js';
 import { initEditScreen } from './screens/s2-edit.js';
 import { initIconDialog } from './screens/s3-icon.js';
+import { initAreaScreen } from './screens/s4-area.js';
 
 // screen：表示する <section>、step：左のステップ表示の現在地（編集画面以外は null）、dialog：上に開くモーダル
 const ROUTES = {
@@ -131,5 +132,6 @@ window.addEventListener('hashchange', () => render({ moveFocus: true }));
 initTemplateScreen();
 initEditScreen();
 initIconDialog();
+initAreaScreen();
 render({ moveFocus: false });
 initSidebar();

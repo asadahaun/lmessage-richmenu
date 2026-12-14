@@ -286,6 +286,40 @@
     outline-offset: calc(var(--border-w-strong) * -1);
   }
 
+  /* ---------- S4 タップエリア：暗い膜をかけず、細い枠と小さな番号で示す（課題2、docs/05 の6章） ---------- */
+  .p-menu--taps .p-menu__area {
+    outline: var(--border-w) solid var(--color-main);
+    outline-offset: calc(var(--border-w) * -1);
+    cursor: pointer;
+
+    /* 番号は左上の角に小さく置き、アイコンと文字にかぶせない */
+    &::after {
+      content: attr(data-number);
+      position: absolute;
+      inset: 0 auto auto 0;
+      padding: 0 var(--space-1);
+      border-radius: 0 0 var(--radius-sm) 0;
+      background: var(--color-main-strong);
+      color: var(--color-white);
+      font: var(--font-weight-medium) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    }
+
+    /* 未設定：赤の点線（色だけに頼らず、線の形でも分ける） */
+    &[data-status="unset"]:not([data-selected]) {
+      outline: var(--border-w-strong) dashed var(--color-error);
+      outline-offset: calc(var(--border-w-strong) * -1);
+
+      &::after {
+        background: var(--color-error-strong);
+      }
+    }
+
+    &:hover {
+      outline-width: var(--border-w-strong);
+      outline-offset: calc(var(--border-w-strong) * -1);
+    }
+  }
+
   /* ---------- S2 文字・色・ロゴを編集 ---------- */
   .p-edit__title {
     font: var(--font-weight-medium) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
@@ -537,5 +571,195 @@
     margin: 0 auto 0 0;
     word-break: auto-phrase; /* 「適用されま／す」のように1文字だけ次の行に落ちないよう、文節で折り返す */
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  /* ---------- S4 タップエリアとアクション ---------- */
+  /* エリアの設定状況：横一列に並べ、各カードが均等に伸びる（docs/05 の8章）。
+     ボタン6つのベーシックだけは、一列だと「未設定」も読めない幅になるため、メニュー画像と同じ3列×2段にする（ログ #39） */
+  .p-area-status {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+
+    &[data-layout="basic"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-flow: row;
+    }
+  }
+
+  .p-area-status__item {
+    display: grid;
+    justify-items: start;
+    width: 100%;
+    height: 100%;
+    padding: var(--space-2); /* 1024で4つ並べても「設定済み」が1行に収まるように */
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-text-sub);
+    }
+
+    &[data-status="unset"] {
+      border-color: var(--color-error);
+      background: var(--color-error-weak);
+    }
+
+    /* 選んでいるエリア：選択カードと同じ「緑の枠2px＋メイン弱の背景」（docs/05 の1章） */
+    &[aria-pressed="true"] {
+      border-color: var(--color-main);
+      box-shadow: 0 0 0 var(--border-w) var(--color-main);
+      background: var(--color-main-weak);
+    }
+  }
+
+  /* 長いボタン名（「ご予約・お申込み」など）は末尾を … で切る */
+  .p-area-status__name {
+    max-width: 100%;
+    overflow: hidden;
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .p-area-status__number {
+    margin-inline-end: var(--space-1);
+  }
+
+  .p-area-status__state {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    white-space: nowrap;
+    color: var(--color-main-strong);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+
+    [data-status="unset"] > & {
+      color: var(--color-error-strong);
+    }
+  }
+
+  .p-action {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .p-action__title {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .p-action__note {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  /* 既存のアクション設定UI（見出しの帯、タブ、タイル）をそのまま再現する（ログ #11） */
+  .p-action__box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); /* 中のタブの幅で箱が押し広げられないように */
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+
+    & > .c-notice,
+    & > .p-suggest {
+      margin: 0 var(--space-4) var(--space-4);
+    }
+  }
+
+  .p-action__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-bg-section);
+  }
+
+  .p-action__area {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .p-action__scheme {
+    border-color: var(--color-main);
+    color: var(--color-main-strong);
+  }
+
+  /* 設定パネルは1280で約450pxしかないため、タブとタブの列の左右の余白を8に詰めて1行に収める。
+     それより狭い幅（1024など）では、3つ目のタブを次の行に送る */
+  .p-action__tabs {
+    flex-wrap: wrap;
+    padding-inline: var(--space-2);
+
+    & .c-tabs__tab {
+      padding: 0 var(--space-2);
+    }
+  }
+
+  .p-action__panel {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .p-action__tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .p-action__tile {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-3) var(--space-1);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    text-align: center;
+  }
+
+  .p-action__empty {
+    word-break: auto-phrase;
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-section);
+    text-align: center;
+  }
+
+  /* おすすめ：点線の枠で「まだ決まっていない提案」であることを示す（docs/04 の S4） */
+  .p-suggest {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    border: var(--border-w) dashed var(--color-main);
+    border-radius: var(--radius-md);
+    background: var(--color-main-weak);
+  }
+
+  .p-suggest__title {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .p-suggest__note {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    color: var(--color-text-sub);
+  }
+
+  .p-suggest__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-start: var(--space-1);
   }
 }

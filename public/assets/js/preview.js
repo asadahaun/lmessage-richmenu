@@ -6,7 +6,8 @@ const areaTemplate = document.getElementById('tpl-menu-area');
 
 // root は <span class="p-menu"><span class="p-menu__grid"></span></span>
 // selected：選んでいる部品（S2 は 'bg' か areas の番号、S4 は areas の番号）。枠で示す
-export function renderMenu(root, menu, { selected = null } = {}) {
+// taps：S4 のタップエリアの表示。エリアに番号と設定状況（data-number、data-status）を付ける
+export function renderMenu(root, menu, { selected = null, taps = false } = {}) {
   root.dataset.layout = menu.layout;
   root.dataset.color = menu.bg;
   root.dataset.iconStyle = menu.iconStyle ?? 'line';
@@ -21,6 +22,10 @@ export function renderMenu(root, menu, { selected = null } = {}) {
     node.dataset.border = area.border ? 'on' : 'off';
     node.dataset.radius = area.radius;
     node.toggleAttribute('data-selected', selected === index);
+    if (taps) {
+      node.dataset.number = String(index + 1);
+      node.dataset.status = area.action ? 'set' : 'unset';
+    }
     node.querySelector('.p-menu__fg').dataset.color = area.colors.fg;
 
     // 自分の画像（看板のロゴ、ボタンのアイコン）があれば、アイコンの代わりに出す
