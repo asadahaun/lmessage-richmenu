@@ -1,0 +1,96 @@
+/* =========================================================
+   Design tokens — L Message リッチメニュー改善プロトタイプ
+   出典：課題ページ「6. デザイン要件」のフォント・カラー指定
+   ルール：色・文字サイズ・余白の生の値は、このファイル以外に書かない。
+   ========================================================= */
+:root {
+  color-scheme: light;
+
+  /* ---------- Color: メイン（課題指定） ---------- */
+  --color-main: #08bf5a;          /* メイン：主ボタンの背景、選択中の枠、ステップの現在地 */
+  --color-main-weak: #f4fbf2;     /* メイン弱：選択中カードの背景、成功の通知背景 */
+  --color-main-strong: #23814d;   /* メイン強：白背景上の緑の文字（コントラスト4.86:1） */
+
+  /* ---------- Color: テキスト・背景（課題指定） ---------- */
+  --color-text: #222222;          /* テキスト */
+  --color-white: #ffffff;         /* ホワイト */
+  --color-border: #e0e0e0;        /* ボーダー */
+  /* 名称なしの色見本（用途はこちらで定義） */
+  --color-text-sub: #888888;      /* 補足情報（課題の「補足情報等」で指定） */
+  --color-text-disabled: #b4b4b4; /* 無効・未到達ステップの文字 */
+  --color-fill-disabled: #dddddd; /* 無効・未到達ステップの丸 */
+  --color-bg-section: #f8f8f8;    /* STEP見出しの帯、タブ見出しの背景 */
+  --color-bg-hover: #f0f0f0;      /* ホバー時の背景 */
+  --color-bg-page: #f5f6f8;       /* 管理画面の地（既存画面に合わせた値。課題指定外） */
+
+  /* ---------- Color: 機能カラー（課題指定。2色目以降は 弱=背景 / 強=文字 と解釈） ---------- */
+  --color-link: #5799db;
+  --color-link-weak: #edf4fb;
+  --color-link-strong: #004b85;
+  --color-error: #f44336;
+  --color-error-weak: #fdebe9;
+  --color-error-strong: #a10000;
+  --color-warning: #fea600;
+  --color-warning-weak: #fef5e4;
+
+  /* ---------- Overlay（課題指定外） ---------- */
+  --color-overlay: rgba(34, 34, 34, 0.45); /* モーダルの背面。テキスト色#222を45% */
+
+  /* ---------- Typography（課題指定） ---------- */
+  --font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+  --font-weight-regular: 400;  /* W4 */
+  --font-weight-medium: 500;   /* W5 */
+  --font-weight-semibold: 600; /* W6 */
+
+  /* 用途: size / line-height / weight */
+  --text-title-size: 24px;    --text-title-lh: 32px;    /* タイトル W5（行間は指定なし→32px） */
+  --text-screen-size: 20px;   --text-screen-lh: 28px;   /* 画面名 W5（行間は指定なし→28px） */
+  --text-heading-size: 16px;  --text-heading-lh: 24px;  /* 見出し・ヘッダー W5 */
+  --text-body-size: 14px;     --text-body-lh: 22px;     /* 本文 W4／本文-強調 W6／補足 W4 #888 */
+  --text-optional-size: 12px; --text-optional-lh: 16px; /* optional W4。これより小さくしない */
+
+  /* ---------- Spacing（4pxグリッド。課題指定外） ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* ---------- Radius / Shadow / Size（課題指定外） ---------- */
+  --radius-sm: 4px;   /* 入力欄、チップ、タイル */
+  --radius-md: 6px;   /* ボタン、通知、カード内の枠 */
+  --radius-lg: 8px;   /* カード */
+  --radius-xl: 10px;  /* モーダル */
+  --radius-pill: 999px;
+  --shadow-modal: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+  --control-h-md: 40px;  /* 主要ボタン */
+  --control-h-sm: 32px;  /* 小ボタン */
+  --input-h: 40px;       /* 入力欄 */
+  --tap-min: 44px;       /* クリック対象の最小（WCAG 2.5.5 目安） */
+
+  /* ---------- Layout（流体レイアウト。基準幅1280px） ---------- */
+  --layout-design-width: 1280px; /* デザインの基準幅（課題指定）。固定幅ではない */
+  --layout-min-width: 1024px;    /* これより狭いと横スクロール */
+  --topbar-h: 56px;              /* 上部バー：上に固定、横幅いっぱい */
+  --sidebar-w: 216px;            /* サイドメニュー：左に固定、縦は画面いっぱい */
+  --sidebar-w-collapsed: 64px;   /* 折りたたみ時（アイコンのみ）。1280px未満では自動で折りたたむ */
+  --content-pad-x: 24px;         /* コンテンツ領域の左右の余白（1440px以上は32px） */
+  --form-max-w: 560px;           /* 入力欄・説明文の最大幅（読みやすさのため） */
+  --stepper-w: 200px;
+  --phone-w: 250px;      /* スマホプレビューの幅 */
+  --modal-w-sm: 560px;   /* 確認ダイアログ */
+  --modal-w-lg: 760px;   /* アイコン選択 */
+
+  /* ---------- Motion ---------- */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; }
+}
