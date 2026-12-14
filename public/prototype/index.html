@@ -19,10 +19,10 @@
 
   <!-- ===== 上部バー ===== -->
   <header class="l-topbar">
-    <img class="l-topbar__brand" src="../assets/img/brand/lmessage-logo.png" alt="L Message" width="1409" height="266">
     <button type="button" class="l-topbar__account" aria-label="アカウントを切り替える（現在：Hair Salon 7:00）">
       <span>Hair Salon 7:00</span><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg>
     </button>
+    <button type="button" class="l-topbar__qr" aria-label="友だち追加のQRコード" title="このプロトタイプでは用意していません"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#qr-code"></use></svg></button>
     <div class="l-topbar__actions">
       <button type="button" class="l-topbar__upgrade"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#sparkles"></use></svg>アップグレード</button>
       <button type="button" class="l-topbar__action"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#message-circle"></use></svg>配信数</button>
@@ -35,6 +35,11 @@
   <!-- 項目と並び、アイコン、「＞」（下にメニューがある）、NEW、ホバー時の☆（お気に入りに追加）は今の管理画面のとおり（ログ #49）。
        項目はリッチメニュー以外、このプロトタイプでは移動しない（href なしのリンク） -->
   <aside class="l-sidebar" id="sidebar">
+    <!-- 今の管理画面と同じく、ロゴはサイドメニューの上に置く。折りたたみ時はマークだけにする（ログ #50） -->
+    <div class="l-sidebar__brand">
+      <img class="l-sidebar__logo" src="../assets/img/brand/lmessage-logo.png" alt="L Message" width="1409" height="266">
+      <img class="l-sidebar__mark" src="../assets/img/brand/lmessage-mark.png" alt="L Message" width="266" height="266">
+    </div>
     <nav class="l-sidebar__nav" aria-label="メインメニュー">
       <h2 class="l-sidebar__heading">お気に入り</h2>
       <h2 class="l-sidebar__heading">メッセージ関連</h2>
