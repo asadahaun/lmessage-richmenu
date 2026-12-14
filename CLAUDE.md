@@ -47,7 +47,7 @@ public/                    Cloudflare Pages の公開ディレクトリ
   index.html               提案ドキュメント＋プロトタイプへの入口
   prototype/index.html     プロトタイプ本体
   assets/css/              tokens / base / layout / components / prototype / proposal
-  assets/js/               main.js（ルーター）, state.js, preview.js, screens/〈画面ID〉-〈内容〉.js
+  assets/js/               main.js（ルーター）, sidebar.js（サイドメニューの開閉）, state.js, preview.js, screens/〈画面ID〉-〈内容〉.js
   assets/icons/            sprite.svg（使う Lucide をまとめたもの）と LICENSES.md
   assets/img/before/       現状のスクリーンショット（氏名はぼかし済み）
 docs/                      仕様・デザイン仕様・プロセスの記録（GitHub で読まれる）

@@ -193,6 +193,8 @@ public/
 - 見出し・領域はタグで意味を持たせます：`header` `nav` `main` `section` `footer`。
 - **モーダルは `<dialog>` 要素を `showModal()` で開きます。** Escキーで閉じる、背面を操作できなくする、という動きをブラウザが標準で持っているため、自前のコードが減ります。フォーカスを中に閉じ込める処理と、閉じたあと元のボタンにフォーカスを戻す処理だけを足します。
 - ボタンは `<button type="button">`、画面の移動はハッシュへの `<a href="#s2">` にします。
+- **`hidden` で出し入れする要素に `display` を書くときは、`:not([hidden])` を付けます**（例：`.l-main__view:not([hidden]) { display: grid; }`）。付けないと、後ろのレイヤーの `display` がブラウザ標準の `[hidden] { display: none }` に勝ち、`hidden` が効かなくなります。`!important` で押し切らないための書き方です。
+- まだ押せないリンク（完了していないステップなど）は `href` を外します。`a:not([href])` はリンクの見た目にしません（base.css）。
 - JSは ES Modules（`<script type="module">`）にし、状態は `state.js` の1つのオブジェクトにまとめます。画面は状態を読んで、属性とテキストだけを書き換えます。
 
 ## 8. 進め方（セッションの分け方）
