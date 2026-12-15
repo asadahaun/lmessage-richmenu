@@ -57,7 +57,7 @@
   /* ---------- 編集画面の作業領域：左にスマホプレビュー、右に設定パネル ---------- */
   .p-workspace {
     display: grid;
-    grid-template-columns: min(34%, var(--phone-max-w)) minmax(0, 1fr); /* 1280で約250。最大幅まで画面に合わせて伸びる */
+    grid-template-columns: min(33%, var(--phone-max-w)) minmax(0, 1fr); /* 1280で約243。最大幅まで画面に合わせて伸びる */
     align-items: start;
     gap: var(--space-8); /* プレビューを独立した列に見せる（docs/05 の4章） */
   }

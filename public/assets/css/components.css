@@ -263,6 +263,7 @@
   .c-option-card__check {
     position: absolute;
     inset: var(--space-2) var(--space-2) auto auto;
+    z-index: 1; /* サムネイル（コンテナ）の上に出す */
     display: grid;
     place-items: center;
     width: var(--icon-lg);
