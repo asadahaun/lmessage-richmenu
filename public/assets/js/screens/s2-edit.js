@@ -103,7 +103,7 @@ export function initEditScreen() {
   let renderedChipsFor = null;
 
   subscribe(({ menu, selectedPart }) => {
-    if (!menu) return;
+    if (!menu || selectedPart === null) return;
     renderMenu(preview, menu, { selected: selectedPart });
     screen.querySelector('[data-template-name]').textContent = LAYOUT_NAMES[menu.layout];
 

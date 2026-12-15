@@ -18,7 +18,8 @@ export function initSettingsScreen() {
   barInput.addEventListener('input', () => update(({ settings }) => {
     settings.barText = barInput.value;
   }));
-  for (const radio of screen.querySelectorAll('input[name="s5-open"]')) {
+  const openRadios = screen.querySelectorAll('input[name="s5-open"]');
+  for (const radio of openRadios) {
     radio.addEventListener('change', () => update(({ settings }) => {
       settings.openByDefault = radio.value === 'show';
     }));
@@ -42,6 +43,10 @@ export function initSettingsScreen() {
       bar.textContent = `◀ ${settings.barText} ▲`;
     }
     if (barInput.value !== settings.barText) barInput.value = settings.barText;
+    for (const radio of openRadios) {
+      radio.checked = (radio.value === 'show') === settings.openByDefault;
+    }
+    audience.value = settings.audience;
     screen.querySelector('[data-bar-count]').textContent = String(settings.barText.length);
 
     if (!menu) return;

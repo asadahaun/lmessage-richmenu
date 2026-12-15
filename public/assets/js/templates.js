@@ -21,28 +21,30 @@ export const PALETTES = [
 const DEFAULT_PALETTE = { natural: 'kinari-blue', basic: 'beige-brown', reserve: null };
 const RESERVE_COLORS = { bg: 'charcoal', button: { bg: 'white', fg: 'ink' }, primary: { bg: 'gold', fg: 'charcoal' } };
 
-// 業種ごとの中身。スクール・整体・その他は、このプロトタイプでは共通の中身を使う（ログ #31）
+// 業種ごとの中身。ボタンは [メインテキスト, サブテキスト, アイコン, 役割]。
+// 役割は、別のテンプレートに替えたときに、同じ役割のボタンへ編集した内容を引き継ぐために使う（ログ #57）。
+// スクール・整体・その他は、このプロトタイプでは共通の中身を使う（ログ #31）
 const CONTENT = {
   salon: {
     shopName: 'Hair Salon 7:00',
     headIcon: 'scissors',
-    natural: [['ABOUT', 'お店の紹介', 'store'], ['STYLIST', 'スタイリスト', 'user-round'], ['MENU', 'メニュー', 'book-open']],
-    basic: [['予約する', '', 'calendar-check'], ['メニュー', '', 'book-open'], ['スタイル', '', 'scissors'], ['クーポン', '', 'ticket'], ['アクセス', '', 'map-pin'], ['お問合せ', '', 'message-circle']],
-    reserve: [['ご予約はこちら', '', 'calendar-check'], ['メニュー・料金', '', 'book-open'], ['アクセス', '', 'map-pin']],
+    natural: [['ABOUT', 'お店の紹介', 'store', 'about'], ['STYLIST', 'スタイリスト', 'user-round', 'staff'], ['MENU', 'メニュー', 'book-open', 'menu']],
+    basic: [['予約する', '', 'calendar-check', 'reserve'], ['メニュー', '', 'book-open', 'menu'], ['スタイル', '', 'scissors', 'style'], ['クーポン', '', 'ticket', 'coupon'], ['アクセス', '', 'map-pin', 'access'], ['お問合せ', '', 'message-circle', 'contact']],
+    reserve: [['ご予約はこちら', '', 'calendar-check', 'reserve'], ['メニュー・料金', '', 'book-open', 'menu'], ['アクセス', '', 'map-pin', 'access']],
   },
   restaurant: {
     shopName: 'Kitchen 7:00',
     headIcon: 'utensils',
-    natural: [['MENU', 'メニュー', 'book-open'], ['TAKEOUT', 'テイクアウト', 'shopping-bag'], ['ACCESS', 'アクセス', 'map-pin']],
-    basic: [['予約する', '', 'calendar-check'], ['メニュー', '', 'utensils'], ['テイクアウト', '', 'shopping-bag'], ['クーポン', '', 'ticket'], ['アクセス', '', 'map-pin'], ['電話する', '', 'phone']],
-    reserve: [['ご予約はこちら', '', 'calendar-check'], ['メニュー', '', 'utensils'], ['アクセス', '', 'map-pin']],
+    natural: [['MENU', 'メニュー', 'book-open', 'menu'], ['TAKEOUT', 'テイクアウト', 'shopping-bag', 'takeout'], ['ACCESS', 'アクセス', 'map-pin', 'access']],
+    basic: [['予約する', '', 'calendar-check', 'reserve'], ['メニュー', '', 'utensils', 'menu'], ['テイクアウト', '', 'shopping-bag', 'takeout'], ['クーポン', '', 'ticket', 'coupon'], ['アクセス', '', 'map-pin', 'access'], ['電話する', '', 'phone', 'contact']],
+    reserve: [['ご予約はこちら', '', 'calendar-check', 'reserve'], ['メニュー', '', 'utensils', 'menu'], ['アクセス', '', 'map-pin', 'access']],
   },
   common: {
     shopName: 'Shop 7:00',
     headIcon: 'store',
-    natural: [['ABOUT', 'ご紹介', 'store'], ['NEWS', 'お知らせ', 'bell'], ['ACCESS', 'アクセス', 'map-pin']],
-    basic: [['予約・申込', '', 'calendar-check'], ['サービス', '', 'book-open'], ['お知らせ', '', 'bell'], ['クーポン', '', 'ticket'], ['アクセス', '', 'map-pin'], ['お問合せ', '', 'message-circle']],
-    reserve: [['ご予約・お申込み', '', 'calendar-check'], ['サービス・料金', '', 'book-open'], ['アクセス', '', 'map-pin']],
+    natural: [['ABOUT', 'ご紹介', 'store', 'about'], ['NEWS', 'お知らせ', 'bell', 'news'], ['ACCESS', 'アクセス', 'map-pin', 'access']],
+    basic: [['予約・申込', '', 'calendar-check', 'reserve'], ['サービス', '', 'book-open', 'menu'], ['お知らせ', '', 'bell', 'news'], ['クーポン', '', 'ticket', 'coupon'], ['アクセス', '', 'map-pin', 'access'], ['お問合せ', '', 'message-circle', 'contact']],
+    reserve: [['ご予約・お申込み', '', 'calendar-check', 'reserve'], ['サービス・料金', '', 'book-open', 'menu'], ['アクセス', '', 'map-pin', 'access']],
   },
 };
 
@@ -54,8 +56,9 @@ export const HAS_OWN_CONTENT = new Set(['salon', 'restaurant']);
 export function buildTemplate(industryId, layoutId) {
   const content = CONTENT[HAS_OWN_CONTENT.has(industryId) ? industryId : 'common'];
 
-  const buttons = content[layoutId].map(([label, sub, icon], index) => ({
+  const buttons = content[layoutId].map(([label, sub, icon, role], index) => ({
     kind: 'button',
+    role,
     primary: layoutId !== 'natural' && index === 0,
     label,
     sub,
@@ -69,7 +72,7 @@ export function buildTemplate(industryId, layoutId) {
   }));
 
   const areas = layoutId === 'natural'
-    ? [{ kind: 'head', label: content.shopName, sub: '', icon: content.headIcon, image: null, colors: { bg: 'white', fg: 'ink' }, border: false, radius: 'none', initial: 'url', action: null }, ...buttons]
+    ? [{ kind: 'head', role: 'head', label: content.shopName, sub: '', icon: content.headIcon, image: null, colors: { bg: 'white', fg: 'ink' }, border: false, radius: 'none', initial: 'url', action: null }, ...buttons]
     : buttons;
 
   const menu = {
@@ -90,6 +93,38 @@ export function buildTemplate(industryId, layoutId) {
     for (const area of menu.areas) {
       area.colors = { ...(area.primary ? RESERVE_COLORS.primary : RESERVE_COLORS.button) };
     }
+  }
+  return menu;
+}
+
+// ---------- テンプレートを替えたときの引き継ぎ（ログ #57） ----------
+// 利用者が変えた文言・アイコン・ロゴと、設定したアクションを、役割ごとに覚えておく。
+// 色・枠線・角丸は選んだテンプレートのものにする（見た目を替えるために選び直しているため）
+const CARRIED_FIELDS = ['label', 'sub', 'icon', 'image'];
+// 予約ページは、ナチュラルでは看板、ほかの型では予約のボタンに付くので、どちらも「予約」として覚える
+const actionKey = (area) => (area.initial === 'url' ? 'reserve' : area.role);
+
+// menu で変えたところを edits に足して返す。いまの型に無い部品の分（看板の店名など）は、前のまま残す
+export function collectEdits(menu, edits) {
+  const original = buildTemplate(menu.source.industry, menu.source.layout);
+  const fields = { ...edits.fields };
+  const actions = { ...edits.actions };
+  menu.areas.forEach((area, index) => {
+    const changed = { ...fields[area.role] };
+    for (const field of CARRIED_FIELDS) {
+      if (area[field] !== original.areas[index][field]) changed[field] = area[field];
+      else if (changed[field] !== area[field]) delete changed[field]; // もとの文言に戻したとき
+    }
+    fields[area.role] = changed;
+    actions[actionKey(area)] = area.action;
+  });
+  return { fields, actions };
+}
+
+export function applyEdits(menu, { fields, actions }) {
+  for (const area of menu.areas) {
+    Object.assign(area, fields[area.role]);
+    area.action = actions[actionKey(area)] ?? null;
   }
   return menu;
 }

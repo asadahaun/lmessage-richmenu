@@ -93,9 +93,9 @@
           <div class="c-field">
             <div class="c-field__label-row">
               <label for="menu-name">管理名</label>
-              <span class="c-field__count" aria-hidden="true">7 / 50</span>
+              <span class="c-field__count" aria-hidden="true"><span data-menu-name-count></span> / 50</span>
             </div>
-            <input class="c-input" id="menu-name" type="text" value="メインメニュー" maxlength="50">
+            <input class="c-input" id="menu-name" type="text" placeholder="例：メインメニュー" maxlength="50">
           </div>
           <div class="c-field">
             <div class="c-field__label-row">
@@ -165,6 +165,7 @@
                 </section>
                 <fieldset class="p-panel-section">
                   <legend class="p-panel-section__title">テンプレートを選ぶ<span class="p-panel-section__note">あとから文字・色・アイコンを変えられます</span></legend>
+                  <p class="p-panel-section__note" data-carry-note hidden>店名・ロゴ・ボタンの文言などの編集は、テンプレートを替えても引き継ぎます。色は選んだテンプレートのものになります。</p>
                   <div class="p-template__list">
                   <label class="c-option-card">
                     <input class="c-option-card__input" type="radio" name="template" value="natural" checked>
@@ -203,7 +204,6 @@
           <footer class="l-editor__footer">
             <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
-              <button type="button" class="c-button">下書き保存</button>
               <a class="c-button c-button--primary" href="#s2">このテンプレートで編集 ＞</a>
             </div>
           </footer>
@@ -391,7 +391,7 @@
           <footer class="l-editor__footer">
             <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
-              <button type="button" class="c-button">下書き保存</button>
+              <button type="button" class="c-button" data-save-draft>下書き保存</button>
               <a class="c-button c-button--primary" href="#s4">次へ ＞</a>
             </div>
           </footer>
@@ -486,6 +486,7 @@
             <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
               <a class="c-button" href="#s2">＜ 戻る</a>
+              <button type="button" class="c-button" data-save-draft>下書き保存</button>
               <a class="c-button c-button--primary" href="#s5">次へ ＞</a>
             </div>
           </footer>
@@ -550,7 +551,7 @@
             <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
               <a class="c-button" href="#s4">＜ 戻る</a>
-              <button type="button" class="c-button">下書き保存</button>
+              <button type="button" class="c-button" data-save-draft>下書き保存</button>
               <a class="c-button c-button--primary" href="#s6" data-publish>保存して友だちに表示する</a>
             </div>
           </footer>
@@ -625,7 +626,6 @@
           <footer class="l-editor__footer">
             <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
-              <button type="button" class="c-button">下書き保存</button>
               <button type="button" class="c-button c-button--primary" disabled>次へ ＞</button>
             </div>
           </footer>
@@ -640,32 +640,14 @@
           <p class="l-page-header__crumb">TOP ＞ リッチメニュー</p>
           <h1 class="l-page-header__title" id="s7-title" tabindex="-1">リッチメニュー</h1>
         </div>
-        <a class="c-button c-button--primary" href="#s1">新規作成</a>
+        <a class="c-button c-button--primary" href="#s1" data-menu-new>新規作成</a>
       </div>
       <div class="p-menu-list">
         <table class="p-menu-list__table">
           <thead>
             <tr><th scope="col">管理名</th><th scope="col">状態</th><th scope="col">表示先</th><th scope="col">最終更新</th></tr>
           </thead>
-          <tbody>
-            <tr data-menu-row="menu">
-              <td><a href="#s2" data-menu-name>メインメニュー</a></td>
-              <td><span class="p-menu-list__status" data-status-label>非表示</span></td>
-              <td data-audience-label>すべての友だち</td>
-              <td>2026/12/14</td>
-            </tr>
-            <tr data-menu-row="autumn">
-              <td>秋のキャンペーン</td>
-              <td><span class="p-menu-list__status" data-status-label>非表示</span></td>
-              <td data-audience-label>すべての友だち</td>
-              <td>2026/10/01</td>
-            </tr>
-            <tr data-menu-row="summer">
-              <td>夏のキャンペーン</td>
-              <td><span class="p-menu-list__status" data-status-label>非表示</span></td>
-              <td data-audience-label>すべての友だち</td>
-              <td>2026/07/01</td>
-            </tr>
+          <tbody data-menu-rows>
           </tbody>
         </table>
       </div>
@@ -773,6 +755,16 @@
       <span class="p-area-status__state"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href=""></use></svg><span data-state></span></span>
     </button>
   </li>
+</template>
+
+<!-- S7 の一覧の1行 -->
+<template id="tpl-menu-row">
+  <tr>
+    <td><a data-name></a></td>
+    <td><span class="p-menu-list__status" data-status-label></span><span class="p-menu-list__pending" data-pending hidden>未反映の下書きあり</span></td>
+    <td data-audience-label></td>
+    <td data-updated></td>
+  </tr>
 </template>
 
 <template id="tpl-part-chip">

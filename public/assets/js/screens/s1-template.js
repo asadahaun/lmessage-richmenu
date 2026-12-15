@@ -2,7 +2,7 @@
 // 業種のチップを切り替えるとテンプレート3つが業種のものに変わり、テンプレートを選ぶと左のプレビューがすぐ変わる。
 import { buildTemplate, HAS_OWN_CONTENT } from '../templates.js';
 import { renderMenu } from '../preview.js';
-import { setState, subscribe } from '../state.js';
+import { selectedMenu, setState, subscribe } from '../state.js';
 
 export function initTemplateScreen() {
   const screen = document.getElementById('screen-s1');
@@ -21,9 +21,10 @@ export function initTemplateScreen() {
     radio.addEventListener('change', () => setState({ layout: radio.value }));
   }
 
+  const carryNote = screen.querySelector('[data-carry-note]');
   let renderedIndustry = null;
 
-  subscribe(({ industry, layout }) => {
+  subscribe(({ industry, layout, menu }) => {
     for (const chip of chips) {
       chip.setAttribute('aria-pressed', String(chip.dataset.industry === industry));
     }
@@ -40,8 +41,10 @@ export function initTemplateScreen() {
       renderedIndustry = industry;
     }
 
-    const template = buildTemplate(industry, layout);
+    // 選び直しているときは、編集した内容を引き継いだ姿を見せる（ログ #57）
+    const template = selectedMenu();
     renderMenu(preview, template);
+    carryNote.hidden = !menu;
 
     // 「このテンプレートに入っている初期設定」
     const nameOf = (area) => (area.kind === 'head' ? '看板' : area.label);
