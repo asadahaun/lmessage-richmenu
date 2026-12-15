@@ -1,6 +1,6 @@
 // 業種別テンプレートのデータ（docs/04 の S1・S2）。
 // 色は tokens.css の --menu-color-* の名前（data-color の値）で持つ。インラインスタイルは使わない。
-// initial：そのエリアの初期設定。'url' は「予約ページを開く（URLを入れるだけ）」、'suggest' は「STEP②でおすすめを表示」。
+// initial：そのエリアのおすすめ。'url' は「予約ページを開く（STEP②でURLを入れる）」、'suggest' は「STEP②でおすすめを表示」。
 // 送信先のテンプレートは決めない（新しいアカウントには送るものがまだないため。意思決定ログ #13）。
 // 業種と型の並びとラベルは index.html の S1 に書いてある。
 
@@ -46,13 +46,11 @@ const CONTENT = {
   },
 };
 
-// 予約ページのURLはサンプル（予約用に確保されたドメイン example.com を使う）
-const RESERVE_ACTION = { type: 'url', url: 'https://example.com/reserve' };
-
 export const HAS_OWN_CONTENT = new Set(['salon', 'restaurant']);
 
 // 業種と型から、編集できるメニューを作る。
-// areas の1つ目は、natural なら看板、basic と reserve なら目立たせるボタン（初期設定は予約ページ）
+// areas の1つ目は、natural なら看板、basic と reserve なら目立たせるボタン（おすすめは予約ページ）。
+// action（タップしたときの動き。S4）は、どのエリアも未設定（null）で始める（ログ #56）
 export function buildTemplate(industryId, layoutId) {
   const content = CONTENT[HAS_OWN_CONTENT.has(industryId) ? industryId : 'common'];
 
@@ -67,15 +65,11 @@ export function buildTemplate(industryId, layoutId) {
     border: false,
     radius: 'none',
     initial: layoutId !== 'natural' && index === 0 ? 'url' : 'suggest',
+    action: null,
   }));
 
-  // タップしたときのアクション（S4）。予約ページのエリアだけ設定済みで始まり、ほかは未設定（null）
-  for (const area of buttons) {
-    area.action = area.initial === 'url' ? { ...RESERVE_ACTION } : null;
-  }
-
   const areas = layoutId === 'natural'
-    ? [{ kind: 'head', label: content.shopName, sub: '', icon: content.headIcon, image: null, colors: { bg: 'white', fg: 'ink' }, border: false, radius: 'none', initial: 'url', action: { ...RESERVE_ACTION } }, ...buttons]
+    ? [{ kind: 'head', label: content.shopName, sub: '', icon: content.headIcon, image: null, colors: { bg: 'white', fg: 'ink' }, border: false, radius: 'none', initial: 'url', action: null }, ...buttons]
     : buttons;
 
   const menu = {

@@ -190,7 +190,7 @@
                 <div class="p-template__defaults">
                   <p class="p-template__defaults-title">このテンプレートに入っている初期設定</p>
                   <ul class="p-template__defaults-list" role="list">
-                    <li><span data-defaults="url"></span> → 予約ページを開く（URLを入れるだけ）</li>
+                    <li><span data-defaults="url"></span> → 予約ページを開く（STEP②でURLを入れるだけ）</li>
                     <li><span data-defaults="suggest"></span> → おすすめのアクションをSTEP②で表示します（送る中身はご自身で選ぶので、まだないテンプレートに勝手につながることはありません）</li>
                   </ul>
                 </div>
@@ -442,7 +442,7 @@
                     </div>
 
                     <!-- 未設定：テンプレートのおすすめ。送るテンプレートはユーザーが選ぶ（ログ #13） -->
-                    <div class="p-suggest" data-action-suggest hidden>
+                    <div class="p-suggest" data-action-suggest="template" hidden>
                       <p class="p-suggest__title">おすすめ：テンプレートを送信（<span data-suggest-name></span>）</p>
                       <p class="p-suggest__note">「<span data-template-name></span>」で <span data-suggest-label></span> によく使われる設定です。送るテンプレートを選ぶと設定されます。</p>
                       <div class="p-suggest__actions">
@@ -450,6 +450,21 @@
                         <a class="c-button c-button--small" title="このプロトタイプでは用意していません">新しく作る</a>
                       </div>
                     </div>
+
+                    <!-- 未設定：予約ページのおすすめ。URL は店ごとに違うので、入れてもらうまで未設定のままにする（ログ #56） -->
+                    <form class="p-suggest" data-action-suggest="url" novalidate hidden>
+                      <p class="p-suggest__title">おすすめ：予約ページを開く</p>
+                      <div class="c-field">
+                        <div class="c-field__label-row"><label for="s4-url">予約ページのURL</label></div>
+                        <div class="p-suggest__field">
+                          <input class="c-input" id="s4-url" type="url" placeholder="https://" autocomplete="off" aria-describedby="s4-url-error" data-url-input>
+                          <button class="c-button">設定する</button>
+                        </div>
+                        <div id="s4-url-error" role="alert">
+                          <p class="c-field__error" data-url-error hidden><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>「https://」から始まるURLを入れてください</p>
+                        </div>
+                      </div>
+                    </form>
                   </div>
                 </section>
               </div>
