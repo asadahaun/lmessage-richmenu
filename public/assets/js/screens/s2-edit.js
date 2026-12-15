@@ -59,6 +59,15 @@ export function initEditScreen() {
     });
   }
 
+  // アイコンの線／塗りと線の太さ：すべてのアイコンにそろえて当てる
+  const menuFields = screen.querySelectorAll('[data-menu-field]');
+  for (const group of menuFields) {
+    group.addEventListener('click', (event) => {
+      const item = event.target.closest('[data-value]');
+      if (item) update(({ menu }) => { menu[group.dataset.menuField] = item.dataset.value; });
+    });
+  }
+
   // 枠線・角丸
   for (const group of screen.querySelectorAll('.c-segment[data-field]')) {
     group.addEventListener('click', (event) => {
@@ -126,6 +135,12 @@ export function initEditScreen() {
 
     for (const button of palettes) {
       button.setAttribute('aria-pressed', String(button.dataset.palette === menu.palette));
+    }
+
+    for (const group of menuFields) {
+      for (const item of group.children) {
+        item.setAttribute('aria-pressed', String(item.dataset.value === menu[group.dataset.menuField]));
+      }
     }
 
     // 選んだ部品のパネルだけを出し、今の値を入れる

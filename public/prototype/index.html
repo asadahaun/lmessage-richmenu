@@ -230,19 +230,33 @@
                   <a href="#s1">テンプレートを選び直す</a>
                 </div>
 
+                <!-- 全体に効くものを1か所に集める。線／塗りと線の太さも、すべてのアイコンにそろえて当たる（ログ #69） -->
+                <section class="p-panel-section" aria-labelledby="s2-palette-title">
+                  <h3 class="p-panel-section__title" id="s2-palette-title">全体の見た目<span class="p-panel-section__note">すべての部分の色とアイコンをまとめて変えます</span></h3>
+                  <div class="p-look">
+                    <div class="p-part-panel__row">
+                      <p class="p-part-panel__label" id="s2-palette">配色</p>
+                      <div class="p-palette-group" role="group" aria-labelledby="s2-palette">
+                        <button type="button" class="p-palette" data-palette="kinari-blue" aria-pressed="false" aria-label="キナリ×ブルー" title="キナリ×ブルー"><span data-color="kinari"></span><span data-color="blue"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+                        <button type="button" class="p-palette" data-palette="white-black" aria-pressed="false" aria-label="ホワイト×ブラック" title="ホワイト×ブラック"><span data-color="white"></span><span data-color="black"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+                        <button type="button" class="p-palette" data-palette="beige-brown" aria-pressed="false" aria-label="ベージュ×ブラウン" title="ベージュ×ブラウン"><span data-color="beige"></span><span data-color="brown"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+                        <button type="button" class="p-palette" data-palette="mint-green" aria-pressed="false" aria-label="ミント×グリーン" title="ミント×グリーン"><span data-color="mint"></span><span data-color="green"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+                      </div>
+                    </div>
+                    <div class="p-part-panel__row">
+                      <p class="p-part-panel__label" id="s2-iconStyle">アイコン</p>
+                      <div class="c-segment c-segment--small" role="group" aria-labelledby="s2-iconStyle" data-menu-field="iconStyle"><button type="button" class="c-segment__item" data-value="line" aria-pressed="false">線</button><button type="button" class="c-segment__item" data-value="fill" aria-pressed="false">塗り</button></div>
+                    </div>
+                    <div class="p-part-panel__row">
+                      <p class="p-part-panel__label" id="s2-iconStroke">線の太さ</p>
+                      <div class="c-segment c-segment--small" role="group" aria-labelledby="s2-iconStroke" data-menu-field="iconStroke"><button type="button" class="c-segment__item" data-value="thin" aria-pressed="false">細</button><button type="button" class="c-segment__item" data-value="normal" aria-pressed="false">標準</button><button type="button" class="c-segment__item" data-value="bold" aria-pressed="false">太</button></div>
+                    </div>
+                  </div>
+                </section>
+
                 <section class="p-panel-section" aria-labelledby="s2-part-title">
                   <h3 class="p-panel-section__title" id="s2-part-title">編集する部分<span class="p-panel-section__note">左のプレビューで編集したい部分をクリックするか、ここから選びます</span></h3>
                   <div class="c-chip-group" role="group" aria-labelledby="s2-part-title" data-part-chips></div>
-                </section>
-
-                <section class="p-panel-section" aria-labelledby="s2-palette-title">
-                  <h3 class="p-panel-section__title" id="s2-palette-title">全体の配色<span class="p-panel-section__note">看板・下段・ボタンの色をまとめて変えます</span></h3>
-                  <div class="p-palette-group" role="group" aria-labelledby="s2-palette-title">
-                    <button type="button" class="p-palette" data-palette="kinari-blue" aria-pressed="false" aria-label="キナリ×ブルー" title="キナリ×ブルー"><span data-color="kinari"></span><span data-color="blue"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                    <button type="button" class="p-palette" data-palette="white-black" aria-pressed="false" aria-label="ホワイト×ブラック" title="ホワイト×ブラック"><span data-color="white"></span><span data-color="black"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                    <button type="button" class="p-palette" data-palette="beige-brown" aria-pressed="false" aria-label="ベージュ×ブラウン" title="ベージュ×ブラウン"><span data-color="beige"></span><span data-color="brown"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                    <button type="button" class="p-palette" data-palette="mint-green" aria-pressed="false" aria-label="ミント×グリーン" title="ミント×グリーン"><span data-color="mint"></span><span data-color="green"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                  </div>
                 </section>
 
                 <!-- 看板 -->
@@ -677,12 +691,6 @@
       <button type="button" class="c-tabs__tab" role="tab" id="s3-tab-all" aria-controls="s3-icon-panel" aria-selected="false" tabindex="-1" data-tab="all">すべて</button>
       <button type="button" class="c-tabs__tab" role="tab" id="s3-tab-uploads" aria-controls="s3-icon-panel" aria-selected="false" tabindex="-1" data-tab="uploads">アップロード済み</button>
     </div>
-    <div class="p-icon-style">
-      <span class="p-icon-style__label" id="s3-style">スタイル</span>
-      <div class="c-segment" role="group" aria-labelledby="s3-style" data-icon-option="iconStyle"><button type="button" class="c-segment__item" data-value="line" aria-pressed="true">線</button><button type="button" class="c-segment__item" data-value="fill" aria-pressed="false">塗り</button></div>
-      <span class="p-icon-style__label" id="s3-stroke">線の太さ</span>
-      <div class="c-segment" role="group" aria-labelledby="s3-stroke" data-icon-option="iconStroke"><button type="button" class="c-segment__item" data-value="thin" aria-pressed="false">細</button><button type="button" class="c-segment__item" data-value="normal" aria-pressed="true">標準</button><button type="button" class="c-segment__item" data-value="bold" aria-pressed="false">太</button></div>
-    </div>
     <div class="p-icon-panel" id="s3-icon-panel" role="tabpanel" aria-labelledby="s3-tab-suggest" data-icon-panel>
       <p class="p-icon-panel__status" role="status" data-icon-status></p>
       <fieldset class="p-icon-grid" data-icon-grid>
@@ -693,7 +701,6 @@
   <form class="c-modal__footer p-icon-footer" method="dialog">
     <div class="p-icon-footer__note">
       <p data-icon-color-note></p>
-      <p class="p-panel-section__note">スタイルと線の太さは、このメニューのすべてのボタンに揃えて適用されます</p>
     </div>
     <button class="c-button">キャンセル</button>
     <button class="c-button c-button--primary" value="apply" data-icon-apply>このアイコンにする</button>
