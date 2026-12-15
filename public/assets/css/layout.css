@@ -177,9 +177,11 @@
       }
     }
 
+    /* 現在地。今の画面と同じ link ×link-weak。2.71:1 で AA に届かないが、背景と画面のタイトルでも
+       どこにいるか分かるため例外にした（ログ #52） */
     &[aria-current="page"] {
       background: var(--color-link-weak);
-      color: var(--color-link-strong);
+      color: var(--color-link);
       font-weight: var(--font-weight-medium);
 
       & .l-sidebar__icon {
