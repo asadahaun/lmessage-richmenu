@@ -20,8 +20,19 @@ export function initAreaScreen() {
   const urlInput = screen.querySelector('[data-url-input]');
   const urlError = screen.querySelector('[data-url-error]');
 
+  // 既存のアクション（タイルと LINE URLスキーム）は、押しても無反応にせず、用意していないことを伝える（ログ #62）
+  const unavailableNote = screen.querySelector('[data-unavailable-note]');
+  for (const button of screen.querySelectorAll('[data-unavailable]')) {
+    button.addEventListener('click', () => {
+      unavailableNote.hidden = false;
+    });
+  }
+
   // ---------- 操作 ----------
-  const selectArea = (index) => setState({ selectedArea: index });
+  const selectArea = (index) => {
+    unavailableNote.hidden = true;
+    setState({ selectedArea: index });
+  };
   const editSelected = (change) => update(({ menu, selectedArea }) => change(menu.areas[selectedArea]));
 
   preview.addEventListener('click', (event) => {
@@ -82,6 +93,7 @@ export function initAreaScreen() {
       other.tabIndex = selected ? 0 : -1;
     }
     panel.setAttribute('aria-labelledby', tab.id);
+    unavailableNote.hidden = true;
     for (const content of panel.querySelectorAll('[data-tab-content]')) {
       content.hidden = (content.dataset.tabContent === 'elme') !== (tab.dataset.tab === 'elme');
     }
