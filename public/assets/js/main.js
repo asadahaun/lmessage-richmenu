@@ -1,5 +1,6 @@
 // ルーター：URL のハッシュ（#s1〜#s7、#e0、#e1）で画面を切り替える。
 // 見た目は変えず、hidden・href・aria-current・data-status の付け外しだけを行う（docs/07 の4-1）。
+import { initEditor } from './editor.js';
 import { initSidebar } from './sidebar.js';
 import { initTemplateScreen } from './screens/s1-template.js';
 import { initEditScreen } from './screens/s2-edit.js';
@@ -134,6 +135,7 @@ document.addEventListener('click', (event) => {
 });
 
 window.addEventListener('hashchange', () => render({ moveFocus: true }));
+initEditor();
 initTemplateScreen();
 initEditScreen();
 initIconDialog();

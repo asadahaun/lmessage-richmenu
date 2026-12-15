@@ -93,9 +93,9 @@
           <div class="c-field">
             <div class="c-field__label-row">
               <label for="menu-name">管理名</label>
-              <span class="c-field__count" aria-hidden="true">7 / 50</span>
+              <span class="c-field__count" aria-hidden="true"><span data-menu-name-count></span> / 50</span>
             </div>
-            <input class="c-input" id="menu-name" type="text" value="メインメニュー" maxlength="50">
+            <input class="c-input" id="menu-name" type="text" placeholder="例：メインメニュー" maxlength="50">
           </div>
           <div class="c-field">
             <div class="c-field__label-row">
@@ -143,12 +143,14 @@
               <a class="c-segment__item" href="#e0">画像をアップロード</a>
             </nav>
             <div class="p-workspace">
-              <figure class="c-phone p-workspace__preview">
-                <figcaption class="c-phone__label">プレビュー</figcaption>
-                <div></div>
-                <div class="c-phone__menu p-menu" data-preview-menu><div class="p-menu__grid"></div></div>
-                <div class="c-phone__bar">◀ お問合せ ／ メニュー ▲</div>
-              </figure>
+              <div class="p-workspace__preview">
+                <figure class="c-phone">
+                  <figcaption class="c-phone__label">プレビュー</figcaption>
+                  <div></div>
+                  <div class="c-phone__menu p-menu" data-preview-menu><div class="p-menu__grid"></div></div>
+                  <div class="c-phone__bar">◀ お問合せ ／ メニュー ▲</div>
+                </figure>
+              </div>
               <div class="p-workspace__panel">
                 <section class="p-panel-section" aria-labelledby="s1-industry-title">
                   <h3 class="p-panel-section__title" id="s1-industry-title">業種を選ぶ</h3>
@@ -163,6 +165,7 @@
                 </section>
                 <fieldset class="p-panel-section">
                   <legend class="p-panel-section__title">テンプレートを選ぶ<span class="p-panel-section__note">あとから文字・色・アイコンを変えられます</span></legend>
+                  <p class="p-panel-section__note" data-carry-note hidden>店名・ロゴ・ボタンの文言などの編集は、テンプレートを替えても引き継ぎます。色は選んだテンプレートのものになります。</p>
                   <div class="p-template__list">
                   <label class="c-option-card">
                     <input class="c-option-card__input" type="radio" name="template" value="natural" checked>
@@ -190,7 +193,7 @@
                 <div class="p-template__defaults">
                   <p class="p-template__defaults-title">このテンプレートに入っている初期設定</p>
                   <ul class="p-template__defaults-list" role="list">
-                    <li><span data-defaults="url"></span> → 予約ページを開く（URLを入れるだけ）</li>
+                    <li><span data-defaults="url"></span> → 予約ページを開く（STEP②でURLを入れるだけ）</li>
                     <li><span data-defaults="suggest"></span> → おすすめのアクションをSTEP②で表示します（送る中身はご自身で選ぶので、まだないテンプレートに勝手につながることはありません）</li>
                   </ul>
                 </div>
@@ -201,7 +204,6 @@
           <footer class="l-editor__footer">
             <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
-              <button type="button" class="c-button">下書き保存</button>
               <a class="c-button c-button--primary" href="#s2">このテンプレートで編集 ＞</a>
             </div>
           </footer>
@@ -223,7 +225,6 @@
                   <div class="c-phone__menu p-menu p-menu--editable" data-preview-menu><div class="p-menu__grid"></div></div>
                   <div class="c-phone__bar">◀ お問合せ ／ メニュー ▲</div>
                 </figure>
-                <p class="p-workspace__caption">編集中：<span class="p-workspace__current" data-selected-name></span></p>
               </div>
               <div class="p-workspace__panel">
                 <div class="p-edit__head">
@@ -262,6 +263,16 @@
                       <button type="button" class="c-swatch" data-color="green" data-value="green" aria-pressed="false" aria-label="グリーン" title="グリーン"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
                       <button type="button" class="c-swatch" data-color="charcoal" data-value="charcoal" aria-pressed="false" aria-label="チャコール" title="チャコール"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
                       <button type="button" class="c-swatch" data-color="gold" data-value="gold" aria-pressed="false" aria-label="ゴールド" title="ゴールド"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+                    </div>
+                  </div>
+                  <!-- ロゴがあるときは、看板にはロゴだけが出るので隠す（s2-edit.js） -->
+                  <div class="p-part-panel__row" data-icon-row>
+                    <p class="p-part-panel__label">アイコン</p>
+                    <div class="p-icon-current">
+                      <span class="p-icon-current__box" data-icon-current><svg class="c-icon c-icon--lg" aria-hidden="true"><use href=""></use></svg><img class="p-icon-current__img" alt="" hidden></span>
+                      <span data-icon-name></span>
+                      <a class="c-button c-button--small" href="#s3">アイコンを選ぶ</a>
+                      <button type="button" class="c-button c-button--small" data-icon-remove>アイコンを外す</button>
                     </div>
                   </div>
                   <div class="p-part-panel__row">
@@ -380,7 +391,7 @@
           <footer class="l-editor__footer">
             <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
-              <button type="button" class="c-button">下書き保存</button>
+              <button type="button" class="c-button" data-save-draft>下書き保存</button>
               <a class="c-button c-button--primary" href="#s4">次へ ＞</a>
             </div>
           </footer>
@@ -443,7 +454,7 @@
                     </div>
 
                     <!-- 未設定：テンプレートのおすすめ。送るテンプレートはユーザーが選ぶ（ログ #13） -->
-                    <div class="p-suggest" data-action-suggest hidden>
+                    <div class="p-suggest" data-action-suggest="template" hidden>
                       <p class="p-suggest__title">おすすめ：テンプレートを送信（<span data-suggest-name></span>）</p>
                       <p class="p-suggest__note">「<span data-template-name></span>」で <span data-suggest-label></span> によく使われる設定です。送るテンプレートを選ぶと設定されます。</p>
                       <div class="p-suggest__actions">
@@ -451,6 +462,21 @@
                         <a class="c-button c-button--small" title="このプロトタイプでは用意していません">新しく作る</a>
                       </div>
                     </div>
+
+                    <!-- 未設定：予約ページのおすすめ。URL は店ごとに違うので、入れてもらうまで未設定のままにする（ログ #56） -->
+                    <form class="p-suggest" data-action-suggest="url" novalidate hidden>
+                      <p class="p-suggest__title">おすすめ：予約ページを開く</p>
+                      <div class="c-field">
+                        <div class="c-field__label-row"><label for="s4-url">予約ページのURL</label></div>
+                        <div class="p-suggest__field">
+                          <input class="c-input" id="s4-url" type="url" placeholder="https://" autocomplete="off" aria-describedby="s4-url-error" data-url-input>
+                          <button class="c-button">設定する</button>
+                        </div>
+                        <div id="s4-url-error" role="alert">
+                          <p class="c-field__error" data-url-error hidden><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>「https://」から始まるURLを入れてください</p>
+                        </div>
+                      </div>
+                    </form>
                   </div>
                 </section>
               </div>
@@ -460,6 +486,7 @@
             <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
               <a class="c-button" href="#s2">＜ 戻る</a>
+              <button type="button" class="c-button" data-save-draft>下書き保存</button>
               <a class="c-button c-button--primary" href="#s5">次へ ＞</a>
             </div>
           </footer>
@@ -524,7 +551,7 @@
             <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
               <a class="c-button" href="#s4">＜ 戻る</a>
-              <button type="button" class="c-button">下書き保存</button>
+              <button type="button" class="c-button" data-save-draft>下書き保存</button>
               <a class="c-button c-button--primary" href="#s6" data-publish>保存して友だちに表示する</a>
             </div>
           </footer>
@@ -599,7 +626,6 @@
           <footer class="l-editor__footer">
             <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">保存後すぐ</span></p>
             <div class="l-editor__actions">
-              <button type="button" class="c-button">下書き保存</button>
               <button type="button" class="c-button c-button--primary" disabled>次へ ＞</button>
             </div>
           </footer>
@@ -614,32 +640,14 @@
           <p class="l-page-header__crumb">TOP ＞ リッチメニュー</p>
           <h1 class="l-page-header__title" id="s7-title" tabindex="-1">リッチメニュー</h1>
         </div>
-        <a class="c-button c-button--primary" href="#s1">新規作成</a>
+        <a class="c-button c-button--primary" href="#s1" data-menu-new>新規作成</a>
       </div>
       <div class="p-menu-list">
         <table class="p-menu-list__table">
           <thead>
             <tr><th scope="col">管理名</th><th scope="col">状態</th><th scope="col">表示先</th><th scope="col">最終更新</th></tr>
           </thead>
-          <tbody>
-            <tr data-menu-row="menu">
-              <td><a href="#s2" data-menu-name>メインメニュー</a></td>
-              <td><span class="p-menu-list__status" data-status-label>非表示</span></td>
-              <td data-audience-label>すべての友だち</td>
-              <td>2026/12/14</td>
-            </tr>
-            <tr data-menu-row="autumn">
-              <td>秋のキャンペーン</td>
-              <td><span class="p-menu-list__status" data-status-label>非表示</span></td>
-              <td data-audience-label>すべての友だち</td>
-              <td>2026/10/01</td>
-            </tr>
-            <tr data-menu-row="summer">
-              <td>夏のキャンペーン</td>
-              <td><span class="p-menu-list__status" data-status-label>非表示</span></td>
-              <td data-audience-label>すべての友だち</td>
-              <td>2026/07/01</td>
-            </tr>
+          <tbody data-menu-rows>
           </tbody>
         </table>
       </div>
@@ -747,6 +755,16 @@
       <span class="p-area-status__state"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href=""></use></svg><span data-state></span></span>
     </button>
   </li>
+</template>
+
+<!-- S7 の一覧の1行 -->
+<template id="tpl-menu-row">
+  <tr>
+    <td><a data-name></a></td>
+    <td><span class="p-menu-list__status" data-status-label></span><span class="p-menu-list__pending" data-pending hidden>未反映の下書きあり</span></td>
+    <td data-audience-label></td>
+    <td data-updated></td>
+  </tr>
 </template>
 
 <template id="tpl-part-chip">

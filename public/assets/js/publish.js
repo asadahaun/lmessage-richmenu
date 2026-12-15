@@ -1,27 +1,23 @@
 // 保存して友だちに表示する流れ（S5 → S6 → S7）で共通に使う、ルールによるチェックと表示の操作。
 // 判定はルールだけで、AIは使わない（意思決定ログ #6）。
 import { areaName, unsetAreas } from './templates.js';
+import { menuName, saveMenu } from './library.js';
 import { getState, setState } from './state.js';
 
 export const AUDIENCE_NAMES = { all: 'すべての友だち', tag: 'タグで絞り込んだ友だち' };
-
-// 上部の「管理名」。空のときは初期値の名前で扱う
-export function menuName() {
-  return document.getElementById('menu-name').value.trim() || 'メインメニュー';
-}
 
 // 表示前のチェック。
 // unset：アクションが未設定のエリアの番号、templates：送信先のテンプレートの件数、
 // replaces：入れ替わる、いま表示中のメニューの名前（入れ替わらなければ null）
 export function publishChecks() {
-  const { menu, published } = getState();
+  const { menu, editingId, publishedId, library } = getState();
   const unset = menu ? unsetAreas(menu) : [];
-  const name = menuName();
+  const published = library.find((item) => item.id === publishedId);
   return {
     unset,
     unsetLabel: unset.map((index) => `エリア${index + 1}「${areaName(menu, index)}」`).join('、'),
     templates: menu ? menu.areas.filter((area) => area.action?.type === 'template').length : 0,
-    replaces: published && published !== name ? published : null,
+    replaces: published && published.id !== editingId ? published.name : null,
   };
 }
 
@@ -32,13 +28,13 @@ export function needsConfirm() {
 }
 
 export function publish() {
-  const name = menuName();
-  setState({ published: name, justPublished: { name, previous: getState().published } });
-}
-
-export function undoPublish() {
-  const { justPublished } = getState();
-  if (justPublished) setState({ published: justPublished.previous, justPublished: null });
+  const previousId = getState().publishedId;
+  const id = saveMenu({ isDraft: false });
+  setState({
+    publishedId: id,
+    // 同じメニューをもう一度表示したときは、戻す先のメニューがないので「元に戻す」を出さない
+    notice: { text: `「${menuName()}」を友だちに表示しました`, undoTo: previousId === id ? null : previousId },
+  });
 }
 
 // 「STEP②で設定する」「STEP②に戻って設定する」：S4 を最初の未設定のエリアを選んだ状態で開く

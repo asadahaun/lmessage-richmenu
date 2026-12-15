@@ -2,7 +2,7 @@
 // アクションの選び方（タブとタイル）は既存のUIのまま残し（ログ #11）、変えるのは3点だけ。
 // 1. プレビューに暗い膜をかけず、細い枠と小さな番号で示す
 // 2. エリアの設定状況を上に一列で並べる
-// 3. 未設定のエリアに、テンプレートのおすすめを出す（送るテンプレートはユーザーが選ぶ。ログ #13）
+// 3. 未設定のエリアに、おすすめを出す（送るテンプレートも予約ページのURLも、ユーザーが決める。ログ #13・#56）
 import { areaName, LAYOUT_NAMES, suggestedTemplate } from '../templates.js';
 import { renderMenu, SPRITE } from '../preview.js';
 import { setState, subscribe, update } from '../state.js';
@@ -15,7 +15,10 @@ export function initAreaScreen() {
   const tabs = [...screen.querySelectorAll('[data-action-tabs] [role="tab"]')];
   const panel = screen.querySelector('[data-action-panel]');
   const current = screen.querySelector('[data-action-current]');
-  const suggest = screen.querySelector('[data-action-suggest]');
+  const suggest = screen.querySelector('[data-action-suggest="template"]');
+  const urlForm = screen.querySelector('[data-action-suggest="url"]');
+  const urlInput = screen.querySelector('[data-url-input]');
+  const urlError = screen.querySelector('[data-url-error]');
 
   // ---------- 操作 ----------
   const selectArea = (index) => setState({ selectedArea: index });
@@ -43,11 +46,32 @@ export function initAreaScreen() {
     clearButton.focus();
   });
 
+  // 予約ページのURL：形を確かめてから設定する。「設定する」でも Enter でもよい
+  const setUrlError = (shown) => {
+    urlError.hidden = !shown;
+    urlInput.setAttribute('aria-invalid', String(shown));
+  };
+  urlForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const url = urlInput.value.trim();
+    if (!isWebUrl(url)) {
+      setUrlError(true);
+      urlInput.focus();
+      return;
+    }
+    editSelected((area) => {
+      area.action = { type: 'url', url };
+    });
+    clearButton.focus();
+  });
+  urlInput.addEventListener('input', () => setUrlError(false));
+
+  // 外したあとは、入れてあったURLを残しておく（1文字だけ直したいときに打ち直さなくてよい）
   clearButton.addEventListener('click', () => {
     editSelected((area) => {
       area.action = null;
     });
-    applyButton.focus();
+    (urlForm.hidden ? applyButton : urlInput).focus();
   });
 
   // タブ：クリックと左右の矢印キーで切り替える（WAI-ARIA のタブの作法）
@@ -75,6 +99,7 @@ export function initAreaScreen() {
 
   // ---------- 描画 ----------
   let renderedStatusFor = null;
+  let renderedArea = null;
 
   subscribe(({ menu, selectedArea }) => {
     if (!menu || selectedArea === null) return;
@@ -107,7 +132,13 @@ export function initAreaScreen() {
     screen.querySelector('[data-area-name]').textContent = areaName(menu, selectedArea);
 
     current.hidden = !area.action;
-    suggest.hidden = Boolean(area.action);
+    suggest.hidden = Boolean(area.action) || area.initial === 'url';
+    urlForm.hidden = Boolean(area.action) || area.initial !== 'url';
+    if (area !== renderedArea) {
+      urlInput.value = area.action?.url ?? '';
+      setUrlError(false);
+      renderedArea = area;
+    }
     if (area.action) {
       const isUrl = area.action.type === 'url';
       screen.querySelector('[data-action-title]').textContent = isUrl ? '予約ページを開く' : `テンプレート「${area.action.template}」を送信する`;
@@ -118,4 +149,9 @@ export function initAreaScreen() {
       screen.querySelector('[data-suggest-label]').textContent = areaName(menu, selectedArea);
     }
   });
+}
+
+// 「https://」か「http://」から始まる、開けるURLか
+function isWebUrl(text) {
+  return /^https?:\/\//.test(text) && URL.canParse(text);
 }

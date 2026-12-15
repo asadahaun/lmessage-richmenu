@@ -263,6 +263,7 @@
   .c-option-card__check {
     position: absolute;
     inset: var(--space-2) var(--space-2) auto auto;
+    z-index: 1; /* サムネイル（コンテナ）の上に出す */
     display: grid;
     place-items: center;
     width: var(--icon-lg);
@@ -532,8 +533,11 @@
     position: relative;
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto auto; /* トーク画面／メニュー画像／メニューバー */
-    width: var(--phone-w);
+    width: min(100%, var(--phone-max-w));
     aspect-ratio: 9 / 19;
+    /* 低い画面（ノートPC）では上のトーク画面だけを縮め、下端のメニューがフッターに隠れないようにする（ログ #54） */
+    min-height: var(--phone-min-h);
+    max-height: calc(100dvh - var(--phone-reserve-h));
     overflow: hidden;
     border: var(--phone-bezel) solid var(--color-text);
     border-radius: var(--radius-device);

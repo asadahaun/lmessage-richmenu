@@ -57,7 +57,7 @@
   /* ---------- 編集画面の作業領域：左にスマホプレビュー、右に設定パネル ---------- */
   .p-workspace {
     display: grid;
-    grid-template-columns: var(--phone-w) minmax(0, 1fr);
+    grid-template-columns: min(33%, var(--phone-max-w)) minmax(0, 1fr); /* 1280で約243。最大幅まで画面に合わせて伸びる */
     align-items: start;
     gap: var(--space-8); /* プレビューを独立した列に見せる（docs/05 の4章） */
   }
@@ -70,16 +70,11 @@
     gap: var(--space-2);
   }
 
-  /* プレビューの下の説明（S2 は編集中の部品、S4 は選び方） */
+  /* プレビューの下の説明（S4 の選び方） */
   .p-workspace__caption {
     word-break: auto-phrase; /* 「選びま／す。」のように文の切れ端だけが次の行に落ちないように */
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
     color: var(--color-text-sub);
-  }
-
-  .p-workspace__current {
-    color: var(--color-text);
-    font-weight: var(--font-weight-medium);
   }
 
   .p-workspace__panel {
@@ -280,7 +275,7 @@
     }
   }
 
-  /* 選んでいる部品・エリア：緑の枠。名前はプレビューの下に文字で出す（色だけで示さない。ログ #38） */
+  /* 選んでいる部品・エリア：緑の枠。名前は右のチップとパネルの見出しに文字で出す（色だけで示さない。ログ #55） */
   :is(.p-menu[data-selected], .p-menu__area[data-selected]) {
     outline: var(--border-w-strong) solid var(--color-main);
     outline-offset: calc(var(--border-w-strong) * -1);
@@ -755,6 +750,15 @@
     color: var(--color-text-sub);
   }
 
+  .p-suggest__field {
+    display: flex;
+    gap: var(--space-2);
+
+    & .c-button {
+      flex: none; /* 「設定する」が折り返さないように */
+    }
+  }
+
   .p-suggest__actions {
     display: flex;
     flex-wrap: wrap;
@@ -865,6 +869,13 @@
       color: var(--color-main-strong);
       font-weight: var(--font-weight-medium);
     }
+  }
+
+  /* 表示中のメニューに、まだ友だちに見せていない下書きがあるとき */
+  .p-menu-list__pending {
+    margin-inline: var(--space-2);
+    color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 
   /* ---------- E0・E1 画像をアップロード ---------- */
