@@ -9,6 +9,7 @@ export const newDraft = () => ({
   layout: 'natural', // テンプレートの型（S1）
   menu: null, // 編集中のメニュー（S2 以降）。templates.js の buildTemplate() の形
   edits: { fields: {}, actions: {} }, // テンプレートを替えても引き継ぐ編集（templates.js）
+  reachedStep: 1, // いちばん先まで開いたステップ。左のステップ表示から行き来できる範囲（main.js）
   selectedPart: null, // S2 で編集中の部品：'bg' か areas の番号
   selectedArea: null, // S4 でアクションを設定中のエリア：areas の番号
   // S5 の詳細設定（既存の STEP④ の項目）

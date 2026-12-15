@@ -366,8 +366,8 @@
       }
     }
 
-    /* 完了：色に加えて、番号をチェックに置き換えて示す */
-    &[data-status="done"] {
+    /* 完了：色に加えて、番号をチェックに置き換えて示す。open は、一度開いたが終えていないステップ（番号のまま） */
+    &:is([data-status="done"], [data-status="open"]) {
       color: var(--color-text);
 
       & .c-stepper__num {

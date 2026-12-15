@@ -11,6 +11,7 @@ import { initConfirmDialog } from './screens/s6-confirm.js';
 import { initListScreen } from './screens/s7-list.js';
 import { initUploadScreen } from './screens/e0-upload.js';
 import { initGoToUnset } from './publish.js';
+import { getState, setState } from './state.js';
 
 // screen：表示する <section>、step：左のステップ表示の現在地（編集画面以外は null）、dialog：上に開くモーダル
 const ROUTES = {
@@ -21,8 +22,9 @@ const ROUTES = {
   s5: { screen: 's5', step: 3 },
   s6: { screen: 's5', step: 3, dialog: 's6' },
   s7: { screen: 's7', step: null },
-  e0: { screen: 'e0', step: 1 },
-  e1: { screen: 'e0', step: 1 }, // E0 の画面にエラーの通知を出した状態（ログ #46）
+  // アップロードした画像で先に進む流れは無いので、先のステップには進めない（ログ #47）
+  e0: { screen: 'e0', step: 1, isUpload: true },
+  e1: { screen: 'e0', step: 1, isUpload: true }, // E0 の画面にエラーの通知を出した状態（ログ #46）
 };
 const DEFAULT_ROUTE = 's1';
 const APP_TITLE = 'リッチメニュー 編集 | L Message 改善案プロトタイプ';
@@ -53,7 +55,7 @@ function render({ moveFocus }) {
     screen.hidden = routeIdOf(screen) !== route.screen;
   }
   editorView.hidden = route.step === null;
-  updateStepper(route.step);
+  updateStepper(route);
 
   // 画面ごとの準備（S2 で編集中のメニューを用意する、S3 で対象のボタンを決める など）。
   // モーダルを開く前に知らせるので、開いたときには中身がそろっている
@@ -80,24 +82,29 @@ function render({ moveFocus }) {
   previousRoute = route;
 }
 
-// 現在のステップに aria-current、完了済みのステップだけをクリックできるようにする（docs/04）
-function updateStepper(current) {
+// 現在のステップに aria-current を付け、一度開いたステップはクリックで行き来できるようにする（docs/04、ログ #67）
+function updateStepper({ step: current, isUpload }) {
+  if (current > getState().reachedStep) setState({ reachedStep: current });
+  const reached = isUpload ? current : getState().reachedStep;
+
   for (const item of steps) {
     const step = Number(item.dataset.step);
     const link = item.querySelector('.c-stepper__link');
-    const done = current !== null && step < current;
+    const isOpen = current !== null && step !== current && step <= reached;
 
     if (step === current) {
       link.setAttribute('aria-current', 'step');
     } else {
       link.removeAttribute('aria-current');
     }
-    if (done) {
+    if (isOpen) {
       link.setAttribute('href', link.dataset.target);
     } else {
       link.removeAttribute('href');
     }
-    item.dataset.status = step === current ? 'current' : done ? 'done' : 'todo';
+    // いちばん先のステップは、開いただけで終えていないので、チェックではなく番号のまま見せる
+    const other = step < reached ? 'done' : 'open';
+    item.dataset.status = step === current ? 'current' : isOpen ? other : 'todo';
   }
 }
 
