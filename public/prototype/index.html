@@ -436,23 +436,6 @@
                       <h4 class="p-action__area"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg>エリア <span data-area-number></span>（<span data-area-name></span>）</h4>
                       <button type="button" class="c-button c-button--small p-action__scheme" data-unavailable><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#arrow-left-right"></use></svg>LINE URLスキーム</button>
                     </div>
-                    <div class="c-tabs p-action__tabs" role="tablist" aria-label="アクションの種類" data-action-tabs>
-                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-elme" aria-controls="s4-action-panel" aria-selected="true" data-tab="elme">エルメアクション</button>
-                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-friend" aria-controls="s4-action-panel" aria-selected="false" tabindex="-1" data-tab="friend">友だちアクション</button>
-                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-switch" aria-controls="s4-action-panel" aria-selected="false" tabindex="-1" data-tab="switch">リッチメニュー切り替え</button>
-                    </div>
-                    <div class="p-action__panel" id="s4-action-panel" role="tabpanel" aria-labelledby="s4-tab-elme" data-action-panel>
-                      <div role="status"><p class="p-action__empty p-action__empty--above" data-unavailable-note hidden>このプロトタイプでは、「おすすめ」の設定だけを用意しています</p></div>
-                      <ul class="p-action__tiles" role="list" data-tab-content="elme">
-                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#file-text"></use></svg><span>テンプレートを<br>送信する</span></button></li>
-                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#send"></use></svg><span>テキストを<br>送信する</span></button></li>
-                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#clock-arrow-up"></use></svg><span>ステップ配信を<br>開始・停止する</span></button></li>
-                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#tag"></use></svg><span>タグを<br>付け・外しする</span></button></li>
-                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#ellipsis"></use></svg><span>全ての<br>アクションをみる</span></button></li>
-                      </ul>
-                      <p class="p-action__empty" data-tab-content="other" hidden>このプロトタイプでは、エルメアクションのタブだけを用意しています</p>
-                    </div>
-
                     <!-- 設定済み：今のアクション -->
                     <div class="c-notice c-notice--success p-action__current" data-action-current hidden>
                       <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-check"></use></svg>
@@ -486,6 +469,23 @@
                         </div>
                       </div>
                     </form>
+
+                    <div class="c-tabs p-action__tabs" role="tablist" aria-label="アクションの種類" data-action-tabs>
+                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-elme" aria-controls="s4-action-panel" aria-selected="true" data-tab="elme">エルメアクション</button>
+                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-friend" aria-controls="s4-action-panel" aria-selected="false" tabindex="-1" data-tab="friend">友だちアクション</button>
+                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-switch" aria-controls="s4-action-panel" aria-selected="false" tabindex="-1" data-tab="switch">リッチメニュー切り替え</button>
+                    </div>
+                    <div class="p-action__panel" id="s4-action-panel" role="tabpanel" aria-labelledby="s4-tab-elme" data-action-panel>
+                      <div role="status"><p class="p-action__empty p-action__empty--above" data-unavailable-note hidden>このプロトタイプでは、「おすすめ」の設定だけを用意しています</p></div>
+                      <ul class="p-action__tiles" role="list" data-tab-content="elme">
+                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#file-text"></use></svg><span>テンプレートを<br>送信する</span></button></li>
+                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#send"></use></svg><span>テキストを<br>送信する</span></button></li>
+                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#clock-arrow-up"></use></svg><span>ステップ配信を<br>開始・停止する</span></button></li>
+                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#tag"></use></svg><span>タグを<br>付け・外しする</span></button></li>
+                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#ellipsis"></use></svg><span>全ての<br>アクションをみる</span></button></li>
+                      </ul>
+                      <p class="p-action__empty" data-tab-content="other" hidden>このプロトタイプでは、エルメアクションのタブだけを用意しています</p>
+                    </div>
                   </div>
                 </section>
               </div>

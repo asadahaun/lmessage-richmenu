@@ -646,9 +646,10 @@
     border-radius: var(--radius-md);
     overflow: hidden;
 
+    /* おすすめと設定済みは、タイルより上に置く。下だと、ノートPCの高さでは見えない（ログ #65） */
     & > .c-notice,
     & > .p-suggest {
-      margin: 0 var(--space-4) var(--space-4);
+      margin: var(--space-3) var(--space-4) var(--space-1);
     }
   }
 
