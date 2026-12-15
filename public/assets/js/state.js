@@ -9,10 +9,11 @@ export const newDraft = () => ({
   layout: 'natural', // テンプレートの型（S1）
   menu: null, // 編集中のメニュー（S2 以降）。templates.js の buildTemplate() の形
   edits: { fields: {}, actions: {} }, // テンプレートを替えても引き継ぐ編集（templates.js）
+  reachedStep: 1, // いちばん先まで開いたステップ。左のステップ表示から行き来できる範囲（main.js）
   selectedPart: null, // S2 で編集中の部品：'bg' か areas の番号
   selectedArea: null, // S4 でアクションを設定中のエリア：areas の番号
   // S5 の詳細設定（既存の STEP④ の項目）
-  settings: { barText: 'お問合せ／メニュー', openByDefault: true, audience: 'all' },
+  settings: { barText: 'お問合せ／メニュー', openByDefault: true },
   savedSnapshot: null, // 最後に保存したとき（か、作り始めたとき）の中身。変えたかどうかを比べる
 });
 
@@ -23,8 +24,8 @@ const state = {
   uploads: [], // S3 でアップロードした画像 { id, url, name }
   // リッチメニューの一覧（S7）。下の2つはサンプルで、中身（content）は用意していない
   library: [
-    { id: 'autumn', name: '秋のキャンペーン', audience: 'all', updated: '2026/10/01', isDraft: false, content: null },
-    { id: 'summer', name: '夏のキャンペーン', audience: 'all', updated: '2026/07/01', isDraft: false, content: null },
+    { id: 'autumn', name: '秋のキャンペーン', updated: '2026/10/01', isDraft: false, content: null },
+    { id: 'summer', name: '夏のキャンペーン', updated: '2026/07/01', isDraft: false, content: null },
   ],
   publishedId: 'autumn', // いま友だちに表示中のメニュー
   notice: null, // S7 に来たときに出すトースト { text, undoTo }

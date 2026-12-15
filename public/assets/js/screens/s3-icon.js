@@ -1,6 +1,6 @@
 // S3 アイコンを選ぶ（モーダル。docs/04）。
 // 候補はボタンの文言から日本語の言い換え辞書で出す（ルール。ログ #12）。
-// 「線／塗り」「線の太さ」はメニューのすべてのボタンにそろえて当てる。「このアイコンにする」で確定、キャンセルでは何も変えない。
+// 「このアイコンにする」で確定、キャンセルでは何も変えない。線／塗りと線の太さは、S2 の「全体の見た目」で変える（ログ #69）。
 import { ICONS, INDUSTRY_ICONS, iconName, searchIcons, suggestIcons } from '../icons.js';
 import { HAS_OWN_CONTENT, INDUSTRY_NAMES, PALETTES, partName } from '../templates.js';
 import { SPRITE } from '../preview.js';
@@ -17,10 +17,9 @@ export function initIconDialog() {
   const panel = dialog.querySelector('[data-icon-panel]');
   const status = dialog.querySelector('[data-icon-status]');
   const query = dialog.querySelector('[data-icon-query]');
-  const optionGroups = dialog.querySelectorAll('[data-icon-option]');
 
   // モーダルの中だけの下書き。「このアイコンにする」を押すまでメニューには当てない
-  const draft = { target: 0, choice: null, tab: 'suggest', iconStyle: 'line', iconStroke: 'normal' };
+  const draft = { target: 0, choice: null, tab: 'suggest' };
 
   window.addEventListener('routechange', (event) => {
     if (event.detail.id !== 's3') return;
@@ -30,12 +29,11 @@ export function initIconDialog() {
     draft.choice = area.image ? uploadIdOf(area.image) : area.icon;
     const isHead = area.kind === 'head';
     draft.tab = isHead ? 'industry' : 'suggest';
-    draft.iconStyle = menu.iconStyle;
-    draft.iconStroke = menu.iconStroke;
     query.value = '';
 
-    const words = area.sub || area.label;
-    dialog.querySelector('[data-icon-target]').textContent = `${partName(menu, draft.target)}「${area.label}${area.sub ? `（${area.sub}）` : ''}」`;
+    const name = partName(menu, draft.target);
+    const words = area.sub || name;
+    dialog.querySelector('[data-icon-target]').textContent = isHead ? `${name}「${area.label}」` : `「${name}${area.sub ? `（${area.sub}）` : ''}」`;
     tabs[0].textContent = `「${words}」に合うもの`;
     tabs[0].hidden = isHead; // 看板の文言は店名なので、言葉からは候補を出せない
     tabs[1].textContent = `${HAS_OWN_CONTENT.has(industry) ? INDUSTRY_NAMES[industry] : 'お店'}でよく使う`;
@@ -63,7 +61,7 @@ export function initIconDialog() {
   }
 
   function render() {
-    const { uploads } = getState();
+    const { menu, uploads } = getState();
     const searching = Boolean(query.value.trim());
     for (const tab of tabs) {
       const selected = !searching && tab.dataset.tab === draft.tab;
@@ -72,13 +70,8 @@ export function initIconDialog() {
     }
     panel.setAttribute('aria-labelledby', tabs.find((tab) => tab.dataset.tab === draft.tab).id);
 
-    grid.dataset.iconStyle = draft.iconStyle;
-    grid.dataset.iconStroke = draft.iconStroke;
-    for (const group of optionGroups) {
-      for (const item of group.children) {
-        item.setAttribute('aria-pressed', String(item.dataset.value === draft[group.dataset.iconOption]));
-      }
-    }
+    grid.dataset.iconStyle = menu.iconStyle;
+    grid.dataset.iconStroke = menu.iconStroke;
 
     const ids = currentIds();
     const options = ids.map((id) => {
@@ -117,15 +110,6 @@ export function initIconDialog() {
 
   query.addEventListener('input', render);
 
-  for (const group of optionGroups) {
-    group.addEventListener('click', (event) => {
-      const item = event.target.closest('[data-value]');
-      if (!item) return;
-      draft[group.dataset.iconOption] = item.dataset.value;
-      render();
-    });
-  }
-
   // タブ：クリックと左右の矢印キーで切り替える（WAI-ARIA のタブの作法）
   const selectTab = (tab) => {
     draft.tab = tab.dataset.tab;
@@ -159,7 +143,7 @@ export function initIconDialog() {
     render();
   });
 
-  // 確定：対象のボタンにアイコンを当て、スタイルと線の太さはメニュー全体にそろえる
+  // 確定：対象の部品にアイコンを当てる
   dialog.querySelector('[data-icon-apply]').addEventListener('click', () => {
     update(({ menu, uploads }) => {
       const area = menu.areas[draft.target];
@@ -170,8 +154,6 @@ export function initIconDialog() {
         area.icon = draft.choice;
         area.image = null;
       }
-      menu.iconStyle = draft.iconStyle;
-      menu.iconStroke = draft.iconStroke;
     });
   });
 

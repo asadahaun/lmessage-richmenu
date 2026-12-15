@@ -201,7 +201,7 @@
     stroke-width: var(--menu-stroke-normal);
   }
 
-  /* アイコンのスタイルと線の太さ（S3。メニュー全体でそろえる）。サムネイルと S3 の一覧でも使う */
+  /* アイコンのスタイルと線の太さ（S2 の「全体の見た目」。メニュー全体でそろえる）。サムネイルと S3 の一覧でも使う */
   :is(.p-menu, .p-icon-grid) {
     &[data-icon-stroke="thin"] :is(.p-menu__icon, .p-icon-option__icon) {
       stroke-width: var(--menu-stroke-thin);
@@ -320,6 +320,15 @@
     justify-content: space-between;
     align-items: baseline;
     gap: var(--space-2);
+  }
+
+  /* 全体の見た目：配色とアイコンの設定を横に並べる。入りきらなければ、アイコンの2つをまとめて次の行に送る */
+  .p-look,
+  .p-look__group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--space-2) var(--space-6);
   }
 
   .p-palette-group {
@@ -458,22 +467,6 @@
 
   .p-icon-search__input {
     padding-left: calc(var(--space-3) * 2 + var(--icon-sm));
-  }
-
-  .p-icon-style {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-3);
-
-    & .c-segment__item {
-      min-height: var(--control-h-sm);
-      padding: 0 var(--space-3);
-    }
-  }
-
-  .p-icon-style__label {
-    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 
   .p-icon-panel {
@@ -655,9 +648,10 @@
     border-radius: var(--radius-md);
     overflow: hidden;
 
+    /* おすすめと設定済みは、タイルより上に置く。下だと、ノートPCの高さでは見えない（ログ #65） */
     & > .c-notice,
     & > .p-suggest {
-      margin: 0 var(--space-4) var(--space-4);
+      margin: var(--space-3) var(--space-4) var(--space-1);
     }
   }
 

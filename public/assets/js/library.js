@@ -25,15 +25,14 @@ export function hasUnsavedChanges() {
 
 // 編集中の中身を一覧に入れる。isDraft：友だちにはまだ表示していない変更があるか
 export function saveMenu({ isDraft }) {
-  const { editingId, industry, layout, name, menu, edits, settings, library } = getState();
+  const { editingId, industry, layout, name, menu, edits, settings, reachedStep, library } = getState();
   const id = editingId ?? `menu-${Date.now()}`;
   const item = {
     id,
     name: menuName(),
-    audience: settings.audience,
     updated: today(),
     isDraft,
-    content: structuredClone({ industry, layout, name, menu, edits, settings }),
+    content: structuredClone({ industry, layout, name, menu, edits, settings, reachedStep }),
   };
   setState({ editingId: id, library: [item, ...library.filter((entry) => entry.id !== id)] });
   getState().savedSnapshot = snapshot();

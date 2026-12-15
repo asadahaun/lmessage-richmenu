@@ -196,6 +196,12 @@
     }
   }
 
+  /* 小さいセグメント（S2 の「全体の見た目」） */
+  .c-segment--small .c-segment__item {
+    min-height: var(--control-h-sm);
+    padding: 0 var(--space-3);
+  }
+
   /* ---------- タブ（既存のUI。選択中は文字 main-strong、下線 main。ログ #26） ---------- */
   .c-tabs {
     display: flex;
@@ -360,8 +366,8 @@
       }
     }
 
-    /* 完了：色に加えて、番号をチェックに置き換えて示す */
-    &[data-status="done"] {
+    /* 完了：色に加えて、番号をチェックに置き換えて示す。open は、一度開いたが終えていないステップ（番号のまま） */
+    &:is([data-status="done"], [data-status="open"]) {
       color: var(--color-text);
 
       & .c-stepper__num {

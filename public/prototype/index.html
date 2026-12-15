@@ -230,19 +230,35 @@
                   <a href="#s1">テンプレートを選び直す</a>
                 </div>
 
+                <!-- 全体に効くものを1か所に集める。線／塗りと線の太さも、すべてのアイコンにそろえて当たる（ログ #69） -->
+                <section class="p-panel-section" aria-labelledby="s2-palette-title">
+                  <h3 class="p-panel-section__title" id="s2-palette-title">全体の見た目<span class="p-panel-section__note">すべての部分の色とアイコンをまとめて変えます</span></h3>
+                  <div class="p-look">
+                    <div class="p-part-panel__row">
+                      <p class="p-part-panel__label" id="s2-palette">配色</p>
+                      <div class="p-palette-group" role="group" aria-labelledby="s2-palette">
+                        <button type="button" class="p-palette" data-palette="kinari-blue" aria-pressed="false" aria-label="キナリ×ブルー" title="キナリ×ブルー"><span data-color="kinari"></span><span data-color="blue"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+                        <button type="button" class="p-palette" data-palette="white-black" aria-pressed="false" aria-label="ホワイト×ブラック" title="ホワイト×ブラック"><span data-color="white"></span><span data-color="black"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+                        <button type="button" class="p-palette" data-palette="beige-brown" aria-pressed="false" aria-label="ベージュ×ブラウン" title="ベージュ×ブラウン"><span data-color="beige"></span><span data-color="brown"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+                        <button type="button" class="p-palette" data-palette="mint-green" aria-pressed="false" aria-label="ミント×グリーン" title="ミント×グリーン"><span data-color="mint"></span><span data-color="green"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+                      </div>
+                    </div>
+                    <div class="p-look__group">
+                      <div class="p-part-panel__row">
+                        <p class="p-part-panel__label" id="s2-iconStyle">アイコン</p>
+                        <div class="c-segment c-segment--small" role="group" aria-labelledby="s2-iconStyle" data-menu-field="iconStyle"><button type="button" class="c-segment__item" data-value="line" aria-pressed="false">線</button><button type="button" class="c-segment__item" data-value="fill" aria-pressed="false">塗り</button></div>
+                      </div>
+                      <div class="p-part-panel__row">
+                        <p class="p-part-panel__label" id="s2-iconStroke">線の太さ</p>
+                        <div class="c-segment c-segment--small" role="group" aria-labelledby="s2-iconStroke" data-menu-field="iconStroke"><button type="button" class="c-segment__item" data-value="thin" aria-pressed="false">細</button><button type="button" class="c-segment__item" data-value="normal" aria-pressed="false">標準</button><button type="button" class="c-segment__item" data-value="bold" aria-pressed="false">太</button></div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
                 <section class="p-panel-section" aria-labelledby="s2-part-title">
                   <h3 class="p-panel-section__title" id="s2-part-title">編集する部分<span class="p-panel-section__note">左のプレビューで編集したい部分をクリックするか、ここから選びます</span></h3>
                   <div class="c-chip-group" role="group" aria-labelledby="s2-part-title" data-part-chips></div>
-                </section>
-
-                <section class="p-panel-section" aria-labelledby="s2-palette-title">
-                  <h3 class="p-panel-section__title" id="s2-palette-title">全体の配色<span class="p-panel-section__note">看板・下段・ボタンの色をまとめて変えます</span></h3>
-                  <div class="p-palette-group" role="group" aria-labelledby="s2-palette-title">
-                    <button type="button" class="p-palette" data-palette="kinari-blue" aria-pressed="false" aria-label="キナリ×ブルー" title="キナリ×ブルー"><span data-color="kinari"></span><span data-color="blue"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                    <button type="button" class="p-palette" data-palette="white-black" aria-pressed="false" aria-label="ホワイト×ブラック" title="ホワイト×ブラック"><span data-color="white"></span><span data-color="black"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                    <button type="button" class="p-palette" data-palette="beige-brown" aria-pressed="false" aria-label="ベージュ×ブラウン" title="ベージュ×ブラウン"><span data-color="beige"></span><span data-color="brown"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                    <button type="button" class="p-palette" data-palette="mint-green" aria-pressed="false" aria-label="ミント×グリーン" title="ミント×グリーン"><span data-color="mint"></span><span data-color="green"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                  </div>
                 </section>
 
                 <!-- 看板 -->
@@ -422,23 +438,6 @@
                       <h4 class="p-action__area"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg>エリア <span data-area-number></span>（<span data-area-name></span>）</h4>
                       <button type="button" class="c-button c-button--small p-action__scheme" data-unavailable><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#arrow-left-right"></use></svg>LINE URLスキーム</button>
                     </div>
-                    <div class="c-tabs p-action__tabs" role="tablist" aria-label="アクションの種類" data-action-tabs>
-                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-elme" aria-controls="s4-action-panel" aria-selected="true" data-tab="elme">エルメアクション</button>
-                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-friend" aria-controls="s4-action-panel" aria-selected="false" tabindex="-1" data-tab="friend">友だちアクション</button>
-                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-switch" aria-controls="s4-action-panel" aria-selected="false" tabindex="-1" data-tab="switch">リッチメニュー切り替え</button>
-                    </div>
-                    <div class="p-action__panel" id="s4-action-panel" role="tabpanel" aria-labelledby="s4-tab-elme" data-action-panel>
-                      <div role="status"><p class="p-action__empty p-action__empty--above" data-unavailable-note hidden>このプロトタイプでは、「おすすめ」の設定だけを用意しています</p></div>
-                      <ul class="p-action__tiles" role="list" data-tab-content="elme">
-                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#file-text"></use></svg><span>テンプレートを<br>送信する</span></button></li>
-                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#send"></use></svg><span>テキストを<br>送信する</span></button></li>
-                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#clock-arrow-up"></use></svg><span>ステップ配信を<br>開始・停止する</span></button></li>
-                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#tag"></use></svg><span>タグを<br>付け・外しする</span></button></li>
-                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#ellipsis"></use></svg><span>全ての<br>アクションをみる</span></button></li>
-                      </ul>
-                      <p class="p-action__empty" data-tab-content="other" hidden>このプロトタイプでは、エルメアクションのタブだけを用意しています</p>
-                    </div>
-
                     <!-- 設定済み：今のアクション -->
                     <div class="c-notice c-notice--success p-action__current" data-action-current hidden>
                       <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-check"></use></svg>
@@ -472,6 +471,23 @@
                         </div>
                       </div>
                     </form>
+
+                    <div class="c-tabs p-action__tabs" role="tablist" aria-label="アクションの種類" data-action-tabs>
+                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-elme" aria-controls="s4-action-panel" aria-selected="true" data-tab="elme">エルメアクション</button>
+                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-friend" aria-controls="s4-action-panel" aria-selected="false" tabindex="-1" data-tab="friend">友だちアクション</button>
+                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-switch" aria-controls="s4-action-panel" aria-selected="false" tabindex="-1" data-tab="switch">リッチメニュー切り替え</button>
+                    </div>
+                    <div class="p-action__panel" id="s4-action-panel" role="tabpanel" aria-labelledby="s4-tab-elme" data-action-panel>
+                      <div role="status"><p class="p-action__empty p-action__empty--above" data-unavailable-note hidden>このプロトタイプでは、「おすすめ」の設定だけを用意しています</p></div>
+                      <ul class="p-action__tiles" role="list" data-tab-content="elme">
+                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#file-text"></use></svg><span>テンプレートを<br>送信する</span></button></li>
+                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#send"></use></svg><span>テキストを<br>送信する</span></button></li>
+                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#clock-arrow-up"></use></svg><span>ステップ配信を<br>開始・停止する</span></button></li>
+                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#tag"></use></svg><span>タグを<br>付け・外しする</span></button></li>
+                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#ellipsis"></use></svg><span>全ての<br>アクションをみる</span></button></li>
+                      </ul>
+                      <p class="p-action__empty" data-tab-content="other" hidden>このプロトタイプでは、エルメアクションのタブだけを用意しています</p>
+                    </div>
                   </div>
                 </section>
               </div>
@@ -510,13 +526,11 @@
                     <label class="p-settings__radio"><input type="radio" name="s5-open" value="show" checked data-open-default>表示する</label>
                     <label class="p-settings__radio"><input type="radio" name="s5-open" value="hide">表示しない</label>
                   </div>
+                  <p class="p-panel-section__note" data-closed-note hidden>メニューは閉じた状態で始まり、友だちがメニューバーをタップすると開きます</p>
                 </fieldset>
-                <div class="c-field p-settings__field">
-                  <div class="c-field__label-row"><label class="p-settings__label" for="s5-audience">表示する友だち</label></div>
-                  <select class="c-input" id="s5-audience" data-audience>
-                    <option value="all">すべての友だち</option>
-                    <option value="tag">タグで絞り込んだ友だち</option>
-                  </select>
+                <div class="p-settings__group">
+                  <p class="p-settings__label">表示する友だち</p>
+                  <p>すべての友だち</p>
                 </div>
 
                 <!-- ルールによるチェック（AIは使わない。ログ #6） -->
@@ -677,12 +691,6 @@
       <button type="button" class="c-tabs__tab" role="tab" id="s3-tab-all" aria-controls="s3-icon-panel" aria-selected="false" tabindex="-1" data-tab="all">すべて</button>
       <button type="button" class="c-tabs__tab" role="tab" id="s3-tab-uploads" aria-controls="s3-icon-panel" aria-selected="false" tabindex="-1" data-tab="uploads">アップロード済み</button>
     </div>
-    <div class="p-icon-style">
-      <span class="p-icon-style__label" id="s3-style">スタイル</span>
-      <div class="c-segment" role="group" aria-labelledby="s3-style" data-icon-option="iconStyle"><button type="button" class="c-segment__item" data-value="line" aria-pressed="true">線</button><button type="button" class="c-segment__item" data-value="fill" aria-pressed="false">塗り</button></div>
-      <span class="p-icon-style__label" id="s3-stroke">線の太さ</span>
-      <div class="c-segment" role="group" aria-labelledby="s3-stroke" data-icon-option="iconStroke"><button type="button" class="c-segment__item" data-value="thin" aria-pressed="false">細</button><button type="button" class="c-segment__item" data-value="normal" aria-pressed="true">標準</button><button type="button" class="c-segment__item" data-value="bold" aria-pressed="false">太</button></div>
-    </div>
     <div class="p-icon-panel" id="s3-icon-panel" role="tabpanel" aria-labelledby="s3-tab-suggest" data-icon-panel>
       <p class="p-icon-panel__status" role="status" data-icon-status></p>
       <fieldset class="p-icon-grid" data-icon-grid>
@@ -693,7 +701,6 @@
   <form class="c-modal__footer p-icon-footer" method="dialog">
     <div class="p-icon-footer__note">
       <p data-icon-color-note></p>
-      <p class="p-panel-section__note">スタイルと線の太さは、このメニューのすべてのボタンに揃えて適用されます</p>
     </div>
     <button class="c-button">キャンセル</button>
     <button class="c-button c-button--primary" value="apply" data-icon-apply>このアイコンにする</button>
@@ -709,7 +716,7 @@
   <div class="c-modal__body p-confirm">
     <p class="p-confirm__lead">保存すると、すぐにトーク画面のメニューが切り替わります。</p>
     <ul class="p-confirm__list" role="list">
-      <li data-confirm="replace">今表示中の「<span data-confirm-current></span>」と<strong>入れ替わります</strong>（表示先：<span data-confirm-audience></span>）</li>
+      <li data-confirm="replace">今表示中の「<span data-confirm-current></span>」と<strong>入れ替わります</strong>（表示先：すべての友だち）</li>
       <li class="p-confirm__error" data-confirm="unset"></li>
     </ul>
   </div>
@@ -754,7 +761,7 @@
   <tr>
     <td><a data-name></a></td>
     <td><span class="p-menu-list__status" data-status-label></span><span class="p-menu-list__pending" data-pending hidden>未反映の下書きあり</span></td>
-    <td data-audience-label></td>
+    <td>すべての友だち</td>
     <td data-updated></td>
   </tr>
 </template>
