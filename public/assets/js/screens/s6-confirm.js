@@ -1,8 +1,7 @@
 // S6 表示前の確認（docs/04。モーダル、S5 の上に開く）。
 // 当てはまるものだけを出す：いま表示中のメニューとの入れ替わり、アクションが未設定のエリア。
 // 中身は開く前（routechange）に入れるので、showModal() の時点でそろっている。
-import { AUDIENCE_NAMES, publish, publishChecks } from '../publish.js';
-import { getState } from '../state.js';
+import { publish, publishChecks } from '../publish.js';
 
 export function initConfirmDialog() {
   const dialog = document.getElementById('screen-s6');
@@ -17,7 +16,6 @@ export function initConfirmDialog() {
 
     replaceItem.hidden = replaces === null;
     dialog.querySelector('[data-confirm-current]').textContent = replaces ?? '';
-    dialog.querySelector('[data-confirm-audience]').textContent = AUDIENCE_NAMES[getState().settings.audience];
 
     unsetItem.hidden = unset.length === 0;
     unsetItem.textContent = `${unsetLabel}はアクションが未設定です。タップしても何も起きません。`;

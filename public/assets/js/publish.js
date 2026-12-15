@@ -4,8 +4,6 @@ import { areaName, unsetAreas } from './templates.js';
 import { menuName, saveMenu } from './library.js';
 import { getState, setState } from './state.js';
 
-export const AUDIENCE_NAMES = { all: 'すべての友だち', tag: 'タグで絞り込んだ友だち' };
-
 // 表示前のチェック。
 // unset：アクションが未設定のエリアの番号、templates：送信先のテンプレートの件数、
 // replaces：入れ替わる、いま表示中のメニューの名前（入れ替わらなければ null）

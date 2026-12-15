@@ -30,7 +30,6 @@ export function saveMenu({ isDraft }) {
   const item = {
     id,
     name: menuName(),
-    audience: settings.audience,
     updated: today(),
     isDraft,
     content: structuredClone({ industry, layout, name, menu, edits, settings }),

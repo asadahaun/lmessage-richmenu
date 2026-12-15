@@ -1,6 +1,5 @@
 // S7 リッチメニュー一覧（docs/04）。表示中・下書きを状態の列に出す。
 // 公開や下書き保存のあとにここへ戻り、下部のトーストで結果を伝える。トーストは5秒で消え、公開のあとは「元に戻す」で表示を戻せる。
-import { AUDIENCE_NAMES } from '../publish.js';
 import { hasUnsavedChanges, openMenu, saveDraft, startNew } from '../library.js';
 import { getState, setState, subscribe } from '../state.js';
 
@@ -93,7 +92,6 @@ export function initListScreen() {
       status.dataset.status = shown ? 'on' : 'off';
       status.textContent = shown ? '表示中' : item.isDraft ? '下書き' : '非表示';
       row.querySelector('[data-pending]').hidden = !(shown && item.isDraft);
-      row.querySelector('[data-audience-label]').textContent = AUDIENCE_NAMES[item.audience];
       row.querySelector('[data-updated]').textContent = item.updated;
       return row;
     }));

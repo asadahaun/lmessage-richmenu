@@ -9,7 +9,7 @@ export function initSettingsScreen() {
   const screen = document.getElementById('screen-s5');
   const preview = screen.querySelector('[data-publish-menu]');
   const barInput = screen.querySelector('[data-bar-text]');
-  const audience = screen.querySelector('[data-audience]');
+  const closedNote = screen.querySelector('[data-closed-note]');
   const unsetNotice = screen.querySelector('[data-check="unset"]');
   const okNotice = screen.querySelector('[data-check="ok"]');
   const okText = screen.querySelector('[data-check-ok-text]');
@@ -24,9 +24,6 @@ export function initSettingsScreen() {
       settings.openByDefault = radio.value === 'show';
     }));
   }
-  audience.addEventListener('change', () => update(({ settings }) => {
-    settings.audience = audience.value;
-  }));
 
   // 確認することが何もなければ、S6 を出さずにそのまま表示して S7 へ（docs/04）
   screen.querySelector('[data-publish]').addEventListener('click', (event) => {
@@ -46,7 +43,9 @@ export function initSettingsScreen() {
     for (const radio of openRadios) {
       radio.checked = (radio.value === 'show') === settings.openByDefault;
     }
-    audience.value = settings.audience;
+    // 「表示しない」なら、トーク画面を開いたときと同じく、メニューバーだけを見せる
+    preview.hidden = !settings.openByDefault;
+    closedNote.hidden = settings.openByDefault;
     screen.querySelector('[data-bar-count]').textContent = String(settings.barText.length);
 
     if (!menu) return;

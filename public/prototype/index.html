@@ -524,13 +524,11 @@
                     <label class="p-settings__radio"><input type="radio" name="s5-open" value="show" checked data-open-default>表示する</label>
                     <label class="p-settings__radio"><input type="radio" name="s5-open" value="hide">表示しない</label>
                   </div>
+                  <p class="p-panel-section__note" data-closed-note hidden>メニューは閉じた状態で始まり、友だちがメニューバーをタップすると開きます</p>
                 </fieldset>
-                <div class="c-field p-settings__field">
-                  <div class="c-field__label-row"><label class="p-settings__label" for="s5-audience">表示する友だち</label></div>
-                  <select class="c-input" id="s5-audience" data-audience>
-                    <option value="all">すべての友だち</option>
-                    <option value="tag">タグで絞り込んだ友だち</option>
-                  </select>
+                <div class="p-settings__group">
+                  <p class="p-settings__label">表示する友だち</p>
+                  <p>すべての友だち</p>
                 </div>
 
                 <!-- ルールによるチェック（AIは使わない。ログ #6） -->
@@ -716,7 +714,7 @@
   <div class="c-modal__body p-confirm">
     <p class="p-confirm__lead">保存すると、すぐにトーク画面のメニューが切り替わります。</p>
     <ul class="p-confirm__list" role="list">
-      <li data-confirm="replace">今表示中の「<span data-confirm-current></span>」と<strong>入れ替わります</strong>（表示先：<span data-confirm-audience></span>）</li>
+      <li data-confirm="replace">今表示中の「<span data-confirm-current></span>」と<strong>入れ替わります</strong>（表示先：すべての友だち）</li>
       <li class="p-confirm__error" data-confirm="unset"></li>
     </ul>
   </div>
@@ -761,7 +759,7 @@
   <tr>
     <td><a data-name></a></td>
     <td><span class="p-menu-list__status" data-status-label></span><span class="p-menu-list__pending" data-pending hidden>未反映の下書きあり</span></td>
-    <td data-audience-label></td>
+    <td>すべての友だち</td>
     <td data-updated></td>
   </tr>
 </template>
