@@ -199,11 +199,12 @@
     display: none;
   }
 
-  /* 「有料プラン限定」の NEW。今の画面の赤は白い文字と 3.7:1 で小さい文字には足りないため、濃い赤にした（ログ #49） */
+  /* 「有料プラン限定」の NEW。課題の色を守り、今の画面と同じ error ×白にする。
+     白い文字とは 3.68:1 で AA に届かないが、項目名は黒で読めるため例外にした（ログ #51） */
   .l-sidebar__badge {
     padding: 0 var(--space-1);
     border-radius: var(--radius-pill);
-    background: var(--color-error-strong);
+    background: var(--color-error);
     color: var(--color-white);
     font: var(--font-weight-semibold) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
