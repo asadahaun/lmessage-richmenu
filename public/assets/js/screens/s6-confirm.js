@@ -25,5 +25,12 @@ export function initConfirmDialog() {
     cancelForm.hidden = unset.length > 0;
   });
 
-  dialog.querySelector('[data-publish-confirm]').addEventListener('click', () => publish());
+  // 確認を開いた履歴を、行き先で置きかえる。進んだあとにブラウザで戻っても、確認がまた開かず STEP③ に戻る（ログ #68）
+  for (const link of dialog.querySelectorAll('.c-modal__footer a')) {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (link.matches('[data-publish-confirm]')) publish();
+      location.replace(link.hash);
+    });
+  }
 }
