@@ -22,6 +22,9 @@ public/
     js/
       main.js                ルーター（#s1〜#s7、#e0、#e1 で画面を切り替える）
       state.js               状態（JSのオブジェクト。保存しない）
+      library.js             一覧に並ぶメニューの新規作成・呼び出し・保存（ページの中だけ）
+      publish.js             表示前のチェックと、友だちへの表示
+      editor.js              編集画面に共通の管理名と「下書き保存」
       preview.js             スマホプレビューの描画
       screens/
         s1-template.js       画面ごとの処理。ファイル名は「画面ID-内容」
@@ -162,7 +165,7 @@ public/
 | 上部バー・サイドメニュー | `position: sticky`。サイドメニューの高さは `calc(100dvh - var(--topbar-h))` | `dvh` はブラウザのツールバーの出入りに追従する高さ |
 | 最小幅 | `.l-app { min-width: var(--layout-min-width); }` | 1024px未満は横スクロールになる |
 | コンテンツの伸び縮み | 列の幅は `minmax(0, 1fr)` | ただの `1fr` だと、長い文字や画像があると列が縮まずはみ出す。現場でよく起きる崩れを防ぐ |
-| 編集画面の3列 | ステップ：`var(--stepper-w) minmax(0, 1fr)`、その中のプレビュー：`min(34%, var(--phone-max-w)) minmax(0, 1fr)` | ステップは固定、プレビューは最大幅まで伸縮、設定パネルが残りを全部使う |
+| 編集画面の3列 | ステップ：`var(--stepper-w) minmax(0, 1fr)`、その中のプレビュー：`min(33%, var(--phone-max-w)) minmax(0, 1fr)` | ステップは固定、プレビューは最大幅まで伸縮、設定パネルが残りを全部使う |
 | カード・タイルの並び | `repeat(auto-fill, minmax(〈最小幅〉, 1fr))` | 幅に応じて列数が自動で増減する。ブレイクポイントが要らない |
 | 入力欄・説明文 | `max-width: var(--form-max-w)` | 行が長くなりすぎない |
 | モーダル | `width: min(var(--modal-w-lg), 100vw - var(--space-6) * 2)` | `width` と `max-width` の2行が1行になる |
