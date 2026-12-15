@@ -263,6 +263,16 @@
                       <button type="button" class="c-swatch" data-color="gold" data-value="gold" aria-pressed="false" aria-label="ゴールド" title="ゴールド"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
                     </div>
                   </div>
+                  <!-- ロゴがあるときは、看板にはロゴだけが出るので隠す（s2-edit.js） -->
+                  <div class="p-part-panel__row" data-icon-row>
+                    <p class="p-part-panel__label">アイコン</p>
+                    <div class="p-icon-current">
+                      <span class="p-icon-current__box" data-icon-current><svg class="c-icon c-icon--lg" aria-hidden="true"><use href=""></use></svg><img class="p-icon-current__img" alt="" hidden></span>
+                      <span data-icon-name></span>
+                      <a class="c-button c-button--small" href="#s3">アイコンを選ぶ</a>
+                      <button type="button" class="c-button c-button--small" data-icon-remove>アイコンを外す</button>
+                    </div>
+                  </div>
                   <div class="p-part-panel__row">
                     <p class="p-part-panel__label" id="s2-logo">ロゴ</p>
                     <div class="p-logo">

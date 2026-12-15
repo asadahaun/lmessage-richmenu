@@ -18,7 +18,12 @@ export function initEditScreen() {
 
   // S2 以降に入ったら、S1 で選んだテンプレートから編集中のメニューを用意する
   window.addEventListener('routechange', (event) => {
-    if (EDIT_ROUTES.has(event.detail.id)) ensureMenu();
+    const { id } = event.detail;
+    if (!EDIT_ROUTES.has(id)) return;
+    const isFirst = !getState().menu;
+    ensureMenu();
+    // #s3 を直接開いたときは、文言からアイコンの候補が出るボタンを対象にする
+    if (id === 's3' && isFirst) setState({ selectedPart: firstButtonIndex() });
   });
 
   // ---------- 操作 ----------
@@ -85,6 +90,14 @@ export function initEditScreen() {
   screen.querySelector('[data-logo-remove]').addEventListener('click', () => editArea((area) => {
     area.image = null;
   }));
+
+  // 看板のアイコンは外せる（店名だけの看板にしたいとき）
+  screen.querySelector('[data-icon-remove]').addEventListener('click', () => {
+    editArea((area) => {
+      area.icon = null;
+    });
+    screen.querySelector('[data-part-panel="head"] a[href="#s3"]').focus(); // 押したボタンは消えるため
+  });
 
   // ---------- 描画 ----------
   let renderedChipsFor = null;
@@ -160,23 +173,31 @@ function fillPanel(panel, menu, area, selectedPart) {
     if (area.image) img.src = area.image;
     panel.querySelector('[data-logo-empty]').hidden = Boolean(area.image);
     panel.querySelector('[data-logo-remove]').hidden = !area.image;
-    return;
+    panel.querySelector('[data-icon-row]').hidden = Boolean(area.image);
+    panel.querySelector('[data-icon-remove]').hidden = !area.icon;
+  } else {
+    panel.querySelector('[data-button-title]').textContent = `ボタン${buttonNumber(menu, selectedPart)}`;
   }
 
-  // ボタン
-  panel.querySelector('[data-button-title]').textContent = `ボタン${buttonNumber(menu, selectedPart)}`;
+  // 今のアイコン（看板とボタンで共通）
   const current = panel.querySelector('[data-icon-current]');
-  current.querySelector('use').setAttribute('href', `${SPRITE}#${area.icon}`);
-  current.querySelector('svg').toggleAttribute('hidden', Boolean(area.image));
+  if (area.icon) current.querySelector('use').setAttribute('href', `${SPRITE}#${area.icon}`);
+  current.querySelector('svg').toggleAttribute('hidden', Boolean(area.image) || !area.icon);
   const img = current.querySelector('img');
   img.hidden = !area.image;
   if (area.image) img.src = area.image;
-  panel.querySelector('[data-icon-name]').textContent = area.image ? '自分の画像' : iconName(area.icon);
+  panel.querySelector('[data-icon-name]').textContent = iconLabel(area);
 }
 
-// S3 から使う：いま編集中のボタン（ボタン以外を選んでいるときは最初のボタン）
-export function targetButtonIndex() {
-  const { menu, selectedPart } = getState();
-  if (selectedPart !== 'bg' && menu.areas[selectedPart]?.kind === 'button') return selectedPart;
-  return menu.areas.findIndex((area) => area.kind === 'button');
+function iconLabel({ image, icon }) {
+  if (image) return '自分の画像';
+  return icon ? iconName(icon) : 'なし';
+}
+
+const firstButtonIndex = () => getState().menu.areas.findIndex((area) => area.kind === 'button');
+
+// S3 から使う：アイコンを変える部品（看板かボタン。背景を選んでいるときは最初のボタン）
+export function iconTargetIndex() {
+  const { selectedPart } = getState();
+  return selectedPart === 'bg' ? firstButtonIndex() : selectedPart;
 }

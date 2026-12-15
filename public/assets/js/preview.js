@@ -31,8 +31,8 @@ export function renderMenu(root, menu, { selected = null, taps = false } = {}) {
     // 自分の画像（看板のロゴ、ボタンのアイコン）があれば、アイコンの代わりに出す
     const icon = node.querySelector('.p-menu__icon');
     const image = node.querySelector('.p-menu__img');
-    icon.querySelector('use').setAttribute('href', `${SPRITE}#${area.icon}`);
-    icon.toggleAttribute('hidden', Boolean(area.image));
+    if (area.icon) icon.querySelector('use').setAttribute('href', `${SPRITE}#${area.icon}`);
+    icon.toggleAttribute('hidden', Boolean(area.image) || !area.icon); // 看板のアイコンは外せる
     image.hidden = !area.image;
     if (area.image) image.src = area.image;
 
