@@ -34,8 +34,9 @@ export function initIconDialog() {
     draft.iconStroke = menu.iconStroke;
     query.value = '';
 
-    const words = area.sub || area.label;
-    dialog.querySelector('[data-icon-target]').textContent = `${partName(menu, draft.target)}「${area.label}${area.sub ? `（${area.sub}）` : ''}」`;
+    const name = partName(menu, draft.target);
+    const words = area.sub || name;
+    dialog.querySelector('[data-icon-target]').textContent = isHead ? `${name}「${area.label}」` : `「${name}${area.sub ? `（${area.sub}）` : ''}」`;
     tabs[0].textContent = `「${words}」に合うもの`;
     tabs[0].hidden = isHead; // 看板の文言は店名なので、言葉からは候補を出せない
     tabs[1].textContent = `${HAS_OWN_CONTENT.has(industry) ? INDUSTRY_NAMES[industry] : 'お店'}でよく使う`;

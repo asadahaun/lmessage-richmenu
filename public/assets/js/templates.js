@@ -149,19 +149,17 @@ export function applyPalette(menu, paletteId) {
   }
 }
 
-// 部品の名前（S2 のチップ、プレビューの枠のラベル）
+// 部品の名前（S2 のチップとパネルの見出し）。STEP② のエリアと同じ名前で呼ぶ（ログ #66）
 export function partName(menu, part) {
   if (part === 'bg') return menu.layout === 'natural' ? '下段の背景' : '背景';
-  const area = menu.areas[part];
-  if (area.kind === 'head') return '看板';
-  return `ボタン${buttonNumber(menu, part)}`;
+  return areaName(menu, part);
 }
 
-export function buttonNumber(menu, index) {
+function buttonNumber(menu, index) {
   return menu.areas.slice(0, index + 1).filter((area) => area.kind === 'button').length;
 }
 
-// S4 のエリアの名前：看板は「看板」、ボタンはメインテキスト（空なら「ボタンN」）
+// 看板とボタンの名前：看板は「看板」、ボタンはメインテキスト（空なら「ボタンN」）
 export function areaName(menu, index) {
   const area = menu.areas[index];
   if (area.kind === 'head') return '看板';

@@ -1,7 +1,7 @@
 // S2 文字・色・ロゴを編集（docs/04）。
 // 部品（看板・背景・ボタン）を、左のプレビューを直接クリックするかチップで選び、右のパネルで編集する。
 // 変更はその場でプレビューに反映する（1文字ごと）。
-import { applyPalette, buttonNumber, LAYOUT_NAMES, partName } from '../templates.js';
+import { applyPalette, LAYOUT_NAMES, partName } from '../templates.js';
 import { iconName } from '../icons.js';
 import { renderMenu, SPRITE } from '../preview.js';
 import { ensureMenu, getState, setState, subscribe, update } from '../state.js';
@@ -114,12 +114,13 @@ export function initEditScreen() {
       chipsRoot.replaceChildren(...parts.map((part) => {
         const chip = chipTemplate.content.firstElementChild.cloneNode(true);
         chip.dataset.part = part;
-        chip.textContent = partName(menu, part);
         return chip;
       }));
       renderedChipsFor = menu;
     }
     for (const chip of chipsRoot.children) {
+      const { part } = chip.dataset;
+      chip.textContent = partName(menu, part === 'bg' ? part : Number(part)); // 文言を変えたら、チップの名前も変わる
       chip.setAttribute('aria-pressed', String(String(selectedPart) === chip.dataset.part));
     }
 
@@ -176,7 +177,7 @@ function fillPanel(panel, menu, area, selectedPart) {
     panel.querySelector('[data-icon-row]').hidden = Boolean(area.image);
     panel.querySelector('[data-icon-remove]').hidden = !area.icon;
   } else {
-    panel.querySelector('[data-button-title]').textContent = `ボタン${buttonNumber(menu, selectedPart)}`;
+    panel.querySelector('[data-button-title]').textContent = partName(menu, selectedPart);
   }
 
   // 今のアイコン（看板とボタンで共通）
