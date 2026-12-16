@@ -80,10 +80,21 @@
   <!-- ===== コンテンツ領域 ===== -->
   <main class="l-main">
 
+    <!-- JS が1つでも届かないと、どの画面も組み立てられない。そのときに出すお知らせ（ログ #72）。
+         JS が動かなくても出るように最初から置いておき、画面を出せたら main.js が隠す。
+         ふつうの読み込み中にちらつかないよう、出るまでの間は CSS で待たせる -->
+    <div class="c-notice c-notice--error p-load-notice" role="alert" data-load-notice>
+      <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>
+      <div>
+        <p class="c-notice__title">画面を読み込めていません</p>
+        <p class="c-notice__text">通信が途切れた可能性があります。このまま変わらないときは、ブラウザの再読み込みボタンを押してください。</p>
+      </div>
+    </div>
+
     <!-- 編集画面（S1〜S6、E0、E1）。S7 のときは隠す。
          画面の id は「screen-〈ハッシュ〉」。ハッシュと同じ id にすると、ブラウザがその要素まで自動でスクロールしてしまうため。
          data-screen の値は画面名（docs/04）で、タブのタイトルに使う。見出しの帯の文言はワイヤーのとおり -->
-    <div class="l-main__view" id="editor-view">
+    <div class="l-main__view" id="editor-view" hidden>
       <div class="l-page-header">
         <div>
           <p class="l-page-header__crumb">TOP ＞ リッチメニュー 編集</p>

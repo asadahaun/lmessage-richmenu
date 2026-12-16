@@ -29,6 +29,7 @@ const ROUTES = {
 const DEFAULT_ROUTE = 's1';
 const APP_TITLE = 'リッチメニュー 編集 | L Message 改善案プロトタイプ';
 
+const loadNotice = document.querySelector('[data-load-notice]');
 const editorView = document.getElementById('editor-view');
 const screens = document.querySelectorAll('section[data-screen]');
 const steps = document.querySelectorAll('.c-stepper__item');
@@ -80,6 +81,7 @@ function render({ moveFocus }) {
     }
   }
   previousRoute = route;
+  loadNotice.hidden = true; // 最後まで画面を組み立てられたときだけ、読み込めないときのお知らせを隠す
 }
 
 // 現在のステップに aria-current を付け、一度開いたステップはクリックで行き来できるようにする（docs/04、ログ #67）

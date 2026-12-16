@@ -3,6 +3,18 @@
    書き方：docs/07_coding-guidelines.md
    ========================================================= */
 @layer page {
+  /* ---------- 画面を読み込めないときのお知らせ ---------- */
+  /* 読み込みが終われば main.js が隠すので、待っても終わらないときだけ見える */
+  .p-load-notice {
+    animation: p-load-notice 0s var(--load-notice-wait) backwards;
+  }
+
+  @keyframes p-load-notice {
+    from {
+      visibility: hidden;
+    }
+  }
+
   /* ---------- 部品一覧（components.html） ---------- */
   .p-catalog {
     display: grid;
