@@ -1072,6 +1072,16 @@
     & tr:is(:hover, [data-selected]) td {
       background: var(--color-bg-section);
     }
+
+    & tbody tr {
+      cursor: pointer; /* 行のどこを押しても編集画面が開く */
+    }
+
+    /* チェックの列は、すき間を押しても編集画面に行かず、チェックが付くように列いっぱいに広げる */
+    & td .p-list__check-label {
+      position: absolute;
+      inset: 0;
+    }
   }
 
   /* 左右に固定する列。縦の線で、動く列との境目を示す */
@@ -1134,6 +1144,7 @@
     height: var(--icon-md);
     margin: 0;
     accent-color: var(--color-link);
+    cursor: pointer;
   }
 
   .p-list__sort {

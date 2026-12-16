@@ -241,6 +241,18 @@ function initRows(screen, { openShow, openActions, openMove, openDelete }, onDon
     rowActions[button.dataset.row](id);
   });
 
+  // 行のどこを押しても編集画面を開く。リンクは管理名に残し、キーボードと読み上げではそちらを使う（ログ #77）
+  let wasMenuOpen = false;
+  rowsRoot.addEventListener('pointerdown', () => {
+    wasMenuOpen = rowsRoot.querySelector(':popover-open') !== null;
+  });
+  rowsRoot.addEventListener('click', (event) => {
+    if (event.target.closest('a, button, label, input, [popover]')) return; // それぞれの動きを優先する
+    if (wasMenuOpen) return; // 「…」のメニューを閉じるために、外を押しただけ
+    if (!getSelection().isCollapsed) return; // 日付などの文字を、なぞって選んだだけ
+    event.target.closest('tr')?.querySelector('[data-open]').click();
+  });
+
   const bulkActions = { move: openMove, delete: openDelete };
   for (const button of bulkButtons) {
     button.addEventListener('click', () => bulkActions[button.dataset.bulk]([...view.selected]));
