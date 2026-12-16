@@ -26,7 +26,7 @@ const ROUTES = {
   e0: { screen: 'e0', step: 1, isUpload: true },
   e1: { screen: 'e0', step: 1, isUpload: true }, // E0 の画面にエラーの通知を出した状態（ログ #46）
 };
-const DEFAULT_ROUTE = 's1';
+const DEFAULT_ROUTE = 's7'; // 今の管理画面と同じく、一覧から始める（ログ #75）
 const APP_TITLE = 'リッチメニュー 編集 | L Message 改善案プロトタイプ';
 
 const loadNotice = document.querySelector('[data-load-notice]');
@@ -47,7 +47,7 @@ function render({ moveFocus }) {
   const id = currentId();
   const route = ROUTES[id];
   if (!route) {
-    // 不明なハッシュやハッシュなしは S1 にする（履歴は増やさない）
+    // 不明なハッシュやハッシュなしは一覧にする（履歴は増やさない）
     location.replace(`#${DEFAULT_ROUTE}`);
     return;
   }

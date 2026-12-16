@@ -171,6 +171,13 @@ export function suggestedTemplate(area) {
   return area.sub || area.label;
 }
 
+// 設定したアクションの説明（S4 の「設定済み」と、S7 の「設定済みアクション」）
+export function describeAction({ action }) {
+  return action.type === 'url'
+    ? { title: '予約ページを開く', detail: action.url }
+    : { title: `テンプレート「${action.template}」を送信する`, detail: 'タップすると、このテンプレートがトークに届きます' };
+}
+
 // アクションが未設定のエリアの番号の一覧（S4 の初期の選択、S5・S6 のチェックで使う）
 export function unsetAreas(menu) {
   return [...menu.areas.keys()].filter((index) => !menu.areas[index].action);

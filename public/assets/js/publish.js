@@ -1,7 +1,7 @@
 // 保存して友だちに表示する流れ（S5 → S6 → S7）で共通に使う、ルールによるチェックと表示の操作。
 // 判定はルールだけで、AIは使わない（意思決定ログ #6）。
 import { areaName, unsetAreas } from './templates.js';
-import { menuName, saveMenu } from './library.js';
+import { menuName, restoredText, saveMenu } from './library.js';
 import { getState, setState } from './state.js';
 
 // 表示前のチェック。
@@ -30,8 +30,11 @@ export function publish() {
   const id = saveMenu({ isDraft: false });
   setState({
     publishedId: id,
-    // 同じメニューをもう一度表示したときは、戻す先のメニューがないので「元に戻す」を出さない
-    notice: { text: `「${menuName()}」を友だちに表示しました`, undoTo: previousId === id ? null : previousId },
+    notice: {
+      text: `「${menuName()}」を友だちに表示しました`,
+      // 同じメニューをもう一度表示したときは、戻す先がないので「元に戻す」を出さない
+      undo: previousId === id ? null : { patch: { publishedId: previousId }, text: restoredText(previousId) },
+    },
   });
 }
 

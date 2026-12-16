@@ -846,46 +846,476 @@
     color: var(--color-error-strong);
   }
 
-  /* ---------- S7 リッチメニュー一覧 ---------- */
-  .p-menu-list {
-    padding: var(--space-4) var(--space-6);
+  /* ---------- S7 リッチメニュー一覧。項目と並びは今の管理画面のとおり（ログ #73） ---------- */
+  .p-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .p-list-header__title {
+    font: var(--font-weight-medium) var(--text-screen-size) / var(--text-screen-lh) var(--font-family);
+  }
+
+  .p-list-header__new {
+    min-width: 188px;
+  }
+
+  .p-list {
+    display: grid;
+    grid-template-columns: var(--folders-w) minmax(0, 1fr);
+    gap: var(--space-4);
+    min-height: calc(100dvh - var(--topbar-h) - var(--list-reserve-h)); /* 件数が少なくても、画面の下まで白い枠を伸ばす */
+
+    &[data-folders="closed"] {
+      grid-template-columns: var(--folders-w-closed) minmax(0, 1fr);
+    }
+  }
+
+  /* ---------- S7 フォルダ ---------- */
+  .p-folders {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: var(--space-2);
+    padding: var(--space-3);
     border-radius: var(--radius-lg);
     background: var(--color-white);
   }
 
-  .p-menu-list__table {
+  .p-folders__head {
+    display: flex;
+    align-items: center;
+    padding: 0 0 0 var(--space-3);
+  }
+
+  .p-folders__title {
+    flex: 1;
+    font: var(--font-weight-medium) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
+  }
+
+  .p-folders__tool {
+    display: grid;
+    place-items: center;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: none;
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  .p-folders__list {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+  }
+
+  .p-folders__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
     width: 100%;
-    border-collapse: collapse;
+    min-height: var(--tap-min);
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: none;
+    text-align: start;
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+
+    /* 開いているフォルダ。背景に加えて太さでも示す */
+    &[aria-pressed="true"] {
+      background: var(--color-bg-section);
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+
+  .p-folders__name {
+    overflow-wrap: anywhere;
+  }
+
+  /* 閉じたときの帯に出すアイコン */
+  .p-folders__mark {
+    display: grid;
+    grid-row: 2;
+    place-items: center;
+  }
+
+  .p-folders__toggle {
+    display: flex;
+    grid-row: 3;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--control-h-md);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-section);
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  /* ---------- S7 表 ---------- */
+  .p-list__panel {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5) var(--space-3);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+  }
+
+  .p-list__toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  /* 幅が足りないときは検索欄だけを縮める。折り返すと、チェックを付けたときに表が下へ動いてしまう */
+  .p-list__search {
+    display: flex;
+    flex: 0 1 232px;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-section);
+
+    &:has(:focus-visible) {
+      outline: var(--border-w-strong) solid var(--color-main-strong);
+    }
+  }
+
+  .p-list__search-input {
+    flex: 1;
+    min-width: 0;
+    min-height: var(--control-h-sm);
+    padding: 0 var(--space-3);
+    border: 0;
+    outline: 0; /* 枠は、検索ボタンも含めた外側（.p-list__search）に出す */
+    background: none;
+  }
+
+  .p-list__search-button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--control-h-sm);
+    padding: 0;
+    border: 0;
+    border-left: var(--border-w) solid var(--color-border);
+    outline: 0;
+    background: none;
+    color: var(--color-text-sub);
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  .p-list__selected {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--control-h-sm);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-section);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .p-list__tools {
+    display: flex;
+    flex: none;
+    gap: var(--space-2);
+    margin: 0 0 0 auto;
+  }
+
+  .p-list__scroll {
+    overflow-x: auto;
+  }
+
+  .p-list__table {
+    width: 100%;
+    min-width: var(--list-min-w);
+    border-spacing: 0; /* 線を重ねる書き方（collapse）だと、固定した列の線がスクロールで流れてしまう */
+    table-layout: fixed;
 
     & :is(th, td) {
-      padding: var(--space-3);
+      padding: var(--space-3) var(--space-2);
       border-bottom: var(--border-w) solid var(--color-border);
+      background: var(--color-white); /* 固定した列の下に、スクロールした中身が透けないように */
       text-align: start;
     }
 
     & th {
+      border-bottom: 0;
       background: var(--color-bg-section);
-      font-weight: var(--font-weight-medium);
+      font-weight: var(--font-weight-semibold);
+      white-space: nowrap;
+    }
+
+    & tr:is(:hover, [data-selected]) td {
+      background: var(--color-bg-section);
     }
   }
 
-  /* 表示中は緑のバッジ。色だけでなく「表示中」の文字で示す */
-  .p-menu-list__status {
-    color: var(--color-text-sub);
+  /* 左右に固定する列。縦の線で、動く列との境目を示す */
+  .p-list__table .p-list__check {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 44px;
+    padding: 0;
+    border-right: var(--border-w) solid var(--color-border);
+  }
 
-    &[data-status="on"] {
-      padding: var(--space-1) var(--space-2);
-      border-radius: var(--radius-sm);
-      background: var(--color-main-weak);
-      color: var(--color-main-strong);
-      font-weight: var(--font-weight-medium);
+  .p-list__table .p-list__operation {
+    position: sticky;
+    right: var(--list-shown-w);
+    z-index: 1;
+    width: 160px;
+    border-left: var(--border-w) solid var(--color-border);
+    /* 右に列が隠れている間だけ影を出し、端まで動かすと消す。はみ出していなければ、はじめから出ない */
+    animation: p-list-edge linear both;
+    animation-timeline: scroll(x);
+  }
+
+  @keyframes p-list-edge {
+    0%,
+    90% {
+      box-shadow: var(--shadow-edge);
+    }
+
+    100% {
+      box-shadow: none;
     }
   }
 
-  /* 表示中のメニューに、まだ友だちに見せていない下書きがあるとき */
-  .p-menu-list__pending {
-    margin-inline: var(--space-2);
+  .p-list__table .p-list__shown {
+    position: sticky;
+    right: 0;
+    z-index: 1;
+    width: var(--list-shown-w);
+  }
+
+  .p-list__table .p-list__actions {
+    width: 140px;
+  }
+
+  .p-list__table .p-list__date {
+    width: 112px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .p-list__check-label {
+    display: grid;
+    place-items: center;
+    min-height: var(--tap-min);
+    cursor: pointer;
+  }
+
+  .p-list__checkbox {
+    width: var(--icon-md);
+    height: var(--icon-md);
+    margin: 0;
+    accent-color: var(--color-link);
+  }
+
+  .p-list__sort {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0;
+    border: 0;
+    background: none;
+    font-weight: inherit;
+  }
+
+  .p-list__link {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-1);
+    overflow-wrap: anywhere;
+    font-weight: var(--font-weight-medium);
+    text-decoration: none; /* 下線は管理名だけに付ける。画像の中の文字にまで付くため */
+  }
+
+  .p-list__link-name {
+    text-decoration: underline;
+  }
+
+  .p-list__thumb {
+    width: 112px;
+  }
+
+  .p-list__draft {
+    display: inline-block;
+    margin: var(--space-1) 0 0;
+    padding: 0 var(--space-2);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-list__operate {
+    padding: 0 var(--space-3);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* 人数とデータ表示を縦に並べ、右に「…」 */
+  .p-list__shown-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .p-list__people {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .p-list__people-count {
+    margin: 0 0 0 auto;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .p-list__more {
+    display: grid;
+    grid-area: 1 / 2 / span 2;
+    place-items: center;
+    width: var(--control-h-sm);
+    height: var(--tap-min);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: none;
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  .p-list__empty {
+    position: sticky;
+    left: 0; /* 表を横にスクロールしても、文は動かさない */
+    padding: var(--space-8);
     color: var(--color-text-sub);
+    text-align: center;
+  }
+
+  .p-list__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-inline: calc(var(--space-5) * -1); /* 上の線を、枠の端から端まで引く */
+    padding: var(--space-3) var(--space-5) 0;
+    border-top: var(--border-w) solid var(--color-border);
+  }
+
+  .p-list__per-page {
+    margin: 0 0 0 auto;
+  }
+
+  /* 一括のボタン。選ぶまでは白いまま薄くし、選ぶと色が付く（今の管理画面と同じ。ログ #76） */
+  .p-list__bulk {
+    border-color: var(--color-link);
+    background: var(--color-link);
+    color: var(--color-white);
+    font-weight: var(--font-weight-semibold);
+
+    &:hover {
+      border-color: var(--color-link-strong);
+      background: var(--color-link-strong);
+    }
+
+    &[data-bulk="delete"] {
+      border-color: var(--color-error);
+      background: var(--color-error);
+
+      &:hover {
+        border-color: var(--color-error-strong);
+        background: var(--color-error-strong);
+      }
+    }
+
+    &:disabled {
+      border-color: var(--color-border);
+      background: var(--color-white);
+      color: var(--color-text-disabled);
+    }
+  }
+
+  /* ---------- S7 表示・停止の設定（モーダル） ---------- */
+  .p-show {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-section);
+  }
+
+  .p-show__facts {
+    display: grid;
+    gap: var(--space-3);
+
+    & dt {
+      color: var(--color-text-sub);
+      font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    }
+
+    & dd {
+      overflow-wrap: anywhere;
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+
+  /* ---------- S7 設定済みアクション（モーダル） ---------- */
+  .p-set-actions {
+    display: grid;
+    padding: 0;
+    list-style: none;
+  }
+
+  .p-set-actions__item {
+    display: grid;
+    grid-template-columns: auto 120px minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: var(--space-2) 0;
+    border-top: var(--border-w) solid var(--color-border);
+
+    &[data-status="unset"] {
+      color: var(--color-error-strong);
+    }
+  }
+
+  .p-set-actions__name {
+    overflow-wrap: anywhere;
+    font-weight: var(--font-weight-medium);
+  }
+
+  .p-set-actions__detail {
+    display: block;
+    overflow-wrap: anywhere;
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 
