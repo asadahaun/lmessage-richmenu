@@ -134,6 +134,7 @@
   }
 
   .l-sidebar__nav {
+    position: relative; /* 折りたたみ時に隠した文字（position: absolute）を、このスクロールの中に収める。外に出るとページの高さが伸びる */
     overflow-y: auto;
     scrollbar-width: thin; /* 項目が多くスクロールするので、スクロールバーが項目の幅を取りすぎないように */
     padding-block: var(--space-2);

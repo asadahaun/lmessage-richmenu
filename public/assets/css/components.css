@@ -54,6 +54,19 @@
       }
     }
 
+    /* 元に戻しにくい操作（削除）。今の管理画面と同じ error ×白（ログ #76） */
+    &.c-button--danger {
+      border-color: var(--color-error);
+      background: var(--color-error);
+      color: var(--color-white);
+      font-weight: var(--font-weight-semibold);
+
+      &:hover {
+        border-color: var(--color-error-strong);
+        background: var(--color-error-strong);
+      }
+    }
+
     &.c-button--small {
       min-height: var(--control-h-sm);
       padding: 0 var(--space-3);
@@ -176,6 +189,7 @@
   .c-segment__item {
     display: inline-flex;
     align-items: center;
+    gap: var(--space-1);
     min-height: var(--control-h-md);
     padding: 0 var(--space-4);
     border: 0;
@@ -534,6 +548,43 @@
     padding: 0 var(--space-6) var(--space-6);
   }
 
+  /* ---------- 「…」から開く小さなメニュー（popover 属性）。display は書かない（閉じているときの非表示をブラウザに任せる） ---------- */
+  .c-menu {
+    position-area: block-end span-inline-start; /* 開いたボタンの下に、右端をそろえて出す。対応していないブラウザでは画面の中央に出る */
+    position-try-fallbacks: flip-block;         /* 下に入らなければ上に出す */
+    padding: var(--space-1);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    box-shadow: var(--shadow-modal);
+
+    @supports (position-area: block-end) {
+      margin: 0;
+      inset: auto;
+    }
+  }
+
+  .c-menu__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    min-width: 120px;
+    min-height: var(--tap-min);
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+
+    &.c-menu__item--danger {
+      color: var(--color-error-strong);
+    }
+  }
+
   /* ---------- スマホプレビュー ---------- */
   .c-phone {
     position: relative;
@@ -581,7 +632,7 @@
   /* ---------- トースト（S7）。画面の下中央に重ねて出す ---------- */
   .c-toast {
     position: fixed;
-    inset: auto auto var(--space-6) 50%;
+    inset: auto auto var(--space-2) 50%; /* 一覧の下の一括ボタンに重ならない高さ */
     translate: -50% 0;
     z-index: 10;
     display: flex;

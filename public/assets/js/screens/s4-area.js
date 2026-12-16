@@ -3,7 +3,7 @@
 // 1. プレビューに暗い膜をかけず、細い枠と小さな番号で示す
 // 2. エリアの設定状況を上に一列で並べる
 // 3. 未設定のエリアに、おすすめを出す（送るテンプレートも予約ページのURLも、ユーザーが決める。ログ #13・#56）
-import { areaName, LAYOUT_NAMES, suggestedTemplate } from '../templates.js';
+import { areaName, describeAction, LAYOUT_NAMES, suggestedTemplate } from '../templates.js';
 import { renderMenu, SPRITE } from '../preview.js';
 import { setState, subscribe, update } from '../state.js';
 
@@ -152,9 +152,9 @@ export function initAreaScreen() {
       renderedArea = area;
     }
     if (area.action) {
-      const isUrl = area.action.type === 'url';
-      screen.querySelector('[data-action-title]').textContent = isUrl ? '予約ページを開く' : `テンプレート「${area.action.template}」を送信する`;
-      screen.querySelector('[data-action-detail]').textContent = isUrl ? area.action.url : 'タップすると、このテンプレートがトークに届きます';
+      const { title, detail } = describeAction(area);
+      screen.querySelector('[data-action-title]').textContent = title;
+      screen.querySelector('[data-action-detail]').textContent = detail;
     } else {
       screen.querySelector('[data-suggest-name]').textContent = suggestedTemplate(area);
       screen.querySelector('[data-template-name]').textContent = LAYOUT_NAMES[menu.layout];
