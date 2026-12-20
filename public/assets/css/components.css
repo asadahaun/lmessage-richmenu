@@ -620,6 +620,9 @@
   }
 
   .c-phone__bar {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 14 / 3; /* 今の管理画面と同じ高さ（幅204に対して44） */
     padding: var(--space-1);
     border-top: var(--border-w) solid var(--color-border);
     background: var(--color-white);
