@@ -608,6 +608,7 @@
     background: var(--color-text);
     color: var(--color-white);
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    white-space: nowrap; /* 左端が中央にあり、使える幅が半分になるため、折り返さないようにする */
   }
 
   .c-phone__menu {
