@@ -590,11 +590,9 @@
     position: relative;
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto auto; /* トーク画面／メニュー画像／メニューバー */
-    width: min(100%, var(--phone-max-w));
-    aspect-ratio: 9 / 19;
-    /* 低い画面（ノートPC）では上のトーク画面だけを縮め、下端のメニューがフッターに隠れないようにする（ログ #54） */
-    min-height: var(--phone-min-h);
-    max-height: calc(100dvh - var(--phone-reserve-h));
+    /* 形は固定し、大きさだけを画面に合わせる。低い画面（ノートPC）でも、下端のメニューがフッターに隠れない（ログ #79） */
+    width: min(100%, var(--phone-max-w), var(--phone-fit-w));
+    aspect-ratio: var(--phone-ratio);
     overflow: hidden;
     border: var(--phone-bezel) solid var(--color-text);
     border-radius: var(--radius-device);

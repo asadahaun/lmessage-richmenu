@@ -137,6 +137,8 @@
   --phone-max-w: 320px;  /* スマホプレビューの最大幅。これより狭い画面では幅に合わせて縮む（ログ #54） */
   --phone-min-h: 300px;  /* 画面が低くても、メニュー画像とメニューバーは必ず入る高さ */
   --phone-reserve-h: 392px; /* スマホの上（上部バー〜「エルメで作る」の切り替え＝310）と下（フッター65＋余白）に要る高さ */
+  --phone-ratio: 9 / 16; /* スマホの形。どの画面でも変えない（ログ #79） */
+  --phone-fit-w: calc(max(var(--phone-min-h), 100dvh - var(--phone-reserve-h)) * var(--phone-ratio)); /* 画面の高さに収まる幅 */
   --folders-w: 232px;    /* 一覧（S7）のフォルダの幅。閉じると --folders-w-closed */
   --folders-w-closed: 64px;
   --list-min-w: 852px;   /* 一覧の表の最小幅。フォルダを閉じた1280pxと、1440px以上では、横スクロールなしで収まる */
