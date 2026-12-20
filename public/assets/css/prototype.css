@@ -243,9 +243,11 @@
   /* ---------- S1 テンプレートを選ぶ ---------- */
   .p-template__list {
     display: grid;
-    /* カードは常に3つなので auto-fit で空の列を作らず、広い画面ではカードが伸びる。1024で2列、1280以上で3列 */
+    /* カードは常に3つなので auto-fit で空の列を作らない。最大幅までは伸び、それより広い画面では大きくしない */
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: var(--space-4);
+    min-width: 0; /* 狭い画面で列を減らし、右にはみ出さない */
+    max-width: var(--template-max-w);
   }
 
   .p-template__thumb {
@@ -254,7 +256,7 @@
 
   .p-template__defaults {
     display: grid;
-    max-width: var(--form-max-w); /* 説明文の行が長くなりすぎない（docs/05 の8章） */
+    max-width: var(--template-max-w); /* 上のテンプレートの一覧と、右端をそろえる */
     gap: var(--space-1);
     padding: var(--space-3) var(--space-4);
     border: var(--border-w) solid var(--color-border);
