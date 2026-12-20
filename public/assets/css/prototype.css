@@ -247,7 +247,7 @@
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: var(--space-4);
     min-width: 0; /* 狭い画面で列を減らし、右にはみ出さない */
-    max-width: var(--template-max-w);
+    max-width: var(--panel-max-w);
   }
 
   .p-template__thumb {
@@ -256,7 +256,7 @@
 
   .p-template__defaults {
     display: grid;
-    max-width: var(--template-max-w); /* 上のテンプレートの一覧と、右端をそろえる */
+    max-width: var(--panel-max-w); /* 上のテンプレートの一覧と、右端をそろえる */
     gap: var(--space-1);
     padding: var(--space-3) var(--space-4);
     border: var(--border-w) solid var(--color-border);
@@ -577,6 +577,7 @@
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
     gap: var(--space-2);
+    max-width: var(--panel-max-w);
     padding: 0;
     list-style: none;
 
@@ -644,6 +645,7 @@
   .p-action {
     display: grid;
     gap: var(--space-2);
+    max-width: var(--panel-max-w); /* 上の「エリアの設定状況」と、右端をそろえる */
   }
 
   .p-action__title {
