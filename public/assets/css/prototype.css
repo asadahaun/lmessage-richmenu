@@ -295,12 +295,9 @@
     grid-template-rows: auto auto 1fr auto;
     gap: var(--space-3);
     padding: var(--space-3);
+    position: relative; /* ボタンの押せる範囲をカード全体に広げる（下の .p-new-card__action::after） */
     border: var(--border-w) solid var(--color-border);
     border-radius: var(--radius-lg);
-
-    &:is(:hover, :focus-within) {
-      border-color: var(--color-text-sub);
-    }
   }
 
   .p-new-card__text {
@@ -338,15 +335,35 @@
 
   /* ---------- S1 カードの絵。止まっているときは最後の絵（できあがり）を見せる ---------- */
   /* ボタンの文字は真ん中、矢印は右端から決まった距離に置く。文字の長さで矢印の位置が変わらないようにする。
-     文字が矢印に重ならないよう、左右の余白に矢印の分を足す */
+     左に矢印と同じ幅の空き（::before）を置いて3列にし、文字を真ん中の列に入れる。
+     位置の基準をカードにしたいので、ボタンには position を付けない */
   .p-new-card__action {
-    position: relative;
-    padding-inline: calc(var(--space-4) + var(--icon-sm) + var(--space-2));
+    display: grid;
+    grid-template-columns: var(--icon-sm) minmax(0, 1fr) var(--icon-sm);
+    justify-items: center;
+    gap: var(--space-2);
+    padding-inline: var(--space-4);
+
+    &::before {
+      content: "";
+    }
+
+    /* カードのどこを押しても、このボタンを押したことにする（ログ #93）。色が変わる範囲と押せる範囲をそろえる（#77） */
+    &::after {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      content: "";
+    }
   }
 
-  .p-new-card__action-icon {
-    position: absolute;
-    inset-inline-end: var(--space-4);
+  /* マウスを乗せると、枠ではなく絵の背景が色づく（ログ #93）。ボタンの色も一緒に変わる */
+  .p-new-card:is(:hover, :focus-within) .p-new-card__illust {
+    background: var(--color-bg-hover);
+  }
+
+  .p-new-card[data-demo="elme"]:is(:hover, :focus-within) .p-new-card__illust {
+    background: var(--color-main-weak);
   }
 
   .p-new-card__illust {
@@ -359,6 +376,7 @@
     overflow: hidden; /* スマホは上のほうを切って、メニューのある下のほうだけを見せる */
     border-radius: var(--radius-md);
     background: var(--color-bg-section);
+    transition: background var(--dur-base) var(--ease);
   }
 
   .p-new-card__picks {
