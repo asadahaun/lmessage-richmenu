@@ -146,12 +146,18 @@
   --list-shown-w: 152px; /* 「表示中」の列の幅。右に固定する「操作」の列の位置にも使う */
   --list-reserve-h: 120px; /* 一覧の上（見出し）と下（余白）に要る高さ。残りをフォルダと表の高さにする */
   --modal-w-sm: 560px;   /* 確認ダイアログ */
-  --modal-w-lg: 760px;   /* アイコン選択 */
+  --modal-w-lg: 760px;   /* アイコン選択、新規作成 */
+  --new-folder-w: 240px; /* 新規作成（S1）のフォルダの欄。管理名の欄は残りの幅 */
+  --demo-phone-w: 128px; /* 新規作成のカードの絵の中のスマホ。下のほうだけを見せる */
+  --demo-thumb-w: 64px;  /* 絵の中で選ぶテンプレート */
+  --demo-file-w: 104px;  /* 絵の中の画像ファイル */
+  --shadow-float: 0 2px 8px rgba(0, 0, 0, 0.14); /* 絵の中で浮かせた画像ファイル */
 
   /* ---------- Motion ---------- */
   --dur-fast: 120ms;
   --dur-base: 200ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-demo: 3s;        /* 新規作成のカードの絵の動き（S1） */
   --load-notice-wait: 3s; /* 画面を読み込めないときのお知らせを出すまでの時間（ログ #72） */
 }
 
@@ -167,6 +173,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --dur-fast: 0ms; --dur-base: 0ms; }
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-demo: 0ms; } /* 絵は動かさず、最後の絵を見せる */
 }
 }

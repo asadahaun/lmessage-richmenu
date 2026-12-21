@@ -67,26 +67,23 @@
   </section>
 
   <section class="p-catalog__section" aria-labelledby="cat-card">
-    <h2 class="p-catalog__heading" id="cat-card">選択カード</h2>
+    <h2 class="p-catalog__heading" id="cat-card">選択カード（押すとすぐ選ぶボタン。選んでいるものは aria-pressed="true"）</h2>
     <div class="p-catalog__cards">
-      <label class="c-option-card">
-        <input class="c-option-card__input" type="radio" name="cat-template" checked>
+      <button type="button" class="c-option-card" aria-pressed="true">
         <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
         <span class="c-option-card__title">ナチュラル</span>
         <span class="c-option-card__note">看板＋ボタン3つ</span>
-      </label>
-      <label class="c-option-card">
-        <input class="c-option-card__input" type="radio" name="cat-template">
+      </button>
+      <button type="button" class="c-option-card" aria-pressed="false">
         <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
         <span class="c-option-card__title">ベーシック</span>
         <span class="c-option-card__note">ボタン6つ</span>
-      </label>
-      <label class="c-option-card">
-        <input class="c-option-card__input" type="radio" name="cat-template">
+      </button>
+      <button type="button" class="c-option-card" aria-pressed="false">
         <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
         <span class="c-option-card__title">予約重視</span>
         <span class="c-option-card__note">予約を大きく＋2つ</span>
-      </label>
+      </button>
     </div>
   </section>
 

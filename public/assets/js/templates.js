@@ -19,6 +19,36 @@ export const PALETTES = [
 
 // 型ごとの初期の配色。予約重視だけは配色の組み合わせに無い色（チャコール×ゴールド）で始まる
 const DEFAULT_PALETTE = { natural: 'kinari-blue', basic: 'beige-brown', reserve: null };
+
+// 型の説明（S2 のテンプレートのカードと「使っているテンプレート」）
+export const LAYOUT_NOTES = { natural: '看板＋ボタン3つ', basic: 'ボタン6つ', reserve: '予約を大きく＋2つ' };
+
+// S2 の「もっと見る」で並べる12種類：3つの型 × 4つの配色（ログ #85。デザインを作り直すまでの仮）。
+// 最初の3つは型ごとの初めの配色。palette が null なら初めの配色のまま。colorName はカードの説明に添える配色の名前
+const LAYOUTS = ['natural', 'basic', 'reserve'];
+// 1列に同じ型が並ぶように、3つずつ（ナチュラル・ベーシック・予約重視の順）並べる。初めの配色と同じものは選ばない
+const EXTRA_PALETTES = [
+  { natural: 'mint-green', basic: 'mint-green', reserve: 'mint-green' },
+  { natural: 'beige-brown', basic: 'kinari-blue', reserve: 'beige-brown' },
+  { natural: 'white-black', basic: 'white-black', reserve: 'white-black' },
+];
+const COLOR_NAMES = { 'kinari-blue': 'ブルー', 'beige-brown': 'ブラウン', 'mint-green': 'グリーン', 'white-black': 'モノトーン' };
+export const TEMPLATE_CHOICES = [
+  ...LAYOUTS.map((layout) => ({ layout, palette: null, colorName: null })),
+  ...EXTRA_PALETTES.flatMap((palette) => LAYOUTS.map((layout) => ({ layout, palette: palette[layout], colorName: COLOR_NAMES[palette[layout]] }))),
+];
+
+// カードの型と配色で、メニューを作る
+export function buildChoice(industryId, { layout, palette }) {
+  const menu = buildTemplate(industryId, layout);
+  if (palette) applyPalette(menu, palette);
+  return menu;
+}
+
+// 編集中のメニューが、そのカードの型と配色のままか（S2 で選んでいるカードに印を付ける）
+export function isChoiceOf(menu, { layout, palette }) {
+  return menu.layout === layout && menu.palette === (palette ?? DEFAULT_PALETTE[layout]);
+}
 const RESERVE_COLORS = { bg: 'charcoal', button: { bg: 'white', fg: 'ink' }, primary: { bg: 'gold', fg: 'charcoal' } };
 
 // 業種ごとの中身。ボタンは [メインテキスト, サブテキスト, アイコン, 役割]。

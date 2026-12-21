@@ -1,7 +1,7 @@
 // S2 文字・色・ロゴを編集（docs/04）。
 // 部品（看板・背景・ボタン）を、左のプレビューを直接クリックするかチップで選び、右のパネルで編集する。
 // 変更はその場でプレビューに反映する（1文字ごと）。
-import { applyPalette, LAYOUT_NAMES, partName } from '../templates.js';
+import { applyPalette, partName } from '../templates.js';
 import { iconName } from '../icons.js';
 import { renderMenu, SPRITE } from '../preview.js';
 import { ensureMenu, getState, setState, subscribe, update } from '../state.js';
@@ -16,12 +16,13 @@ export function initEditScreen() {
   const palettes = screen.querySelectorAll('[data-palette]');
   const panels = screen.querySelectorAll('[data-part-panel]');
 
-  // S2 以降に入ったら、S1 で選んだテンプレートから編集中のメニューを用意する
+  // S2 以降を直接開いたときは、編集中のメニューを用意する（state.js）。
+  // 「新規作成」から来たときは、S2 でテンプレートを選んだときに用意される（s2-template.js）
   window.addEventListener('routechange', (event) => {
     const { id } = event.detail;
     if (!EDIT_ROUTES.has(id)) return;
     const isFirst = !getState().menu;
-    ensureMenu();
+    ensureMenu({ isFirstStep: id === 's2' });
     // #s3 を直接開いたときは、文言からアイコンの候補が出るボタンを対象にする
     if (id === 's3' && isFirst) setState({ selectedPart: firstButtonIndex() });
   });
@@ -114,7 +115,6 @@ export function initEditScreen() {
   subscribe(({ menu, selectedPart }) => {
     if (!menu || selectedPart === null) return;
     renderMenu(preview, menu, { selected: selectedPart });
-    screen.querySelector('[data-template-name]').textContent = LAYOUT_NAMES[menu.layout];
 
     // 部品のチップ（テンプレートが変わったときだけ作り直す）
     if (renderedChipsFor !== menu) {

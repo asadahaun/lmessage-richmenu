@@ -243,15 +243,17 @@
     }
   }
 
-  /* ---------- 選択カード（テンプレート）。中のラジオボタンで選ぶ ---------- */
+  /* ---------- 選択カード（テンプレート）。中のラジオボタンか、カードそのもののボタン（aria-pressed）で選ぶ ---------- */
   .c-option-card {
     position: relative;
     display: grid;
+    align-content: start;
     gap: var(--space-2);
     padding: var(--space-2);
     border: var(--border-w) solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-white);
+    text-align: start;
     cursor: pointer;
 
     &:hover {
@@ -259,7 +261,8 @@
     }
 
     /* 枠を2pxに見せる。border を太くすると中身が1pxずれるため、外側の影で足す */
-    &:has(:checked) {
+    &:has(:checked),
+    &[aria-pressed="true"] {
       border-color: var(--color-main);
       box-shadow: 0 0 0 var(--border-w) var(--color-main);
       background: var(--color-main-weak);
@@ -269,7 +272,8 @@
       }
     }
 
-    &:has(:focus-visible) {
+    &:has(:focus-visible),
+    &:focus-visible {
       outline: var(--border-w-strong) solid var(--color-main-strong);
       outline-offset: var(--border-w-strong);
     }

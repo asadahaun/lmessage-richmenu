@@ -240,13 +240,379 @@
     font: var(--font-weight-regular) var(--menu-font-sub) / var(--menu-lh) var(--font-family);
   }
 
-  /* ---------- S1 テンプレートを選ぶ ---------- */
+  /* ---------- S1 新規作成（モーダル）。作り方を選ぶだけにする（ログ #83） ---------- */
+  .p-new {
+    gap: var(--space-4);
+  }
+
+  .p-new__fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--new-folder-w);
+    gap: var(--space-4);
+  }
+
+  .p-new__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .p-new__top-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--control-h-sm);
+    cursor: pointer;
+  }
+
+  .p-new__checkbox {
+    width: var(--icon-md);
+    height: var(--icon-md);
+    margin: 0;
+    accent-color: var(--color-link); /* 一覧（S7）のチェックと同じ */
+    cursor: pointer;
+  }
+
+  .p-new__top-note {
+    color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-new__heading {
+    font: var(--font-weight-medium) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
+  }
+
+  .p-new__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  /* カード：絵／説明／要点／ボタン。ボタンの高さを2枚でそろえる */
+  .p-new-card {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    &:is(:hover, :focus-within) {
+      border-color: var(--color-text-sub);
+    }
+  }
+
+  .p-new-card__text {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .p-new-card__title {
+    font: var(--font-weight-semibold) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
+  }
+
+  .p-new-card__points {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+
+    & li {
+      display: flex;
+      align-items: start;
+      gap: var(--space-2);
+    }
+
+    & .c-icon {
+      flex: none;
+      color: var(--color-main-strong);
+    }
+  }
+
+  [data-demo="upload"] .p-new-card__points .c-icon {
+    color: var(--color-text-sub);
+  }
+
+  /* ---------- S1 カードの絵。止まっているときは最後の絵（できあがり）を見せる ---------- */
+  .p-new-card__illust {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-3);
+    aspect-ratio: 2 / 1;
+    overflow: hidden; /* スマホは上のほうを切って、メニューのある下のほうだけを見せる */
+    border-radius: var(--radius-md);
+    background: var(--color-bg-section);
+  }
+
+  .p-new-card__picks {
+    display: grid;
+    gap: var(--space-2);
+
+    & .p-menu {
+      width: var(--demo-thumb-w);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 0 0 var(--border-w) var(--color-border);
+    }
+
+    & [data-picked] {
+      outline: var(--border-w-strong) solid var(--color-main);
+      outline-offset: var(--border-w-strong);
+    }
+  }
+
+  .p-new-card__arrow {
+    flex: none;
+    color: var(--color-text-sub);
+  }
+
+  .p-new-card__phone {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: end;
+    align-self: end;
+    width: var(--demo-phone-w);
+    aspect-ratio: var(--phone-ratio);
+    margin: 0 0 var(--space-3);
+    overflow: hidden;
+    border: var(--phone-bezel) solid var(--color-text);
+    border-radius: var(--radius-device);
+    background: var(--color-preview-chat);
+  }
+
+  .p-new-card__screen {
+    position: relative;
+    display: grid;
+    aspect-ratio: 2500 / 1686;
+
+    /* 動きの前と後の絵を重ねる */
+    & > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .p-new-card__bar {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 14 / 3;
+    border-top: var(--border-w) solid var(--color-border);
+    background: var(--color-white);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-new-card__badge {
+    position: absolute;
+    inset: var(--space-2) var(--space-2) auto auto;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--color-main-strong);
+    color: var(--color-white);
+    font: var(--font-weight-semibold) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-new-card__file {
+    display: grid;
+    gap: var(--space-1);
+    width: var(--demo-file-w);
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    box-shadow: var(--shadow-float);
+
+    & .p-menu {
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  .p-new-card__file-name {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-new-card__slot {
+    border: var(--border-w-strong) dashed var(--color-text-sub);
+    background: var(--color-white);
+  }
+
+  /* エルメ：タップエリアは自動で付く（緑の実線）。アップロード：自分で囲む（赤の点線）。絵なので番号は付けない */
+  [data-demo-part="after"] .p-menu__area {
+    outline: var(--border-w-strong) solid var(--color-main);
+    outline-offset: calc(var(--border-w-strong) * -1);
+  }
+
+  [data-demo-part="image"] .p-menu__area:nth-child(-n + 3) {
+    outline: var(--border-w-strong) dashed var(--color-error);
+    outline-offset: calc(var(--border-w-strong) * -1);
+  }
+
+  /* ---------- S1 カードの絵の動き（約3秒）。マウスを乗せるか、キーボードでボタンに移ると最初から動く。
+     動きを減らす設定では --dur-demo が 0 になり、最後の絵のまま（tokens.css） ---------- */
+  .p-new-card:is(:hover, :focus-within) {
+    & [data-picked] {
+      animation: p-demo-pick var(--dur-demo) var(--ease) backwards;
+    }
+
+    & [data-demo-part="after"] {
+      animation: p-demo-show var(--dur-demo) var(--ease) backwards;
+    }
+
+    & [data-demo-part="after"] .p-menu__area {
+      animation: p-demo-auto var(--dur-demo) var(--ease) backwards;
+    }
+
+    & .p-new-card__badge {
+      animation: p-demo-badge var(--dur-demo) var(--ease) backwards;
+    }
+
+    & .p-new-card__file {
+      animation: p-demo-grab var(--dur-demo) var(--ease) backwards;
+    }
+
+    & [data-demo-part="image"] {
+      animation: p-demo-drop var(--dur-demo) var(--ease) backwards;
+    }
+
+    & [data-demo-part="image"] .p-menu__area:nth-child(-n + 3) {
+      animation: p-demo-draw var(--dur-demo) var(--ease) backwards;
+    }
+
+    & [data-demo-part="image"] .p-menu__area:nth-child(2) {
+      animation-name: p-demo-draw-2;
+    }
+
+    & [data-demo-part="image"] .p-menu__area:nth-child(3) {
+      animation-name: p-demo-draw-3;
+    }
+  }
+
+  /* ① 0〜1秒：テンプレートを1つ選ぶ／画像をつかむ */
+  @keyframes p-demo-pick {
+    0%,
+    10% {
+      outline-color: transparent;
+    }
+  }
+
+  @keyframes p-demo-grab {
+    0%,
+    10% {
+      scale: 1;
+    }
+
+    25% {
+      scale: 1.06;
+    }
+
+    40% {
+      scale: 1;
+    }
+  }
+
+  /* ② 1〜2秒：スマホの色が変わる／画像がスマホに入る */
+  @keyframes p-demo-show {
+    0%,
+    35% {
+      opacity: 0;
+    }
+
+    55% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes p-demo-drop {
+    0%,
+    35% {
+      opacity: 0;
+      translate: 0 calc(var(--space-3) * -1);
+    }
+
+    55% {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  /* ③ 2〜3秒：タップエリアの枠が付く／自分で1つずつ囲む */
+  @keyframes p-demo-auto {
+    0%,
+    65% {
+      outline-color: transparent;
+    }
+
+    80% {
+      outline-color: var(--color-main);
+    }
+  }
+
+  @keyframes p-demo-badge {
+    0%,
+    75% {
+      opacity: 0;
+      translate: 0 var(--space-1);
+    }
+
+    90% {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes p-demo-draw {
+    0%,
+    62% {
+      outline-color: transparent;
+    }
+
+    70% {
+      outline-color: var(--color-error);
+    }
+  }
+
+  @keyframes p-demo-draw-2 {
+    0%,
+    74% {
+      outline-color: transparent;
+    }
+
+    82% {
+      outline-color: var(--color-error);
+    }
+  }
+
+  @keyframes p-demo-draw-3 {
+    0%,
+    86% {
+      outline-color: transparent;
+    }
+
+    94% {
+      outline-color: var(--color-error);
+    }
+  }
+
+  /* ---------- S2 テンプレートを選ぶ（ログ #83） ---------- */
+  .p-template {
+    display: grid;
+    gap: var(--space-6);
+  }
+
   .p-template__list {
     display: grid;
-    /* カードは常に3つなので auto-fit で空の列を作らない。最大幅までは伸び、それより広い画面では大きくしない */
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    /* 3列にそろえる。「もっと見る」で12種類に増えても、最初の3つの大きさは変わらない。最大幅までは伸び、それより広い画面では大きくしない */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-4);
-    min-width: 0; /* 狭い画面で列を減らし、右にはみ出さない */
+    min-width: 0;
     max-width: var(--panel-max-w);
   }
 
@@ -254,23 +620,93 @@
     border-radius: var(--radius-sm);
   }
 
-  .p-template__defaults {
-    display: grid;
-    max-width: var(--panel-max-w); /* 上のテンプレートの一覧と、右端をそろえる */
-    gap: var(--space-1);
-    padding: var(--space-3) var(--space-4);
-    border: var(--border-w) solid var(--color-border);
-    border-radius: var(--radius-md);
+  .p-template__actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    max-width: var(--panel-max-w);
   }
 
-  .p-template__defaults-title {
+  .p-template__more {
+    border-radius: var(--radius-pill);
+
+    &[aria-expanded="true"] .p-template__more-icon {
+      rotate: 180deg;
+    }
+  }
+
+  /* まだ選んでいないとき、下に編集の欄が出ることを伝える */
+  .p-template__wait {
+    max-width: var(--panel-max-w);
+    padding: var(--space-4);
+    border: var(--border-w) dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-sub);
+    text-align: center;
+  }
+
+  /* 選んだあとの1行：小さな絵／名前／「変更する」。初期設定は狭い画面でも読めるよう、下の段に横いっぱいで置く */
+  .p-template-current {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    max-width: var(--panel-max-w);
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-section);
+  }
+
+  .p-template-current__thumb {
+    width: var(--demo-thumb-w);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 0 0 var(--border-w) var(--color-border);
+  }
+
+  .p-template-current__body {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .p-template-current__title {
     font-weight: var(--font-weight-medium);
   }
 
-  .p-template__defaults-list {
+  /* 折り返すときは「ナ／チュラル」と途中で切らず、名前ごと次の行に送る */
+  .p-template-current__name {
+    display: inline-block;
+  }
+
+  .p-template-current__note,
+  .p-template-current__defaults {
+    color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-template-current__defaults {
+    grid-column: 1 / -1;
     padding: 0;
     list-style: none;
+  }
+
+  /* まだテンプレートを選んでいないスマホ */
+  .p-preview-empty {
+    display: grid;
+    place-items: center;
+    margin: 0 var(--space-2);
+    border: var(--border-w-strong) dashed var(--color-text-sub);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    color: var(--color-text-sub);
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    text-align: center;
+  }
+
+  /* 編集の欄（テンプレートを選んだあと） */
+  .p-edit {
+    display: grid;
+    gap: var(--space-6);
   }
 
   /* ---------- S2 プレビューで部品を選ぶ ---------- */
@@ -324,18 +760,6 @@
   }
 
   /* ---------- S2 文字・色・ロゴを編集 ---------- */
-  .p-edit__title {
-    font: var(--font-weight-medium) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
-  }
-
-  .p-edit__head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--space-2);
-  }
-
   /* 全体の見た目：配色とアイコンの設定を横に並べる。入りきらなければ、アイコンの2つをまとめて次の行に送る */
   .p-look,
   .p-look__group {

@@ -144,101 +144,61 @@
           </ol>
         </nav>
 
-        <!-- S1 テンプレートを選ぶ -->
-        <section class="l-editor__card" id="screen-s1" data-screen="テンプレートを選ぶ" hidden aria-labelledby="s1-title">
-          <h2 class="l-editor__head" id="s1-title" tabindex="-1">STEP① リッチメニュー画像</h2>
-          <div class="l-editor__body">
-            <nav class="c-segment" aria-label="画像の用意のしかた">
-              <a class="c-segment__item" href="#s1" aria-current="page">エルメで作る</a>
-              <a class="c-segment__item" href="#e0">画像をアップロード</a>
-            </nav>
-            <div class="p-workspace">
-              <div class="p-workspace__preview">
-                <figure class="c-phone">
-                  <figcaption class="c-phone__label">プレビュー</figcaption>
-                  <div></div>
-                  <div class="c-phone__menu p-menu" data-preview-menu><div class="p-menu__grid"></div></div>
-                  <div class="c-phone__bar">◀ お問合せ ／ メニュー ▲</div>
-                </figure>
-              </div>
-              <div class="p-workspace__panel">
-                <section class="p-panel-section" aria-labelledby="s1-industry-title">
-                  <h3 class="p-panel-section__title" id="s1-industry-title">業種を選ぶ</h3>
-                  <div class="c-chip-group" role="group" aria-labelledby="s1-industry-title">
-                  <button type="button" class="c-chip" data-industry="salon" aria-pressed="true">美容室・サロン</button>
-                  <button type="button" class="c-chip" data-industry="restaurant" aria-pressed="false">飲食店</button>
-                  <button type="button" class="c-chip" data-industry="school" aria-pressed="false">スクール・教室</button>
-                  <button type="button" class="c-chip" data-industry="clinic" aria-pressed="false">整体・クリニック</button>
-                  <button type="button" class="c-chip" data-industry="other" aria-pressed="false">その他</button>
-                  </div>
-                  <p class="p-panel-section__note" data-sample-note hidden>このプロトタイプでは、美容室・サロンと飲食店のテンプレートを用意しています。ほかの業種は共通の中身で表示しています。</p>
-                </section>
-                <fieldset class="p-panel-section">
-                  <legend class="p-panel-section__title">テンプレートを選ぶ<span class="p-panel-section__note">あとから文字・色・アイコンを変えられます</span></legend>
-                  <p class="p-panel-section__note" data-carry-note hidden>店名・ロゴ・ボタンの文言などの編集は、テンプレートを替えても引き継ぎます。色は選んだテンプレートのものになります。</p>
-                  <div class="p-template__list">
-                  <label class="c-option-card">
-                    <input class="c-option-card__input" type="radio" name="template" value="natural" checked>
-                    <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
-                    <span class="p-menu p-template__thumb" data-thumb="natural" aria-hidden="true"><span class="p-menu__grid"></span></span>
-                    <span class="c-option-card__title">ナチュラル</span>
-                    <span class="c-option-card__note">看板＋ボタン3つ</span>
-                  </label>
-                  <label class="c-option-card">
-                    <input class="c-option-card__input" type="radio" name="template" value="basic">
-                    <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
-                    <span class="p-menu p-template__thumb" data-thumb="basic" aria-hidden="true"><span class="p-menu__grid"></span></span>
-                    <span class="c-option-card__title">ベーシック</span>
-                    <span class="c-option-card__note">ボタン6つ</span>
-                  </label>
-                  <label class="c-option-card">
-                    <input class="c-option-card__input" type="radio" name="template" value="reserve">
-                    <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
-                    <span class="p-menu p-template__thumb" data-thumb="reserve" aria-hidden="true"><span class="p-menu__grid"></span></span>
-                    <span class="c-option-card__title">予約重視</span>
-                    <span class="c-option-card__note">予約を大きく＋2つ</span>
-                  </label>
-                  </div>
-                </fieldset>
-                <div class="p-template__defaults">
-                  <p class="p-template__defaults-title">このテンプレートに入っている初期設定</p>
-                  <ul class="p-template__defaults-list" role="list">
-                    <li><span data-defaults="url"></span> → 予約ページを開く（STEP②でURLを入れるだけ）</li>
-                    <li><span data-defaults="suggest"></span> → おすすめのアクションをSTEP②で表示します（送る中身はご自身で選ぶので、まだないテンプレートに勝手につながることはありません）</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <footer class="l-editor__footer">
-            <div class="l-editor__actions">
-              <a class="c-button c-button--primary" href="#s2">このテンプレートで編集 ＞</a>
-            </div>
-          </footer>
-        </section>
-
-        <!-- S2 文字・色・ロゴを編集 -->
+        <!-- S2 テンプレートを選ぶ・文字・色・ロゴを編集。作り方は S1 のポップアップで選ぶので、切り替えは置かない（ログ #86） -->
         <section class="l-editor__card" id="screen-s2" data-screen="文字・色・ロゴを編集" hidden aria-labelledby="s2-title">
           <h2 class="l-editor__head" id="s2-title" tabindex="-1">STEP① リッチメニュー画像</h2>
           <div class="l-editor__body">
-            <nav class="c-segment" aria-label="画像の用意のしかた">
-              <a class="c-segment__item" aria-current="page">エルメで作る</a>
-              <a class="c-segment__item" href="#e0">画像をアップロード</a>
-            </nav>
             <div class="p-workspace">
               <div class="p-workspace__preview">
                 <figure class="c-phone">
                   <figcaption class="c-phone__label">プレビュー</figcaption>
                   <div></div>
                   <div class="c-phone__menu p-menu p-menu--editable" data-preview-menu><div class="p-menu__grid"></div></div>
+                  <p class="c-phone__menu p-preview-empty" data-preview-empty hidden>テンプレートを<br>選んでください</p>
                   <div class="c-phone__bar">◀ お問合せ ／ メニュー ▲</div>
                 </figure>
               </div>
               <div class="p-workspace__panel">
-                <div class="p-edit__head">
-                  <h3 class="p-edit__title">テンプレート「<span data-template-name></span>」を編集中</h3>
-                  <a href="#s1">テンプレートを選び直す</a>
+                <!-- 選んだテンプレート。「変更する」で下の一覧をまた開く（s2-template.js） -->
+                <div class="p-template-current" data-template-current hidden>
+                  <span class="p-menu p-template-current__thumb" aria-hidden="true" data-template-current-thumb><span class="p-menu__grid"></span></span>
+                  <div class="p-template-current__body">
+                    <h3 class="p-template-current__title" tabindex="-1">使っているテンプレート：<span class="p-template-current__name" data-template-name></span></h3>
+                    <p class="p-template-current__note" data-template-note></p>
+                  </div>
+                  <button type="button" class="c-button c-button--small" data-template-change>変更する</button>
+                  <ul class="p-template-current__defaults" role="list" aria-label="このテンプレートに入っている初期設定">
+                    <li><span data-defaults="url"></span> → 予約ページを開く（STEP②でURLを入れるだけ）</li>
+                    <li><span data-defaults="suggest"></span> → おすすめのアクションをSTEP②で表示</li>
+                  </ul>
                 </div>
+
+                <!-- テンプレートを選ぶ。選ぶ前と「変更する」のあとに出す -->
+                <div class="p-template" data-template-picker>
+                  <section class="p-panel-section" aria-labelledby="s2-industry-title">
+                    <h3 class="p-panel-section__title" id="s2-industry-title">業種を選ぶ</h3>
+                    <div class="c-chip-group" role="group" aria-labelledby="s2-industry-title">
+                      <button type="button" class="c-chip" data-industry="salon" aria-pressed="true">美容室・サロン</button>
+                      <button type="button" class="c-chip" data-industry="restaurant" aria-pressed="false">飲食店</button>
+                      <button type="button" class="c-chip" data-industry="school" aria-pressed="false">スクール・教室</button>
+                      <button type="button" class="c-chip" data-industry="clinic" aria-pressed="false">整体・クリニック</button>
+                      <button type="button" class="c-chip" data-industry="other" aria-pressed="false">その他</button>
+                    </div>
+                    <p class="p-panel-section__note" data-sample-note hidden>このプロトタイプでは、美容室・サロンと飲食店のテンプレートを用意しています。ほかの業種は共通の中身で表示しています。</p>
+                  </section>
+                  <section class="p-panel-section" aria-labelledby="s2-template-title">
+                    <h3 class="p-panel-section__title" id="s2-template-title">テンプレートを選ぶ<span class="p-panel-section__note">あとから文字・色・アイコンを変えられます</span></h3>
+                    <p class="p-panel-section__note" data-carry-note hidden>店名・ロゴ・ボタンの文言などの編集は、テンプレートを替えても引き継ぎます。色は選んだテンプレートのものになります。</p>
+                    <div class="p-template__list" id="s2-template-list" data-template-list></div>
+                    <div class="p-template__actions">
+                      <button type="button" class="c-button c-button--small p-template__more" aria-expanded="false" aria-controls="s2-template-list" data-template-more><span data-template-more-label>もっと見る（全12種類）</span><svg class="c-icon c-icon--sm p-template__more-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
+                      <button type="button" class="c-button c-button--small" data-template-cancel hidden>変更をやめる</button>
+                    </div>
+                  </section>
+                  <p class="p-template__wait" data-template-wait>テンプレートを選ぶと、ここで文字・色・アイコンを変えられます</p>
+                </div>
+
+                <div class="p-edit" data-edit-body>
 
                 <!-- 全体に効くものを1か所に集める。線／塗りと線の太さも、すべてのアイコンにそろえて当たる（ログ #69） -->
                 <section class="p-panel-section" aria-labelledby="s2-palette-title">
@@ -407,13 +367,14 @@
                     </div>
                   </div>
                 </section>
+                </div>
               </div>
             </div>
           </div>
           <footer class="l-editor__footer">
             <div class="l-editor__actions">
               <button type="button" class="c-button" data-save-draft>下書き保存</button>
-              <a class="c-button c-button--primary" href="#s4">次へ ＞</a>
+              <a class="c-button c-button--primary" href="#s4" data-s2-next>次へ ＞</a>
             </div>
           </footer>
         </section>
@@ -579,10 +540,6 @@
         <section class="l-editor__card" id="screen-e0" data-screen="画像をアップロード" hidden aria-labelledby="e0-title">
           <h2 class="l-editor__head" id="e0-title" tabindex="-1">STEP① リッチメニュー画像</h2>
           <div class="l-editor__body">
-            <nav class="c-segment" aria-label="画像の用意のしかた">
-              <a class="c-segment__item" href="#s1">エルメで作る</a>
-              <a class="c-segment__item" href="#e0" aria-current="page">画像をアップロード</a>
-            </nav>
             <div class="p-workspace">
               <div class="p-workspace__preview">
                 <figure class="c-phone">
@@ -604,7 +561,7 @@
                     <p data-upload-error-text></p>
                     <div class="p-upload__error-actions">
                       <label class="c-button c-button--small c-button--primary c-file-button">別の画像を選ぶ<input class="c-file-button__input" type="file" accept="image/png,image/jpeg" data-upload-input></label>
-                      <a class="c-button c-button--small" href="#s1">テンプレートから作る</a>
+                      <a class="c-button c-button--small" href="#s2">テンプレートから作る</a>
                     </div>
                   </div>
                 </div>
@@ -614,7 +571,7 @@
                   <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-check"></use></svg>
                   <div>
                     <p class="c-notice__title" data-upload-ok-title></p>
-                    <p class="c-notice__text">このプロトタイプでは、アップロードした画像で先に進む流れは用意していません。続きは<a href="#s1">テンプレートで作る流れ</a>で確かめられます。</p>
+                    <p class="c-notice__text">このプロトタイプでは、アップロードした画像で先に進む流れは用意していません。続きは<a href="#s2">テンプレートで作る流れ</a>で確かめられます。</p>
                   </div>
                 </div>
 
@@ -635,7 +592,7 @@
                     <figure class="p-upload__size"><span class="p-upload__size-box" data-size="small"></span><figcaption>小：横 2,500px × 縦 843px</figcaption></figure>
                   </div>
                   <p>画像がまだなければ、業種別のテンプレートからこの画面の中で作れます。サイズは自動で合います。</p>
-                  <a class="c-button c-button--small p-upload__hint-action" href="#s1">エルメで作る（テンプレートを選ぶ）</a>
+                  <a class="c-button c-button--small p-upload__hint-action" href="#s2">エルメで作る（テンプレートを選ぶ）</a>
                 </section>
               </div>
             </div>
@@ -727,6 +684,93 @@
 
 <!-- ===== モーダル。Esc で閉じ、開いている間は背面を操作できない（<dialog> の showModal() の標準の動き） ===== -->
 <!-- S3 アイコンを選ぶ（S2 の上に開く） -->
+<!-- S1 新規作成。一覧の上に開き、作り方を選ぶだけにする。テンプレートは S2 で選ぶ（ログ #83・#84）。
+     絵はカードにマウスを乗せる（キーボードでボタンに移る）と約3秒動く。動きを減らす設定では、最後の絵のまま -->
+<dialog class="c-modal c-modal--large" id="screen-s1" data-screen="リッチメニュー 新規作成" aria-labelledby="s1-title">
+  <div class="c-modal__header">
+    <h2 class="c-modal__title" id="s1-title">リッチメニュー 新規作成</h2>
+    <form method="dialog"><button class="c-modal__close" aria-label="閉じる"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg></button></form>
+  </div>
+  <div class="c-modal__body p-new">
+    <div class="p-new__fields">
+      <div class="c-field">
+        <div class="c-field__label-row">
+          <label for="new-name">管理名</label>
+          <span class="c-field__count" aria-hidden="true"><span data-new-name-count></span> / 50</span>
+        </div>
+        <input class="c-input" id="new-name" type="text" placeholder="例：メインメニュー" maxlength="50" data-new-name>
+      </div>
+      <div class="c-field">
+        <div class="c-field__label-row">
+          <label for="new-folder">フォルダ</label>
+        </div>
+        <select class="c-input" id="new-folder" data-new-folder></select>
+      </div>
+    </div>
+    <div class="p-new__top">
+      <label class="p-new__top-label"><input type="checkbox" class="p-new__checkbox" data-new-top checked>フォルダ内の一番上に追加する</label>
+      <span class="p-new__top-note">※ 未選択の場合、フォルダの一番下に追加されます</span>
+    </div>
+
+    <h3 class="p-new__heading">画像の作り方を選ぶ</h3>
+    <div class="p-new__cards">
+      <section class="p-new-card" aria-labelledby="s1-elme-title" data-demo="elme">
+        <div class="p-new-card__illust" aria-hidden="true">
+          <span class="p-new-card__picks">
+            <span class="p-menu" data-new-thumb="natural" data-picked><span class="p-menu__grid"></span></span>
+            <span class="p-menu" data-new-thumb="basic"><span class="p-menu__grid"></span></span>
+            <span class="p-menu" data-new-thumb="reserve"><span class="p-menu__grid"></span></span>
+          </span>
+          <svg class="c-icon c-icon--sm p-new-card__arrow" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg>
+          <span class="p-new-card__phone">
+            <span class="p-new-card__screen">
+              <span class="p-menu" data-new-thumb="natural" data-demo-part="before"><span class="p-menu__grid"></span></span>
+              <span class="p-menu" data-new-thumb="natural" data-palette="mint-green" data-demo-part="after"><span class="p-menu__grid"></span></span>
+            </span>
+            <span class="p-new-card__bar">メニュー ▲</span>
+          </span>
+          <span class="p-new-card__badge"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg>タップエリアも設定済み</span>
+        </div>
+        <div class="p-new-card__text">
+          <h4 class="p-new-card__title" id="s1-elme-title">エルメで作る</h4>
+          <p>業種に合うテンプレートを選んで、文字・色・アイコンを変えるだけです。</p>
+        </div>
+        <ul class="p-new-card__points" role="list">
+          <li><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg>画像を作るアプリは要りません</li>
+          <li><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg>タップエリアは自動で設定されます</li>
+        </ul>
+        <a class="c-button c-button--primary p-new-card__action" href="#s2">テンプレートを選ぶ ＞</a>
+      </section>
+
+      <section class="p-new-card" aria-labelledby="s1-upload-title" data-demo="upload">
+        <div class="p-new-card__illust" aria-hidden="true">
+          <span class="p-new-card__file">
+            <span class="p-menu" data-new-thumb="basic"><span class="p-menu__grid"></span></span>
+            <span class="p-new-card__file-name"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#image"></use></svg>menu.png</span>
+          </span>
+          <svg class="c-icon c-icon--sm p-new-card__arrow" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg>
+          <span class="p-new-card__phone">
+            <span class="p-new-card__screen">
+              <span class="p-new-card__slot"></span>
+              <span class="p-menu" data-new-thumb="basic" data-demo-part="image"><span class="p-menu__grid"></span></span>
+            </span>
+            <span class="p-new-card__bar">メニュー ▲</span>
+          </span>
+        </div>
+        <div class="p-new-card__text">
+          <h4 class="p-new-card__title" id="s1-upload-title">画像をアップロード</h4>
+          <p>Canvaなどで作った画像を、そのまま使います。</p>
+        </div>
+        <ul class="p-new-card__points" role="list">
+          <li><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg>2500×1686px または 2500×843px の画像</li>
+          <li><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg>タップエリアは、このあと自分で設定します</li>
+        </ul>
+        <a class="c-button p-new-card__action" href="#e0">画像をアップロードする ＞</a>
+      </section>
+    </div>
+  </div>
+</dialog>
+
 <dialog class="c-modal c-modal--large" id="screen-s3" data-screen="アイコンを選ぶ" aria-labelledby="s3-title">
   <div class="c-modal__header">
     <h2 class="c-modal__title" id="s3-title">アイコンを選ぶ：<span data-icon-target></span></h2>
@@ -955,6 +999,16 @@
     <span class="p-set-actions__name" data-name></span>
     <span class="p-set-actions__text"><span data-title></span><small class="p-set-actions__detail" data-detail></small></span>
   </li>
+</template>
+
+<!-- S2 のテンプレートのカード。押すとすぐ選んだことになるので、ラジオボタンではなくボタンにする（矢印キーで次々に選ばれないように） -->
+<template id="tpl-template-card">
+  <button type="button" class="c-option-card" aria-pressed="false">
+    <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+    <span class="p-menu p-template__thumb" aria-hidden="true"><span class="p-menu__grid"></span></span>
+    <span class="c-option-card__title"></span>
+    <span class="c-option-card__note"></span>
+  </button>
 </template>
 
 <template id="tpl-part-chip">
