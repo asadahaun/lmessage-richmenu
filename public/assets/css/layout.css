@@ -198,7 +198,7 @@
   .l-sidebar__nav {
     position: relative; /* 折りたたみ時に隠した文字（position: absolute）を、このスクロールの中に収める。外に出るとページの高さが伸びる */
     overflow-y: auto;
-    padding-block: var(--space-2) calc(var(--tap-min) + var(--space-6)); /* 一番下までスクロールしたとき、最後の項目が開閉ボタンに隠れないように */
+    padding-block: var(--space-2) calc(var(--control-h-sm) + var(--space-6)); /* 一番下までスクロールしたとき、最後の項目が開閉ボタンに隠れないように */
   }
 
   .l-sidebar__heading {
@@ -277,11 +277,11 @@
   /* 開閉ボタン。今の管理画面と同じく、サイドメニューの右の境目に半分はみ出す丸いボタンにする（ログ #97） */
   .l-sidebar__toggle {
     position: absolute;
-    inset: auto calc(var(--tap-min) / -2) var(--space-6) auto;
+    inset: auto calc(var(--control-h-sm) / -2) var(--space-6) auto;
     display: grid;
     place-items: center;
-    width: var(--tap-min);
-    height: var(--tap-min);
+    width: var(--control-h-sm); /* 小ボタンと同じ32。周りは空いているので、押せる範囲は足りる（docs/05 の5章） */
+    height: var(--control-h-sm);
     border: var(--border-w) solid var(--color-border);
     border-radius: var(--radius-pill);
     background: var(--color-white);
