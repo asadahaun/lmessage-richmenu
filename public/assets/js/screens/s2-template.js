@@ -1,6 +1,6 @@
 // S2 のテンプレートを選ぶ部分（docs/04、ログ #83）。
 // 選ぶとすぐ左のプレビューに映り、一覧をたたんで「使っているテンプレート」の1行と編集の欄を出す。
-// 「変更する」で一覧をまた開き、「変更をやめる」で替えずに戻れる。編集の欄そのものは s2-edit.js が描く
+// 「変更する」で一覧をまた開く。今のテンプレートのカードを押せば、替えずに編集へ戻る（ログ #96）。編集の欄そのものは s2-edit.js が描く
 import { renderMenu } from '../preview.js';
 import { chooseTemplate, getState, setState, subscribe } from '../state.js';
 import { buildChoice, HAS_OWN_CONTENT, isChoiceOf, LAYOUT_NAMES, LAYOUT_NOTES, TEMPLATE_CHOICES } from '../templates.js';
@@ -19,7 +19,6 @@ export function initTemplatePicker() {
   const more = screen.querySelector('[data-template-more]');
   const moreLabel = screen.querySelector('[data-template-more-label]');
   const change = screen.querySelector('[data-template-change]');
-  const cancel = screen.querySelector('[data-template-cancel]');
   const chips = screen.querySelectorAll('[data-industry]');
   const preview = screen.querySelector('[data-preview-menu]');
   const previewEmpty = screen.querySelector('[data-preview-empty]');
@@ -43,6 +42,13 @@ export function initTemplatePicker() {
 
   // ---------- 操作 ----------
   function pick(choice) {
+    // 今のテンプレートをもう一度押したときは、選び直さずに編集へ戻る。選び直すと配色がテンプレートのものに戻ってしまうため
+    const { menu, industry } = getState();
+    if (menu && menu.source.industry === industry && isChoiceOf(menu, choice)) {
+      closeChanging();
+      currentTitle.focus();
+      return;
+    }
     view.isChanging = false;
     view.isExpanded = false;
     chooseTemplate(choice);
@@ -74,11 +80,6 @@ export function initTemplatePicker() {
     (cards[selected] ?? cards[0]).focus();
   });
 
-  cancel.addEventListener('click', () => {
-    closeChanging();
-    change.focus();
-  });
-
   // 一覧を開いたまま別の画面に移ったら、戻ったときはたたんだ状態から始める
   window.addEventListener('routechange', (event) => {
     if (STAY_ROUTES.has(event.detail.id) || !view.isChanging) return;
@@ -93,8 +94,6 @@ export function initTemplatePicker() {
     picker.hidden = !isPicking;
     current.hidden = isPicking;
     editBody.hidden = isPicking;
-    cancel.hidden = !menu;
-    screen.querySelector('[data-carry-note]').hidden = !menu;
     screen.querySelector('[data-template-wait]').hidden = Boolean(menu);
 
     // まだ選んでいないときは、プレビューに案内を出し、先に進めないようにする

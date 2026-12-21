@@ -670,6 +670,12 @@
     gap: var(--space-6);
   }
 
+  /* 「テンプレートを選ぶ」の見出しの下の、業種の小さな見出しとチップ */
+  .p-template__industry {
+    display: grid;
+    gap: var(--space-1);
+  }
+
   .p-template__list {
     display: grid;
     /* 3列にそろえる。「もっと見る」で12種類に増えても、最初の3つの大きさは変わらない。最大幅までは伸び、それより広い画面では大きくしない */
