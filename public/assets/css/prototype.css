@@ -337,6 +337,18 @@
   }
 
   /* ---------- S1 カードの絵。止まっているときは最後の絵（できあがり）を見せる ---------- */
+  /* ボタンの文字は真ん中、矢印は右端から決まった距離に置く。文字の長さで矢印の位置が変わらないようにする。
+     文字が矢印に重ならないよう、左右の余白に矢印の分を足す */
+  .p-new-card__action {
+    position: relative;
+    padding-inline: calc(var(--space-4) + var(--icon-sm) + var(--space-2));
+  }
+
+  .p-new-card__action-icon {
+    position: absolute;
+    inset-inline-end: var(--space-4);
+  }
+
   .p-new-card__illust {
     position: relative;
     display: flex;
@@ -455,35 +467,36 @@
     outline-offset: calc(var(--border-w-strong) * -1);
   }
 
-  /* ---------- S1 カードの絵の動き（約3秒）。マウスを乗せるか、キーボードでボタンに移ると最初から動く。
+  /* ---------- S1 カードの絵の動き。開いているあいだ、約4.5秒で繰り返す（ログ #92）。
+     最初の約3秒で流れを見せ、終わりの絵を約1.3秒止めて見せ、最後に薄くして初めに戻す。
      動きを減らす設定では --dur-demo が 0 になり、最後の絵のまま（tokens.css） ---------- */
-  .p-new-card:is(:hover, :focus-within) {
+  .p-new-card {
     & [data-picked] {
-      animation: p-demo-pick var(--dur-demo) var(--ease) backwards;
+      animation: p-demo-pick var(--dur-demo) var(--ease) infinite;
     }
 
     & [data-demo-part="after"] {
-      animation: p-demo-show var(--dur-demo) var(--ease) backwards;
+      animation: p-demo-show var(--dur-demo) var(--ease) infinite;
     }
 
     & [data-demo-part="after"] .p-menu__area {
-      animation: p-demo-auto var(--dur-demo) var(--ease) backwards;
+      animation: p-demo-auto var(--dur-demo) var(--ease) infinite;
     }
 
     & .p-new-card__badge {
-      animation: p-demo-badge var(--dur-demo) var(--ease) backwards;
+      animation: p-demo-badge var(--dur-demo) var(--ease) infinite;
     }
 
     & .p-new-card__file {
-      animation: p-demo-grab var(--dur-demo) var(--ease) backwards;
+      animation: p-demo-grab var(--dur-demo) var(--ease) infinite;
     }
 
     & [data-demo-part="image"] {
-      animation: p-demo-drop var(--dur-demo) var(--ease) backwards;
+      animation: p-demo-drop var(--dur-demo) var(--ease) infinite;
     }
 
     & [data-demo-part="image"] .p-menu__area:nth-child(-n + 3) {
-      animation: p-demo-draw var(--dur-demo) var(--ease) backwards;
+      animation: p-demo-draw var(--dur-demo) var(--ease) infinite;
     }
 
     & [data-demo-part="image"] .p-menu__area:nth-child(2) {
@@ -498,22 +511,31 @@
   /* ① 0〜1秒：テンプレートを1つ選ぶ／画像をつかむ */
   @keyframes p-demo-pick {
     0%,
-    10% {
+    7% {
+      outline-color: transparent;
+    }
+
+    15%,
+    92% {
+      outline-color: var(--color-main);
+    }
+
+    100% {
       outline-color: transparent;
     }
   }
 
   @keyframes p-demo-grab {
     0%,
-    10% {
+    7% {
       scale: 1;
     }
 
-    25% {
+    17% {
       scale: 1.06;
     }
 
-    40% {
+    27% {
       scale: 1;
     }
   }
@@ -521,82 +543,102 @@
   /* ② 1〜2秒：スマホの色が変わる／画像がスマホに入る */
   @keyframes p-demo-show {
     0%,
-    35% {
+    23%,
+    100% {
       opacity: 0;
     }
 
-    55% {
+    37%,
+    92% {
       opacity: 1;
     }
   }
 
   @keyframes p-demo-drop {
     0%,
-    35% {
+    23% {
       opacity: 0;
       translate: 0 calc(var(--space-3) * -1);
     }
 
-    55% {
+    37%,
+    92% {
       opacity: 1;
       translate: 0 0;
+    }
+
+    100% {
+      opacity: 0;
     }
   }
 
   /* ③ 2〜3秒：タップエリアの枠が付く／自分で1つずつ囲む */
   @keyframes p-demo-auto {
     0%,
-    65% {
+    43%,
+    100% {
       outline-color: transparent;
     }
 
-    80% {
+    53%,
+    92% {
       outline-color: var(--color-main);
     }
   }
 
   @keyframes p-demo-badge {
     0%,
-    75% {
+    50% {
       opacity: 0;
       translate: 0 var(--space-1);
     }
 
-    90% {
+    60%,
+    92% {
       opacity: 1;
       translate: 0 0;
+    }
+
+    100% {
+      opacity: 0;
     }
   }
 
   @keyframes p-demo-draw {
     0%,
-    62% {
+    41%,
+    100% {
       outline-color: transparent;
     }
 
-    70% {
+    47%,
+    92% {
       outline-color: var(--color-error);
     }
   }
 
   @keyframes p-demo-draw-2 {
     0%,
-    74% {
+    49%,
+    100% {
       outline-color: transparent;
     }
 
-    82% {
+    55%,
+    92% {
       outline-color: var(--color-error);
     }
   }
 
   @keyframes p-demo-draw-3 {
     0%,
-    86% {
+    57%,
+    100% {
       outline-color: transparent;
     }
 
-    94% {
+    63%,
+    92% {
       outline-color: var(--color-error);
     }
   }

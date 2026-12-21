@@ -157,7 +157,7 @@
   --dur-fast: 120ms;
   --dur-base: 200ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
-  --dur-demo: 3s;        /* 新規作成のカードの絵の動き（S1） */
+  --dur-demo: 4.5s;      /* 新規作成のカードの絵の動き。1回り（S1） */
   --load-notice-wait: 3s; /* 画面を読み込めないときのお知らせを出すまでの時間（ログ #72） */
 }
 
