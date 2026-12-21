@@ -99,7 +99,7 @@
   --space-10: 40px;
 
   /* ---------- Radius / Shadow / Size（課題指定外） ---------- */
-  --radius-sm: 4px;   /* 入力欄、チップ、タイル */
+  --radius-sm: 4px;   /* 入力欄、タイル */
   --radius-md: 6px;   /* ボタン、通知、カード内の枠 */
   --radius-lg: 8px;   /* カード */
   --radius-xl: 10px;  /* モーダル */

@@ -159,7 +159,7 @@
     min-height: var(--control-h-sm);
     padding: 0 var(--space-3);
     border: var(--border-w) solid var(--color-border);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-pill); /* 丸くして、押せるボタンだと分かるようにする（ログ #94） */
     background: var(--color-white);
     white-space: nowrap;
 
@@ -167,12 +167,18 @@
       background: var(--color-bg-hover);
     }
 
-    /* 色に加えて太さでも選択中を示す */
+    /* 選択中は緑の塗りに白い文字。塗りと白い字の差で、色が分からなくても選択中が分かる。
+       白文字×main は 2.44:1 なので、主ボタンと同じく文字を W6 にする（docs/05 の2章） */
     &[aria-pressed="true"] {
       border-color: var(--color-main);
-      background: var(--color-main-weak);
-      color: var(--color-main-strong);
-      font-weight: var(--font-weight-medium);
+      background: var(--color-main);
+      color: var(--color-white);
+      font-weight: var(--font-weight-semibold);
+
+      &:hover {
+        border-color: var(--color-main-strong);
+        background: var(--color-main-strong);
+      }
     }
   }
 
