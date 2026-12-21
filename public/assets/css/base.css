@@ -9,6 +9,12 @@
     box-sizing: border-box;
   }
 
+  /* スクロールバーは細く、つまみは薄い灰色、通り道は見せない。今の管理画面に合わせ、どこのスクロールもそろえる（ログ #97） */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
   html {
     scroll-padding-top: var(--topbar-h); /* ページ内リンクで見出しが上部バーの下に隠れないように */
   }

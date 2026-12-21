@@ -19,8 +19,10 @@
 
   <!-- ===== 上部バー ===== -->
   <header class="l-topbar">
-    <button type="button" class="l-topbar__account" aria-label="アカウントを切り替える（現在：Hair Salon 7:00）">
-      <span>Hair Salon 7:00</span><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg>
+    <!-- 今の管理画面と同じく、アカウントのロゴの丸・名前・▼。人の欄も同じ形（ログ #97） -->
+    <button type="button" class="l-topbar__select l-topbar__account" aria-label="アカウントを切り替える（現在：Hair Salon 7:00）">
+      <span class="l-topbar__avatar l-topbar__avatar--shop" aria-hidden="true"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#scissors"></use></svg></span>
+      <span class="l-topbar__name">Hair Salon 7:00</span><svg class="c-icon c-icon--sm l-topbar__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#triangle"></use></svg>
     </button>
     <button type="button" class="l-topbar__qr" aria-label="友だち追加のQRコード" title="このプロトタイプでは用意していません"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#qr-code"></use></svg></button>
     <div class="l-topbar__actions">
@@ -28,6 +30,11 @@
       <button type="button" class="l-topbar__action"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#message-circle"></use></svg>配信数</button>
       <button type="button" class="l-topbar__action"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-question-mark"></use></svg>サポート</button>
       <button type="button" class="l-topbar__action"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#bell"></use></svg>お知らせ</button>
+      <!-- 名前は見本（実在の人名を入れない） -->
+      <button type="button" class="l-topbar__select l-topbar__user" aria-label="アカウントのメニュー（山田 花子）">
+        <span class="l-topbar__avatar l-topbar__avatar--person" aria-hidden="true"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#user-round"></use></svg></span>
+        <span class="l-topbar__name">山田 花子</span><svg class="c-icon c-icon--sm l-topbar__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#triangle"></use></svg>
+      </button>
     </div>
   </header>
 

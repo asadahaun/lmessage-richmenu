@@ -4,6 +4,7 @@
 
 - 出典：https://github.com/lucide-icons/lucide （タグ `1.91.0`、2026-12-14 取得）
 - 一覧画面（S7）用の13個（`arrow-down-up`、`ban`、`chevron-up`、`chevrons-up-down`、`circle-chevron-left`、`circle-chevron-right`、`circle-plus`、`copy`、`folder`、`folder-plus`、`list`、`smartphone`、`trash-2`）は、同じ Lucide の `1.24.0` から取った（2026-12-16）
+- 上部バーの▼に使う `triangle` は、`1.91.0` から取った（2026-12-22）。塗りつぶして使うので、ほかと違い `fill="none"` を外し、CSS で下向きに回している
 - ライセンス：ISC。Feather 由来の一部のアイコン（check、chevron-*、database、info、search、upload、x など）は MIT。どちらも商用利用でき、著作権表示と許諾表示を残せばよい（全文は下）
 - 使い方：`sprite.svg` に必要な分だけをまとめ、`<svg><use href="…/sprite.svg#bell"></use></svg>` で呼び出す。線の太さはファイルから外し、CSS（`stroke-width`）で決めている。UIは 1.75（docs/05 の7章）、メニュー画像は細・標準・太の3段階
 - 収録しているアイコン：
@@ -75,6 +76,7 @@
   - `tag`
   - `ticket`
   - `trash-2`
+  - `triangle`
   - `triangle-exclamation-point`
   - `upload`
   - `user-round`
