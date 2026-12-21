@@ -685,10 +685,6 @@
     max-width: var(--panel-max-w);
   }
 
-  .p-template__thumb {
-    border-radius: var(--radius-sm);
-  }
-
   .p-template__actions {
     display: flex;
     justify-content: center;
@@ -712,51 +708,6 @@
     border-radius: var(--radius-lg);
     color: var(--color-text-sub);
     text-align: center;
-  }
-
-  /* 選んだあとの1行：小さな絵／名前／「変更する」。初期設定は狭い画面でも読めるよう、下の段に横いっぱいで置く */
-  .p-template-current {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--space-2) var(--space-4);
-    max-width: var(--panel-max-w);
-    padding: var(--space-3) var(--space-4);
-    border: var(--border-w) solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background: var(--color-bg-section);
-  }
-
-  .p-template-current__thumb {
-    width: var(--demo-thumb-w);
-    border-radius: var(--radius-sm);
-    box-shadow: 0 0 0 var(--border-w) var(--color-border);
-  }
-
-  .p-template-current__body {
-    display: grid;
-    gap: var(--space-1);
-  }
-
-  .p-template-current__title {
-    font-weight: var(--font-weight-medium);
-  }
-
-  /* 折り返すときは「ナ／チュラル」と途中で切らず、名前ごと次の行に送る */
-  .p-template-current__name {
-    display: inline-block;
-  }
-
-  .p-template-current__note,
-  .p-template-current__defaults {
-    color: var(--color-text-sub);
-    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
-  }
-
-  .p-template-current__defaults {
-    grid-column: 1 / -1;
-    padding: 0;
-    list-style: none;
   }
 
   /* まだテンプレートを選んでいないスマホ */

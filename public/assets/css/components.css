@@ -286,6 +286,21 @@
     }
   }
 
+  /* 絵をカードの幅いっぱいに出し、名前と説明の所だけ余白を残す（S2 のテンプレート。ログ #98）。
+     絵の上の角は、カードの角丸で切る */
+  .c-option-card--media {
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .c-option-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3);
+  }
+
   .c-option-card__input {
     position: absolute;
     opacity: 0; /* 見た目はカード全体で示す。キーボードと読み上げのためにラジオボタン自体は残す */

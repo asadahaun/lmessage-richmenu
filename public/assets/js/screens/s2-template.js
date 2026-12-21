@@ -1,6 +1,7 @@
 // S2 のテンプレートを選ぶ部分（docs/04、ログ #83）。
-// 選ぶとすぐ左のプレビューに映り、一覧をたたんで「使っているテンプレート」の1行と編集の欄を出す。
-// 「変更する」で一覧をまた開く。今のテンプレートのカードを押せば、替えずに編集へ戻る（ログ #96）。編集の欄そのものは s2-edit.js が描く
+// 選ぶとすぐ左のプレビューに映り、一覧をたたんで編集の欄を出す。
+// 編集中にフッターの「戻る」を押すと一覧をまた開き、一覧で押すと新規作成のポップアップ（#s1）に戻る（ログ #98）。
+// 今のテンプレートのカードを押せば、替えずに編集へ戻る（ログ #96）。編集の欄そのものは s2-edit.js が描く
 import { renderMenu } from '../preview.js';
 import { chooseTemplate, getState, setState, subscribe } from '../state.js';
 import { buildChoice, HAS_OWN_CONTENT, isChoiceOf, LAYOUT_NAMES, LAYOUT_NOTES, TEMPLATE_CHOICES } from '../templates.js';
@@ -11,14 +12,12 @@ const STAY_ROUTES = new Set(['s2', 's3']); // アイコンを選ぶモーダル�
 export function initTemplatePicker() {
   const screen = document.getElementById('screen-s2');
   const picker = screen.querySelector('[data-template-picker]');
-  const current = screen.querySelector('[data-template-current]');
-  const currentTitle = current.querySelector('h3');
-  const currentThumb = screen.querySelector('[data-template-current-thumb]');
+  const editTitle = screen.querySelector('#s2-palette-title'); // 選んだあとにフォーカスを移す、編集の欄の最初の見出し
   const editBody = screen.querySelector('[data-edit-body]');
   const list = screen.querySelector('[data-template-list]');
   const more = screen.querySelector('[data-template-more]');
   const moreLabel = screen.querySelector('[data-template-more-label]');
-  const change = screen.querySelector('[data-template-change]');
+  const back = screen.querySelector('[data-s2-back]');
   const chips = screen.querySelectorAll('[data-industry]');
   const preview = screen.querySelector('[data-preview-menu]');
   const previewEmpty = screen.querySelector('[data-preview-empty]');
@@ -46,13 +45,13 @@ export function initTemplatePicker() {
     const { menu, industry } = getState();
     if (menu && menu.source.industry === industry && isChoiceOf(menu, choice)) {
       closeChanging();
-      currentTitle.focus();
+      editTitle.focus();
       return;
     }
     view.isChanging = false;
     view.isExpanded = false;
     chooseTemplate(choice);
-    currentTitle.focus(); // 押したカードは一覧ごとたたまれて消えるので、選んだテンプレートの見出しに移す
+    editTitle.focus(); // 押したカードは一覧ごとたたまれて消えるので、編集の欄の見出しに移す
   }
 
   function closeChanging() {
@@ -71,9 +70,14 @@ export function initTemplatePicker() {
     render(getState());
   });
 
-  change.addEventListener('click', () => {
-    view.isChanging = true;
+  // フッターの「戻る」：編集中ならテンプレートの一覧を開き直す。一覧を出しているときは、作り方を選ぶポップアップに戻る
+  back.addEventListener('click', () => {
     const { menu } = getState();
+    if (!menu || view.isChanging) {
+      location.hash = '#s1';
+      return;
+    }
+    view.isChanging = true;
     const selected = TEMPLATE_CHOICES.findIndex((choice) => isChoiceOf(menu, choice));
     view.isExpanded = selected >= FIRST_COUNT; // 選んでいるカードが隠れないように
     render(getState());
@@ -92,7 +96,6 @@ export function initTemplatePicker() {
   function render({ menu, industry }) {
     const isPicking = !menu || view.isChanging;
     picker.hidden = !isPicking;
-    current.hidden = isPicking;
     editBody.hidden = isPicking;
     screen.querySelector('[data-template-wait]').hidden = Boolean(menu);
 
@@ -124,15 +127,6 @@ export function initTemplatePicker() {
     });
     more.setAttribute('aria-expanded', String(view.isExpanded));
     moreLabel.textContent = view.isExpanded ? '閉じる' : `もっと見る（全${TEMPLATE_CHOICES.length}種類）`;
-
-    if (!menu) return;
-    renderMenu(currentThumb, menu);
-    screen.querySelector('[data-template-name]').textContent = LAYOUT_NAMES[menu.layout];
-    screen.querySelector('[data-template-note]').textContent = LAYOUT_NOTES[menu.layout];
-    // このテンプレートに入っている初期設定（送信先のテンプレートは決めない。ログ #13）
-    const nameOf = (area) => (area.kind === 'head' ? '看板' : area.label);
-    screen.querySelector('[data-defaults="url"]').textContent = menu.areas.filter((area) => area.initial === 'url').map(nameOf).join('・');
-    screen.querySelector('[data-defaults="suggest"]').textContent = menu.areas.filter((area) => area.initial === 'suggest').map(nameOf).join('・');
   }
 
   subscribe(render);

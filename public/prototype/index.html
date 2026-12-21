@@ -166,24 +166,10 @@
                 </figure>
               </div>
               <div class="p-workspace__panel">
-                <!-- 選んだテンプレート。「変更する」で下の一覧をまた開く（s2-template.js） -->
-                <div class="p-template-current" data-template-current hidden>
-                  <span class="p-menu p-template-current__thumb" aria-hidden="true" data-template-current-thumb><span class="p-menu__grid"></span></span>
-                  <div class="p-template-current__body">
-                    <h3 class="p-template-current__title" tabindex="-1">使っているテンプレート：<span class="p-template-current__name" data-template-name></span></h3>
-                    <p class="p-template-current__note" data-template-note></p>
-                  </div>
-                  <button type="button" class="c-button c-button--small" data-template-change>変更する</button>
-                  <ul class="p-template-current__defaults" role="list" aria-label="このテンプレートに入っている初期設定">
-                    <li><span data-defaults="url"></span> → 予約ページを開く（STEP②でURLを入れるだけ）</li>
-                    <li><span data-defaults="suggest"></span> → おすすめのアクションをSTEP②で表示</li>
-                  </ul>
-                </div>
-
-                <!-- テンプレートを選ぶ。選ぶ前と「変更する」のあとに出す -->
+                <!-- テンプレートを選ぶ。選ぶ前と、編集中にフッターの「戻る」を押したときに出す（ログ #98） -->
                 <div class="p-template" data-template-picker>
                   <section class="p-panel-section" aria-labelledby="s2-template-title">
-                    <h3 class="p-panel-section__title" id="s2-template-title">テンプレートを選ぶ<span class="p-panel-section__note">あとから文字・色・アイコンを変えられます</span></h3>
+                    <h3 class="p-panel-section__title" id="s2-template-title">テンプレートを選ぶ</h3>
                     <!-- 業種はテンプレートを絞り込むためのものなので、見出しの下に小さく置く（ログ #96） -->
                     <div class="p-template__industry">
                       <p class="p-part-panel__label" id="s2-industry-title">業種</p>
@@ -208,7 +194,7 @@
 
                 <!-- 全体に効くものを1か所に集める。線／塗りと線の太さも、すべてのアイコンにそろえて当たる（ログ #69） -->
                 <section class="p-panel-section" aria-labelledby="s2-palette-title">
-                  <h3 class="p-panel-section__title" id="s2-palette-title">全体の見た目<span class="p-panel-section__note">すべての部分の色とアイコンをまとめて変えます</span></h3>
+                  <h3 class="p-panel-section__title" id="s2-palette-title" tabindex="-1">全体の見た目<span class="p-panel-section__note">すべての部分の色とアイコンをまとめて変えます</span></h3>
                   <div class="p-look">
                     <div class="p-part-panel__row">
                       <p class="p-part-panel__label" id="s2-palette">配色</p>
@@ -380,6 +366,7 @@
           <footer class="l-editor__footer">
             <div class="l-editor__actions">
               <button type="button" class="c-button" data-save-draft>下書き保存</button>
+              <button type="button" class="c-button" data-s2-back><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-left"></use></svg>戻る</button>
               <a class="c-button c-button--primary" href="#s4" data-s2-next>次へ<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></a>
             </div>
           </footer>
@@ -472,8 +459,8 @@
           </div>
           <footer class="l-editor__footer">
             <div class="l-editor__actions">
-              <a class="c-button" href="#s2"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-left"></use></svg>戻る</a>
               <button type="button" class="c-button" data-save-draft>下書き保存</button>
+              <a class="c-button" href="#s2"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-left"></use></svg>戻る</a>
               <a class="c-button c-button--primary" href="#s5">次へ<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></a>
             </div>
           </footer>
@@ -534,8 +521,8 @@
           <footer class="l-editor__footer">
             <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">表示するとすぐ</span></p>
             <div class="l-editor__actions">
-              <a class="c-button" href="#s4"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-left"></use></svg>戻る</a>
               <button type="button" class="c-button" data-save-draft>下書き保存</button>
+              <a class="c-button" href="#s4"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-left"></use></svg>戻る</a>
               <a class="c-button c-button--primary" href="#s6" data-publish>保存して友だちに表示する</a>
             </div>
           </footer>
@@ -1009,11 +996,13 @@
 
 <!-- S2 のテンプレートのカード。押すとすぐ選んだことになるので、ラジオボタンではなくボタンにする（矢印キーで次々に選ばれないように） -->
 <template id="tpl-template-card">
-  <button type="button" class="c-option-card" aria-pressed="false">
+  <button type="button" class="c-option-card c-option-card--media" aria-pressed="false">
     <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
-    <span class="p-menu p-template__thumb" aria-hidden="true"><span class="p-menu__grid"></span></span>
-    <span class="c-option-card__title"></span>
-    <span class="c-option-card__note"></span>
+    <span class="p-menu" aria-hidden="true"><span class="p-menu__grid"></span></span>
+    <span class="c-option-card__body">
+      <span class="c-option-card__title"></span>
+      <span class="c-option-card__note"></span>
+    </span>
   </button>
 </template>
 
