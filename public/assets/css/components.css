@@ -244,10 +244,11 @@
   }
 
   /* ---------- 選択カード（テンプレート）。中のラジオボタンか、カードそのもののボタン（aria-pressed）で選ぶ ---------- */
+  /* 中身は縦に並べるだけなので flex にする。グリッドの中のグリッドにすると、中のメニューの絵の計算が何倍にも増える（ログ #91） */
   .c-option-card {
     position: relative;
-    display: grid;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
     gap: var(--space-2);
     padding: var(--space-2);
     border: var(--border-w) solid var(--color-border);
