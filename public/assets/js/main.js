@@ -26,7 +26,7 @@ const ROUTES = {
   e0: { screen: 'e0', step: 1, isUpload: true },
   e1: { screen: 'e0', step: 1, isUpload: true }, // E0 の画面にエラーの通知を出した状態（ログ #46）
 };
-const DEFAULT_ROUTE = 's1';
+const DEFAULT_ROUTE = 's7'; // 今の管理画面と同じく、一覧から始める（ログ #75）
 const APP_TITLE = 'リッチメニュー 編集 | L Message 改善案プロトタイプ';
 
 const loadNotice = document.querySelector('[data-load-notice]');
@@ -47,7 +47,7 @@ function render({ moveFocus }) {
   const id = currentId();
   const route = ROUTES[id];
   if (!route) {
-    // 不明なハッシュやハッシュなしは S1 にする（履歴は増やさない）
+    // 不明なハッシュやハッシュなしは一覧にする（履歴は増やさない）
     location.replace(`#${DEFAULT_ROUTE}`);
     return;
   }
@@ -71,11 +71,12 @@ function render({ moveFocus }) {
   // - 別の画面に切り替わったとき：読み上げで切り替えが伝わるよう、その画面の見出しに移す
   // ハッシュの書き換えでブラウザが #s2 などの要素へ移動するとフォーカスが外れるため、
   // 書き換えが終わったあとのここで移す
-  if (moveFocus && !route.dialog) {
-    const closedDialog = previousRoute?.screen === route.screen ? previousRoute.dialog : null;
+  // 最初に開いたときは、まだ切り替えではないので移さない（見出しに枠が付いて見えるため）
+  if (moveFocus && previousRoute && !route.dialog) {
+    const closedDialog = previousRoute.screen === route.screen ? previousRoute.dialog : null;
     if (closedDialog) {
       openers.get(screenEl(closedDialog))?.focus();
-    } else if (previousRoute?.screen !== route.screen) {
+    } else if (previousRoute.screen !== route.screen) {
       window.scrollTo({ top: 0 }); // 前の画面の下のほうから、新しい画面の先頭に戻す
       page.querySelector('[tabindex="-1"]')?.focus({ preventScroll: true });
     }
