@@ -291,7 +291,7 @@
     text-align: end;
   }
 
-  /* ---------- タブ（既存のUI。選択中は文字 main-strong、下線 main。ログ #26） ---------- */
+  /* ---------- タブ（既存のUI。選択中は文字と下線を main。乗せたときは文字を main。ログ #26 → #111） ---------- */
   .c-tabs {
     display: flex;
     gap: var(--space-1);
@@ -308,12 +308,12 @@
     white-space: nowrap;
 
     &:hover {
-      background: var(--color-bg-hover);
+      color: var(--color-main);
     }
 
     &[aria-selected="true"] {
       border-bottom-color: var(--color-main);
-      color: var(--color-main-strong);
+      color: var(--color-main);
       font-weight: var(--font-weight-semibold);
     }
   }

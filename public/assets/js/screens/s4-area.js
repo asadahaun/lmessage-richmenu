@@ -4,7 +4,8 @@
 // リッチメニュー切り替え）と「LINE URLスキーム」でアクションを決める（タブとタイルは既存のまま。ログ #11）。
 // 変えたのは、エリアの名前と「設定済み」を出すこと、アクションのポップアップの保存を下の端に置くこと、
 // 畳んだ行に中身の要約（無ければ「未設定」）を出すこと。おすすめは出さない（何をおすすめにするかの根拠が無いため。ログ #109）
-import { FRIEND_TYPES, SAMPLES, SCHEME_TYPES, elmeTypeName, emptyAction, isActionSet, newElme, summarizeElme } from '../actions.js';
+// 友だちアクションの種類ごとの欄と、切り替え先を選ぶポップアップも、今の管理画面と同じ作りにする（ログ #111）
+import { FRIEND_TYPES, SAMPLES, SCHEME_TYPES, elmeTypeName, emptyAction, friendSamples, isActionSet, newElme, newFriend, summarizeElme } from '../actions.js';
 import { areaName } from '../templates.js';
 import { renderMenu, setAttr, setText } from '../preview.js';
 import { getState, setState, subscribe, update } from '../state.js';
@@ -73,15 +74,21 @@ export function initAreaScreen() {
     });
   }
 
-  // ---------- 友だちアクション：タイルを押すとチェックが付く（1つだけ） ----------
+  // ---------- 友だちアクション：タイルを押すとチェックが付く（1つだけ）。下に出す欄は種類ごとに違う（今の管理画面と同じ） ----------
   const friendInput = screen.querySelector('[data-friend-input]');
+  const friendText = screen.querySelector('[data-friend-text]');
   const friendSelect = screen.querySelector('[data-friend-select]');
   const friendError = screen.querySelector('[data-friend-error]');
   const friendCheck = {
     url: { test: (v) => /^https?:\/\//.test(v) && URL.canParse(v), message: '「https://」から始まるURLを入れてください' },
-    tel: { test: (v) => /^[0-9+\-() ]{8,}$/.test(v), message: '電話番号を数字で入れてください（例：03-1234-5678）' },
+    tel: { test: (v) => /^[0-9+\-() ]{8,}$/.test(v), message: '電話番号を数字で入れてください（例：08012345678）' },
     email: { test: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), message: 'メールアドレスの形で入れてください' },
-    text: { test: (v) => v.length > 0, message: '送らせるテキストを入れてください' },
+  };
+  const friendTypeOf = (friend) => FRIEND_TYPES.find((item) => item.id === friend.type);
+  // 種類ごとに使う欄：1行の入力、複数行の入力（テキストを送らせる）、選ぶ欄
+  const friendControl = ({ input }) => {
+    if (friendCheck[input]) return friendInput;
+    return input === 'text' ? friendText : friendSelect;
   };
   const showFriendError = (message) => {
     friendError.hidden = !message;
@@ -92,36 +99,50 @@ export function initAreaScreen() {
     tile.addEventListener('click', () => {
       const type = FRIEND_TYPES.find((item) => item.id === tile.dataset.friend);
       editAction((action) => {
-        if (action.friend?.type === type.id) return;
-        // 見本から選ぶものは、はじめの見本を選んだ状態にする。入力するものは、入れるまで未設定
-        action.friend = { type: type.id, value: friendCheck[type.input] ? '' : SAMPLES[type.input][0], raw: '' };
+        if (action.friend?.type !== type.id) action.friend = newFriend(type.id);
       });
       showFriendError('');
-      (friendCheck[type.input] ? friendInput : friendSelect).focus();
+      friendControl(type).focus();
     });
   }
-  // 入力：正しい形になったら決まる。決めたとき（change）に正しくなければ知らせる
+  // 1行の入力：正しい形になったら決まる。決めたとき（change）に正しくなければ知らせる
   friendInput.addEventListener('input', () => editAction((action) => {
     const raw = friendInput.value.trim();
-    const { input } = FRIEND_TYPES.find((item) => item.id === action.friend.type);
     action.friend.raw = friendInput.value;
-    action.friend.value = friendCheck[input].test(raw) ? raw : '';
+    action.friend.value = friendCheck[friendTypeOf(action.friend).input].test(raw) ? raw : '';
     if (action.friend.value) showFriendError('');
   }));
   friendInput.addEventListener('change', () => {
     const { friend } = currentAction();
-    const { input } = FRIEND_TYPES.find((item) => item.id === friend.type);
-    showFriendError(friend.value || !friendInput.value.trim() ? '' : friendCheck[input].message);
+    showFriendError(friend.value || !friendInput.value.trim() ? '' : friendCheck[friendTypeOf(friend).input].message);
   });
+  // テキストを送らせる：入れれば決まる。右上に文字数（900字まで）
+  friendText.addEventListener('input', () => editAction((action) => {
+    action.friend.raw = friendText.value;
+    action.friend.value = friendText.value.trim() ? friendText.value : '';
+  }));
   friendSelect.addEventListener('change', () => editAction((action) => { action.friend.value = friendSelect.value; }));
+  // 予約：予約ページか、予約履歴・キャンセルページか
+  for (const radio of screen.querySelectorAll('[data-friend-page]')) {
+    radio.addEventListener('change', () => editAction((action) => { action.friend.page = radio.value; }));
+  }
+  // 商品販売ページ：単品商品か継続商品か。選べる商品が替わるので、選んだ商品は外す
+  screen.querySelector('[data-friend-kind]').addEventListener('click', (event) => {
+    const item = event.target.closest('[data-value]');
+    if (!item) return;
+    editAction((action) => {
+      if (action.friend.kind === item.dataset.value) return;
+      action.friend.kind = item.dataset.value;
+      action.friend.value = '';
+    });
+  });
   screen.querySelector('[data-friend-clear]').addEventListener('click', () => {
     editAction((action) => { action.friend = null; });
     showFriendError('');
     screen.querySelector('[data-friend]').focus(); // 押したボタンは消えるので、最初のタイルに移す
   });
 
-  // ---------- リッチメニュー切り替え：表示する／停止する ----------
-  const switchMenu = screen.querySelector('[data-switch-menu]');
+  // ---------- リッチメニュー切り替え：表示する／停止する。表示するメニューはポップアップで選ぶ ----------
   screen.querySelector('[data-switch-mode]').addEventListener('click', (event) => {
     const item = event.target.closest('[data-value]');
     if (!item) return;
@@ -129,7 +150,9 @@ export function initAreaScreen() {
       action.switch = item.dataset.value === 'stop' ? { mode: 'stop' } : { mode: 'show', menuId: action.switch?.menuId ?? '' };
     });
   });
-  switchMenu.addEventListener('change', () => editAction((action) => { action.switch = { mode: 'show', menuId: switchMenu.value }; }));
+  const menuPick = initMenuPickDialog(editAction, currentAction);
+  const switchOpen = screen.querySelector('[data-switch-open]');
+  switchOpen.addEventListener('click', () => menuPick.open(switchOpen));
 
   // ---------- LINE URLスキーム：タイルを押すとチェックが付く（1つだけ） ----------
   const schemeInput = screen.querySelector('[data-scheme-input]');
@@ -172,7 +195,7 @@ export function initAreaScreen() {
   // ---------- 描画 ----------
   let renderedFor = null; // 入力欄の値を入れ直す目印（エリアか種類が替わったときだけ。入力中にカーソルが飛ばないように）
 
-  subscribe(({ menu, selectedArea, library, editingId }) => {
+  subscribe(({ menu, selectedArea, library }) => {
     if (!menu || selectedArea === null) return;
     if (selectedArea >= menu.areas.length) {
       setState({ selectedArea: 0 });
@@ -213,37 +236,51 @@ export function initAreaScreen() {
     }));
     screen.querySelector('[data-elme-empty]').hidden = action.elme.length > 0;
 
-    // 友だちアクション
+    // 友だちアクション：選んだ種類の欄だけを出す
     const friend = action.friend;
-    const friendType = friend && FRIEND_TYPES.find((item) => item.id === friend.type);
+    const friendType = friend && friendTypeOf(friend);
     for (const tile of screen.querySelectorAll('[data-friend]')) {
       tile.setAttribute('aria-pressed', String(tile.dataset.friend === friend?.type));
     }
     screen.querySelector('[data-friend-tools]').hidden = !friend;
     screen.querySelector('[data-friend-detail]').hidden = !friend;
     screen.querySelector('[data-friend-empty]').hidden = Boolean(friend);
+    screen.querySelector('[data-friend-after]').hidden = !friendType?.after;
     const friendSet = Boolean(friend?.value);
-    screen.querySelector('[data-friend-warn]').hidden = !friendSet || elmeSet;
+    screen.querySelector('[data-friend-warn]').hidden = !friend || elmeSet;
     if (friend) {
-      const isInput = Boolean(friendCheck[friendType.input]);
-      friendInput.hidden = !isInput;
-      friendSelect.hidden = isInput;
+      const control = friendControl(friendType);
+      for (const field of [friendInput, friendText, friendSelect]) {
+        field.hidden = field !== control;
+      }
       const label = screen.querySelector('[data-friend-label]');
       setText(label, friendType.label);
-      setAttr(label, 'for', isInput ? 's4-friend-value' : 's4-friend-select'); // 見えている欄に名前を付ける
-      const key = `${selectedArea}:${friend.type}`;
+      setAttr(label, 'for', control.id); // 見えている欄に名前を付ける
+      screen.querySelector('[data-friend-count]').hidden = control !== friendText;
+      setText(screen.querySelector('[data-friend-count-value]'), String(friendText.value.length));
+      screen.querySelector('[data-friend-pages]').hidden = !friendType.pages;
+      for (const radio of screen.querySelectorAll('[data-friend-page]')) {
+        radio.checked = radio.value === friend.page;
+      }
+      screen.querySelector('[data-friend-kind]').hidden = friend.type !== 'shop';
+      for (const item of screen.querySelectorAll('[data-friend-kind] [data-value]')) {
+        item.setAttribute('aria-pressed', String(item.dataset.value === friend.kind));
+      }
+      const key = `${selectedArea}:${friend.type}:${friend.kind ?? ''}`;
       if (renderedFor?.friend !== key) {
-        if (isInput) {
-          friendInput.type = { url: 'url', tel: 'tel', email: 'email' }[friendType.input] ?? 'text';
-          friendInput.value = friend.raw || friend.value;
+        if (control === friendSelect) {
+          friendSelect.replaceChildren(new Option(friendType.placeholder, ''), ...friendSamples(friend).map((name) => new Option(name, name)));
         } else {
-          friendSelect.replaceChildren(...SAMPLES[friendType.input].map((name) => new Option(name, name)));
-          friendSelect.value = friend.value;
+          control.placeholder = friendType.placeholder;
+          if (control === friendInput) friendInput.type = { url: 'url', tel: 'tel', email: 'email' }[friendType.input];
+          control.value = friend.raw || friend.value;
+          setText(screen.querySelector('[data-friend-count-value]'), String(friendText.value.length));
         }
       }
+      friendSelect.value = control === friendSelect ? friend.value : '';
     }
 
-    // リッチメニュー切り替え：行き先は一覧のほかのメニュー
+    // リッチメニュー切り替え：行き先は一覧のほかのメニュー（ポップアップで選ぶ）
     const sw = action.switch;
     const mode = sw?.mode ?? 'show';
     for (const item of screen.querySelectorAll('[data-switch-mode] [data-value]')) {
@@ -251,15 +288,11 @@ export function initAreaScreen() {
     }
     screen.querySelector('[data-switch-show]').hidden = mode !== 'show';
     screen.querySelector('[data-switch-stop]').hidden = mode !== 'stop';
-    const switchSet = mode === 'stop' || Boolean(sw?.menuId);
+    const chosen = mode === 'show' && sw?.menuId ? library.find((item) => item.id === sw.menuId) : null;
+    const switchSet = mode === 'stop' || Boolean(chosen);
     screen.querySelector('[data-switch-empty]').hidden = switchSet;
-    const others = library.filter((item) => item.id !== editingId);
-    const optionsKey = others.map((item) => item.id).join();
-    if (switchMenu.dataset.options !== optionsKey) {
-      switchMenu.replaceChildren(new Option(PLACEHOLDER, ''), ...others.map((item) => new Option(item.name, item.id)));
-      switchMenu.dataset.options = optionsKey;
-    }
-    switchMenu.value = sw?.menuId ?? '';
+    screen.querySelector('[data-switch-chosen]').hidden = !chosen;
+    if (chosen) setText(screen.querySelector('[data-switch-name]'), chosen.name);
 
     // タブの緑の点：そのタブに決まったアクションがある
     const dots = { elme: elmeSet, friend: friendSet, switch: Boolean(sw) && switchSet };
@@ -285,7 +318,7 @@ export function initAreaScreen() {
       if (renderedFor?.scheme !== key) schemeInput.value = scheme.raw || scheme.value;
     }
 
-    renderedFor = { friend: friend && `${selectedArea}:${friend.type}`, scheme: scheme && `${selectedArea}:${scheme.type}` };
+    renderedFor = { friend: friend && `${selectedArea}:${friend.type}:${friend.kind ?? ''}`, scheme: scheme && `${selectedArea}:${scheme.type}` };
   });
 }
 
@@ -443,6 +476,77 @@ function initElmeDialog(editAction, currentAction) {
       } else {
         dialog.querySelector('[data-elme-add]').focus();
       }
+    },
+  };
+}
+
+// ---------- リッチメニュー選択のポップアップ（切り替え先を選ぶ） ----------
+// 今の管理画面と同じく、左でフォルダを選び、右でそのフォルダのメニューを1つ選ぶ。選んだ行は緑になる。
+// 「決定」で選んでいるエリアに当て、「閉じる」と Esc では何も変えない
+function initMenuPickDialog(editAction, currentAction) {
+  const dialog = document.getElementById('s4-menu-dialog');
+  const folderList = dialog.querySelector('[data-pick-folders]');
+  const menuList = dialog.querySelector('[data-pick-menus]');
+  const folderTemplate = document.getElementById('tpl-pick-folder');
+  const menuTemplate = document.getElementById('tpl-pick-menu');
+  const state = { folderId: null, menuId: '', opener: null };
+
+  // 行き先にできるのは、いま作っているメニューのほか
+  const targets = () => {
+    const { library, editingId } = getState();
+    return library.filter((item) => item.id !== editingId);
+  };
+
+  function render() {
+    const { folders } = getState();
+    folderList.replaceChildren(...folders.map((folder) => {
+      const item = folderTemplate.content.firstElementChild.cloneNode(true);
+      const button = item.querySelector('button');
+      button.textContent = folder.name;
+      button.dataset.folder = folder.id;
+      button.setAttribute('aria-pressed', String(folder.id === state.folderId));
+      return item;
+    }));
+    const menus = targets().filter((item) => item.folderId === state.folderId);
+    menuList.replaceChildren(...menus.map((menu) => {
+      const item = menuTemplate.content.firstElementChild.cloneNode(true);
+      const input = item.querySelector('input');
+      input.value = menu.id;
+      input.checked = menu.id === state.menuId;
+      item.querySelector('span').textContent = menu.name;
+      return item;
+    }));
+    dialog.querySelector('[data-pick-empty]').hidden = menus.length > 0;
+  }
+
+  folderList.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-folder]');
+    if (!button) return;
+    state.folderId = button.dataset.folder;
+    render();
+    folderList.querySelector(`[data-folder="${state.folderId}"]`).focus(); // 作り直したボタンにフォーカスを戻す
+  });
+  menuList.addEventListener('change', (event) => {
+    state.menuId = event.target.value;
+  });
+
+  dialog.querySelector('[data-pick-apply]').addEventListener('click', () => {
+    if (state.menuId) editAction((action) => { action.switch = { mode: 'show', menuId: state.menuId }; });
+    dialog.close();
+  });
+  dialog.querySelector('[data-pick-cancel]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => state.opener?.focus());
+
+  return {
+    open(opener) {
+      state.opener = opener;
+      state.menuId = currentAction().switch?.menuId ?? '';
+      // 選んであるメニューのフォルダから開く。まだなら最初のフォルダ
+      const current = targets().find((item) => item.id === state.menuId);
+      state.folderId = current?.folderId ?? getState().folders[0].id;
+      render();
+      dialog.showModal();
+      (menuList.querySelector('input:checked') ?? folderList.querySelector('[aria-pressed="true"]')).focus();
     },
   };
 }
