@@ -27,6 +27,8 @@
   - `chevron-right`
   - `chevron-up`
   - `chevrons-up-down`
+  - `chevrons-up-down-filled`（`chevrons-up-down` の2本の線を閉じて中を塗ったもの。形は同じ。一覧の並べ替え用）
+  - `chevrons-up-filled`・`chevrons-down-filled`（上の片方ずつ。並べ替えたあとの向き）
   - `circle-check`
   - `circle-chevron-left`
   - `circle-chevron-right`

@@ -7,7 +7,8 @@ import { unsetAreas } from '../templates.js';
 import { initListDialogs } from './s7-dialogs.js';
 
 const TOAST_MS = 5000;
-const SORT_ICONS = { none: 'chevrons-up-down', ascending: 'chevron-up', descending: 'chevron-down' };
+// 今の管理画面と同じ、塗った三角（ログ #118）。並べ替えていない：上下、昇順：上だけ、降順：下だけ
+const SORT_ICONS = { none: 'chevrons-up-down-filled', ascending: 'chevrons-up-filled', descending: 'chevrons-down-filled' };
 
 export function initListScreen() {
   const screen = document.getElementById('screen-s7');
@@ -223,7 +224,9 @@ function initRows(screen, { openShow, openActions, openMove, openDelete }, onDon
   // ---------- 行の操作 ----------
   // リンク（#s2）で画面が切り替わる前に、編集する中身を用意する（「新規作成」は s1-new.js）
   const rowActions = {
-    show: openShow,
+    // 「…」の一番上（表示を停止する／表示する）：どちらも、表示の設定のポップアップで確かめてから行う。
+    // 表示中なら「停止する」、停止中なら「表示する」を選んだ状態で開く（ログ #114・#118・#120）
+    toggle: openShow,
     actions: openActions,
     delete: (id) => openDelete([id]),
     duplicate: (id) => {
@@ -236,7 +239,13 @@ function initRows(screen, { openShow, openActions, openMove, openDelete }, onDon
     if (event.target.closest('[data-open]')) openMenu(id);
     const button = event.target.closest('[data-row]');
     if (!button) return;
-    button.closest('[popover]')?.hidePopover(); // 「…」のメニューから選んだとき
+    // 「…」のメニューから選んだとき：閉じて、フォーカスを「…」に移しておく（開いたポップアップを
+    // キャンセルや Esc で閉じたとき、ブラウザがそこへ戻す。メニューの項目は隠れているので戻れない）
+    const menu = button.closest('[popover]');
+    if (menu) {
+      menu.hidePopover();
+      button.closest('tr').querySelector('[data-more]').focus();
+    }
     rowActions[button.dataset.row](id);
   });
 
@@ -276,7 +285,13 @@ function createRow(template, item) {
   find('[data-row="actions"]').textContent = unsetCount === 0 ? 'アクション設定済' : `未設定 ${unsetCount}件`;
   find('[data-created]').textContent = item.created;
   find('[data-updated]').textContent = item.updated;
-  find('[data-people]').textContent = String(shown ? FRIEND_COUNT : 0);
+  find('[data-people-count]').textContent = String(shown ? FRIEND_COUNT : 0);
+  find('[data-people]').setAttribute('aria-label', `表示中の友だち ${shown ? FRIEND_COUNT : 0}人を一覧で表示`);
+  // ステータス：表示中か停止中かを、色と文字で（ログ #118）
+  const badge = find('[data-status-badge]');
+  badge.textContent = shown ? '表示中' : '停止中';
+  badge.dataset.status = shown ? 'shown' : 'stopped';
+  find('[data-toggle-label]').textContent = shown && !item.isDraft ? '表示を停止する' : '表示する';
 
   find('[data-more]').setAttribute('aria-label', `「${item.name}」のその他の操作`);
   find('[data-more]').popoverTargetElement = find('[data-more-menu]');
