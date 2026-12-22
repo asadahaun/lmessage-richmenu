@@ -1,6 +1,7 @@
 // 一覧（S7）に最初から並べておくサンプルのメニュー。
 // 表示・停止や入れ替わりの確認を試せるように、表示中のものと、停止したものを1つずつ用意する。
-import { applyPalette, buildTemplate, suggestedTemplate } from './templates.js';
+import { emptyAction } from './actions.js';
+import { buildChoice, suggestedTemplate } from './templates.js';
 
 const INDUSTRY = 'salon';
 
@@ -18,15 +19,15 @@ export function sampleMenus(newDraft) {
 }
 
 function sampleMenu({ id, name, folderId, date, layout, palette }, { edits, settings }) {
-  const menu = buildTemplate(INDUSTRY, layout);
-  applyPalette(menu, palette);
+  const menu = buildChoice(INDUSTRY, { layout, palette });
   for (const area of menu.areas) {
+    // 予約のエリアは予約ページ（友だちアクション）、ほかはテンプレートを送る（エルメアクション）。ログ #109 の形
     area.action = area.initial === 'url'
-      ? { type: 'url', url: 'https://example.com/reserve' }
-      : { type: 'template', template: suggestedTemplate(area) };
+      ? { ...emptyAction(), friend: { type: 'page', value: 'https://example.com/reserve' } }
+      : { ...emptyAction(), elme: [{ type: 'template', template: suggestedTemplate(area) }] };
   }
   return {
     id, name, folderId, created: date, updated: date, isDraft: false,
-    content: { industry: INDUSTRY, layout, name, menu, edits, settings, reachedStep: 3 },
+    content: { industry: INDUSTRY, layout, name, menu, edits, settings, reachedStep: 4 },
   };
 }

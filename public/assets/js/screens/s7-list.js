@@ -1,6 +1,6 @@
 // S7 リッチメニュー一覧（docs/04）。項目と並びは今の管理画面のとおり（ログ #73）。
 // 公開や下書き保存のあとにここへ戻り、下部のトーストで結果を伝える。トーストは5秒で消え、「元に戻す」で戻せる。
-import { duplicateMenu, FRIEND_COUNT, hasUnsavedChanges, openMenu, saveDraft, startNew } from '../library.js';
+import { duplicateMenu, FRIEND_COUNT, hasUnsavedChanges, openMenu, saveDraft } from '../library.js';
 import { renderMenu, SPRITE } from '../preview.js';
 import { getState, setState, subscribe } from '../state.js';
 import { unsetAreas } from '../templates.js';
@@ -221,8 +221,7 @@ function initRows(screen, { openShow, openActions, openMove, openDelete }, onDon
   }
 
   // ---------- 行の操作 ----------
-  // リンク（#s1・#s2）で画面が切り替わる前に、編集する中身を用意する
-  screen.querySelector('[data-menu-new]').addEventListener('click', startNew);
+  // リンク（#s2）で画面が切り替わる前に、編集する中身を用意する（「新規作成」は s1-new.js）
   const rowActions = {
     show: openShow,
     actions: openActions,

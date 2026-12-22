@@ -1,15 +1,16 @@
 // 業種別テンプレートのデータ（docs/04 の S1・S2）。
-// 色は tokens.css の --menu-color-* の名前（data-color の値）で持つ。インラインスタイルは使わない。
-// initial：そのエリアのおすすめ。'url' は「予約ページを開く（STEP②でURLを入れる）」、'suggest' は「STEP②でおすすめを表示」。
+// テンプレートの色は tokens.css の --menu-color-* の名前（data-color の値）で持つ。利用者が自由に選んだ色は '#rrggbb'（preview.js の paintColor。ログ #102）。
+// initial：そのエリアの役目。'url' は予約ページを開くエリア、'suggest' はそれ以外。テンプレートを替えたときに、同じ役目のエリアへアクションを引き継ぐ目印にだけ使う（おすすめは出さない。ログ #109）。
 // 送信先のテンプレートは決めない（新しいアカウントには送るものがまだないため。意思決定ログ #13）。
 // 業種と型の並びとラベルは index.html の S1 に書いてある。
+import { isActionSet } from './actions.js';
 
 export const LAYOUT_NAMES = { natural: 'ナチュラル', basic: 'ベーシック', reserve: '予約重視' };
 export const INDUSTRY_NAMES = {
   salon: '美容室・サロン', restaurant: '飲食店', school: 'スクール・教室', clinic: '整体・クリニック', other: 'その他',
 };
 
-// 「全体の配色」（S2）。light：明るい地、dark：濃い地と文字、headFg：看板の文字（省略時は dark）
+// テンプレートの配色（S2 のカードの色違い）。light：明るい地、dark：濃い地と文字、headFg：看板の文字（省略時は dark）
 export const PALETTES = [
   { id: 'kinari-blue', name: 'キナリ×ブルー', light: 'kinari', dark: 'blue', headFg: 'dusty-blue' },
   { id: 'white-black', name: 'ホワイト×ブラック', light: 'white', dark: 'black' },
@@ -19,6 +20,43 @@ export const PALETTES = [
 
 // 型ごとの初期の配色。予約重視だけは配色の組み合わせに無い色（チャコール×ゴールド）で始まる
 const DEFAULT_PALETTE = { natural: 'kinari-blue', basic: 'beige-brown', reserve: null };
+
+// 型の説明（S2 のテンプレートのカードと「使っているテンプレート」）
+export const LAYOUT_NOTES = { natural: '看板＋ボタン3つ', basic: 'ボタン6つ', reserve: '予約を大きく＋2つ' };
+
+// S2 の「もっと見る」で並べる12種類：3つの型 × 4つの配色（ログ #85。デザインを作り直すまでの仮）。
+// 最初の3つは型ごとの初めの配色。palette が null なら初めの配色のまま。colorName はカードの説明に添える配色の名前
+const LAYOUTS = ['natural', 'basic', 'reserve'];
+// 1列に同じ型が並ぶように、3つずつ（ナチュラル・ベーシック・予約重視の順）並べる。初めの配色と同じものは選ばない
+const EXTRA_PALETTES = [
+  { natural: 'mint-green', basic: 'mint-green', reserve: 'mint-green' },
+  { natural: 'beige-brown', basic: 'kinari-blue', reserve: 'beige-brown' },
+  { natural: 'white-black', basic: 'white-black', reserve: 'white-black' },
+];
+const COLOR_NAMES = { 'kinari-blue': 'ブルー', 'beige-brown': 'ブラウン', 'mint-green': 'グリーン', 'white-black': 'モノトーン' };
+export const TEMPLATE_CHOICES = [
+  ...LAYOUTS.map((layout) => ({ layout, palette: null, colorName: null })),
+  ...EXTRA_PALETTES.flatMap((palette) => LAYOUTS.map((layout) => ({ layout, palette: palette[layout], colorName: COLOR_NAMES[palette[layout]] }))),
+];
+
+// カードの型と配色で、メニューを作る。どのカードから作ったかを source.palette に残す
+export function buildChoice(industryId, { layout, palette }) {
+  const menu = buildTemplate(industryId, layout);
+  if (palette) {
+    applyPalette(menu, palette);
+    menu.source.palette = palette;
+  }
+  return menu;
+}
+
+// 編集中のメニューが、そのカードから作ったものか（S2 で選んでいるカードに印を付ける）。
+// 色を自分で変えても、選んだカードの印は外さない（ログ #99）
+export function isChoiceOf(menu, { layout, palette }) {
+  return menu.source.layout === layout && menu.source.palette === (palette ?? DEFAULT_PALETTE[layout]);
+}
+
+// 部品の色：地（bg）・文字（fg）・アイコン（icon）・枠線（border）。アイコンと枠線は初めは文字と同じ色（ログ #99・#105）
+const paint = (bg, fg) => ({ bg, fg, icon: fg, border: fg });
 const RESERVE_COLORS = { bg: 'charcoal', button: { bg: 'white', fg: 'ink' }, primary: { bg: 'gold', fg: 'charcoal' } };
 
 // 業種ごとの中身。ボタンは [メインテキスト, サブテキスト, アイコン, 役割]。
@@ -64,25 +102,23 @@ export function buildTemplate(industryId, layoutId) {
     sub,
     icon,
     image: null, // 自分の画像（S3 でアップロード）
-    colors: { bg: 'white', fg: 'ink' },
-    border: false,
-    radius: 'none',
+    colors: paint('white', 'ink'),
+    border: false, // 枠線を引くか
+    borderWidth: 2, // 枠線の太さ 1〜5（ログ #105）
+    radius: 0, // 角丸 0〜10（ログ #105）
     initial: layoutId !== 'natural' && index === 0 ? 'url' : 'suggest',
     action: null,
   }));
 
   const areas = layoutId === 'natural'
-    ? [{ kind: 'head', role: 'head', label: content.shopName, sub: '', icon: content.headIcon, image: null, colors: { bg: 'white', fg: 'ink' }, border: false, radius: 'none', initial: 'url', action: null }, ...buttons]
+    ? [{ kind: 'head', role: 'head', label: content.shopName, sub: '', icon: content.headIcon, image: null, colors: paint('white', 'ink'), border: false, borderWidth: 2, radius: 0, initial: 'url', action: null }, ...buttons]
     : buttons;
 
   const menu = {
-    source: { industry: industryId, layout: layoutId },
+    source: { industry: industryId, layout: layoutId, palette: DEFAULT_PALETTE[layoutId] },
     layout: layoutId,
     name: LAYOUT_NAMES[layoutId],
     bg: 'white',
-    palette: null,
-    iconStyle: 'line', // 'line' | 'fill'（S3。メニュー全体でそろえる）
-    iconStroke: 'normal', // 'thin' | 'normal' | 'bold'
     areas,
   };
 
@@ -91,7 +127,8 @@ export function buildTemplate(industryId, layoutId) {
   } else {
     menu.bg = RESERVE_COLORS.bg;
     for (const area of menu.areas) {
-      area.colors = { ...(area.primary ? RESERVE_COLORS.primary : RESERVE_COLORS.button) };
+      const { bg, fg } = area.primary ? RESERVE_COLORS.primary : RESERVE_COLORS.button;
+      area.colors = paint(bg, fg);
     }
   }
   return menu;
@@ -129,10 +166,9 @@ export function applyEdits(menu, { fields, actions }) {
   return menu;
 }
 
-// 「全体の配色」を当てる。看板・下段・ボタンの色をまとめて変える（docs/04 の S2）
+// テンプレートの配色を当てる。看板・下段・ボタンの色をまとめて変える（docs/04 の S2）
 export function applyPalette(menu, paletteId) {
   const { light, dark, headFg = dark } = PALETTES.find((palette) => palette.id === paletteId);
-  menu.palette = paletteId;
 
   // ナチュラルと予約重視は濃い地にボタンを白く浮かせる。ベーシックは明るい地に白いボタン
   menu.bg = menu.layout === 'basic' ? light : dark;
@@ -140,17 +176,18 @@ export function applyPalette(menu, paletteId) {
 
   for (const area of menu.areas) {
     if (area.kind === 'head') {
-      area.colors = { bg: light, fg: headFg };
+      area.colors = paint(light, headFg);
     } else if (area.primary) {
-      area.colors = menu.layout === 'reserve' ? { bg: light, fg: dark } : { bg: dark, fg: 'white' };
+      area.colors = menu.layout === 'reserve' ? paint(light, dark) : paint(dark, 'white');
     } else {
-      area.colors = { bg: plainBg, fg: dark };
+      area.colors = paint(plainBg, dark);
     }
   }
 }
 
-// 部品の名前（S2 のチップとパネルの見出し）。STEP② のエリアと同じ名前で呼ぶ（ログ #66）
+// 部品の名前（S2 のチップとパネルの見出し）。STEP③ のエリアと同じ名前で呼ぶ（ログ #66）
 export function partName(menu, part) {
+  if (part === 'buttons') return 'すべてのボタン'; // ボタンの色をまとめて変える（ログ #104）
   if (part === 'bg') return menu.layout === 'natural' ? '下段の背景' : '背景';
   return areaName(menu, part);
 }
@@ -166,19 +203,12 @@ export function areaName(menu, index) {
   return area.label || `ボタン${buttonNumber(menu, index)}`;
 }
 
-// おすすめで送るテンプレートの名前。サブテキスト（「お店の紹介」など）があればそれ、なければメインテキスト
+// 見本のメニューで送るテンプレートの名前。サブテキスト（「お店の紹介」など）があればそれ、なければメインテキスト
 export function suggestedTemplate(area) {
   return area.sub || area.label;
 }
 
-// 設定したアクションの説明（S4 の「設定済み」と、S7 の「設定済みアクション」）
-export function describeAction({ action }) {
-  return action.type === 'url'
-    ? { title: '予約ページを開く', detail: action.url }
-    : { title: `テンプレート「${action.template}」を送信する`, detail: 'タップすると、このテンプレートがトークに届きます' };
-}
-
 // アクションが未設定のエリアの番号の一覧（S4 の初期の選択、S5・S6 のチェックで使う）
 export function unsetAreas(menu) {
-  return [...menu.areas.keys()].filter((index) => !menu.areas[index].action);
+  return [...menu.areas.keys()].filter((index) => !isActionSet(menu.areas[index].action));
 }

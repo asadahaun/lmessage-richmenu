@@ -26,7 +26,7 @@
       <button type="button" class="c-button">下書き保存</button>
       <button type="button" class="c-button c-button--small">テンプレートを選ぶ</button>
       <button type="button" class="c-button c-button--danger">削除する</button>
-      <button type="button" class="c-button c-button--primary" disabled>次へ ＞</button>
+      <button type="button" class="c-button c-button--primary" disabled>次へ<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></button>
       <button type="button" class="c-button" disabled>押せない副ボタン</button>
     </div>
   </section>
@@ -67,44 +67,66 @@
   </section>
 
   <section class="p-catalog__section" aria-labelledby="cat-card">
-    <h2 class="p-catalog__heading" id="cat-card">選択カード</h2>
+    <h2 class="p-catalog__heading" id="cat-card">選択カード（押すとすぐ選ぶボタン。選んでいるものは aria-pressed="true"）</h2>
     <div class="p-catalog__cards">
-      <label class="c-option-card">
-        <input class="c-option-card__input" type="radio" name="cat-template" checked>
+      <button type="button" class="c-option-card" aria-pressed="true">
         <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
         <span class="c-option-card__title">ナチュラル</span>
         <span class="c-option-card__note">看板＋ボタン3つ</span>
-      </label>
-      <label class="c-option-card">
-        <input class="c-option-card__input" type="radio" name="cat-template">
+      </button>
+      <button type="button" class="c-option-card" aria-pressed="false">
         <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
         <span class="c-option-card__title">ベーシック</span>
         <span class="c-option-card__note">ボタン6つ</span>
-      </label>
-      <label class="c-option-card">
-        <input class="c-option-card__input" type="radio" name="cat-template">
+      </button>
+      <button type="button" class="c-option-card" aria-pressed="false">
         <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
         <span class="c-option-card__title">予約重視</span>
         <span class="c-option-card__note">予約を大きく＋2つ</span>
-      </label>
+      </button>
     </div>
   </section>
 
-  <section class="p-catalog__section" aria-labelledby="cat-swatch">
-    <h2 class="p-catalog__heading" id="cat-swatch">色見本（メニュー画像の色。ホバーで名前）</h2>
-    <div class="c-swatch-group" role="group" aria-label="背景色">
-          <button type="button" class="c-swatch" data-color="white" aria-pressed="false" aria-label="ホワイト" title="ホワイト"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-          <button type="button" class="c-swatch" data-color="kinari" aria-pressed="false" aria-label="キナリ" title="キナリ"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-          <button type="button" class="c-swatch" data-color="beige" aria-pressed="false" aria-label="ベージュ" title="ベージュ"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-          <button type="button" class="c-swatch" data-color="mint" aria-pressed="false" aria-label="ミント" title="ミント"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-          <button type="button" class="c-swatch" data-color="blue" aria-pressed="false" aria-label="ブルー" title="ブルー"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-          <button type="button" class="c-swatch" data-color="black" aria-pressed="true" aria-label="ブラック" title="ブラック"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-          <button type="button" class="c-swatch" data-color="brown" aria-pressed="false" aria-label="ブラウン" title="ブラウン"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-          <button type="button" class="c-swatch" data-color="green" aria-pressed="false" aria-label="グリーン" title="グリーン"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-          <button type="button" class="c-swatch" data-color="charcoal" aria-pressed="false" aria-label="チャコール" title="チャコール"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-          <button type="button" class="c-swatch" data-color="gold" aria-pressed="false" aria-label="ゴールド" title="ゴールド"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-          <button type="button" class="c-swatch" data-color="dusty-blue" aria-pressed="false" aria-label="ダスティブルー" title="ダスティブルー"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-          <button type="button" class="c-swatch" data-color="ink" aria-pressed="false" aria-label="インク" title="インク"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+  <section class="p-catalog__section" aria-labelledby="cat-color">
+    <h2 class="p-catalog__heading" id="cat-color">色を選ぶボタンと色の一覧（メニュー画像の色）</h2>
+    <div class="p-catalog__row">
+      <button type="button" class="c-color-picker" aria-label="背景（ブルー）"><span class="c-color-picker__dots"><span class="c-color-picker__swatch" data-color="blue"></span></span><span class="c-color-picker__code">#4a70c8</span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
+      <button type="button" class="c-color-picker" aria-label="文字（2色）"><span class="c-color-picker__dots"><span class="c-color-picker__swatch" data-color="green"></span><span class="c-color-picker__swatch" data-color="white"></span></span><span class="c-color-picker__code">2色</span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
+      <button type="button" class="c-color-picker" aria-label="アイコン（一覧を開いている）" aria-expanded="true"><span class="c-color-picker__dots"><span class="c-color-picker__swatch" data-color="ink"></span></span><span class="c-color-picker__code">#222222</span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
+    </div>
+    <!-- 実際の画面では popover で開く。ここでは中身の見た目だけを並べる -->
+    <div class="c-color-popover p-catalog__popover">
+      <p class="c-color-popover__title">文字</p>
+      <div class="c-color-popover__group">
+        <p class="c-color-popover__label" id="cat-color-used">このメニューで使っている色</p>
+        <div class="c-color-popover__swatches" role="group" aria-labelledby="cat-color-used">
+        <button type="button" class="c-color-swatch" data-color="green" aria-pressed="true" aria-label="グリーン" title="グリーン"><svg class="c-icon c-icon--sm c-color-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+        <button type="button" class="c-color-swatch" data-color="white" aria-pressed="false" aria-label="ホワイト" title="ホワイト"><svg class="c-icon c-icon--sm c-color-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+        <button type="button" class="c-color-swatch" data-color="kinari" aria-pressed="false" aria-label="キナリ" title="キナリ"><svg class="c-icon c-icon--sm c-color-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+        </div>
+      </div>
+      <div class="c-color-popover__group">
+        <p class="c-color-popover__label" id="cat-color-preset">おすすめの色</p>
+        <div class="c-color-popover__swatches" role="group" aria-labelledby="cat-color-preset">
+        <label class="c-color-add" title="好きな色を選ぶ"><span class="c-color-add__plus"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#plus"></use></svg></span><input class="c-color-add__input" type="color" value="#2f6f5e" aria-label="好きな色を選ぶ"></label>
+        <button type="button" class="c-color-swatch" data-color="white" aria-pressed="false" aria-label="ホワイト" title="ホワイト"><svg class="c-icon c-icon--sm c-color-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+        <button type="button" class="c-color-swatch" data-color="kinari" aria-pressed="false" aria-label="キナリ" title="キナリ"><svg class="c-icon c-icon--sm c-color-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+        <button type="button" class="c-color-swatch" data-color="beige" aria-pressed="false" aria-label="ベージュ" title="ベージュ"><svg class="c-icon c-icon--sm c-color-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+        <button type="button" class="c-color-swatch" data-color="mint" aria-pressed="false" aria-label="ミント" title="ミント"><svg class="c-icon c-icon--sm c-color-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+        <button type="button" class="c-color-swatch" data-color="gold" aria-pressed="false" aria-label="ゴールド" title="ゴールド"><svg class="c-icon c-icon--sm c-color-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+        <button type="button" class="c-color-swatch" data-color="dusty-blue" aria-pressed="false" aria-label="ダスティブルー" title="ダスティブルー"><svg class="c-icon c-icon--sm c-color-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+        <button type="button" class="c-color-swatch" data-color="blue" aria-pressed="false" aria-label="ブルー" title="ブルー"><svg class="c-icon c-icon--sm c-color-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+        <button type="button" class="c-color-swatch" data-color="green" aria-pressed="false" aria-label="グリーン" title="グリーン"><svg class="c-icon c-icon--sm c-color-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+        <button type="button" class="c-color-swatch" data-color="brown" aria-pressed="false" aria-label="ブラウン" title="ブラウン"><svg class="c-icon c-icon--sm c-color-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+        <button type="button" class="c-color-swatch" data-color="charcoal" aria-pressed="false" aria-label="チャコール" title="チャコール"><svg class="c-icon c-icon--sm c-color-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+        <button type="button" class="c-color-swatch" data-color="black" aria-pressed="false" aria-label="ブラック" title="ブラック"><svg class="c-icon c-icon--sm c-color-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+        <button type="button" class="c-color-swatch" data-color="ink" aria-pressed="false" aria-label="インク" title="インク"><svg class="c-icon c-icon--sm c-color-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+        </div>
+      </div>
+      <div class="c-color-popover__code-row">
+        <label class="c-color-popover__label" for="cat-color-code">カラーコード</label>
+        <input class="c-input c-color-popover__code" id="cat-color-code" type="text" maxlength="7" value="#2f6f5e">
+      </div>
     </div>
   </section>
 
@@ -113,22 +135,28 @@
     <nav class="p-catalog__stepper" aria-label="編集のステップ（見本）">
       <ol class="c-stepper__list" role="list">
             <li class="c-stepper__item" data-status="done">
-              <a class="c-stepper__link" href="#">
+              <span class="c-stepper__step">
                 <span class="c-stepper__num"><span class="c-stepper__digit">1</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
-                <span><span class="c-stepper__label">画像</span><small class="c-stepper__note">テンプレート・アップロード</small></span>
-              </a>
+                <span class="c-stepper__label">テンプレートを選ぶ</span>
+              </span>
+            </li>
+            <li class="c-stepper__item" data-status="done">
+              <span class="c-stepper__step">
+                <span class="c-stepper__num"><span class="c-stepper__digit">2</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+                <span class="c-stepper__label">文字・色・アイコンの編集</span>
+              </span>
             </li>
             <li class="c-stepper__item" data-status="current">
-              <a class="c-stepper__link" aria-current="step">
-                <span class="c-stepper__num"><span class="c-stepper__digit">2</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
-                <span><span class="c-stepper__label">タップエリアとアクション</span><small class="c-stepper__note">エリアごとに設定</small></span>
-              </a>
+              <span class="c-stepper__step" aria-current="step">
+                <span class="c-stepper__num"><span class="c-stepper__digit">3</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+                <span class="c-stepper__label">タップエリアとアクション</span>
+              </span>
             </li>
             <li class="c-stepper__item" data-status="todo">
-              <a class="c-stepper__link">
-                <span class="c-stepper__num"><span class="c-stepper__digit">3</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
-                <span><span class="c-stepper__label">詳細設定</span><small class="c-stepper__note">保存して表示</small></span>
-              </a>
+              <span class="c-stepper__step">
+                <span class="c-stepper__num"><span class="c-stepper__digit">4</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+                <span class="c-stepper__label">詳細設定</span>
+              </span>
             </li>
       </ol>
     </nav>

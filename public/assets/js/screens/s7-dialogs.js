@@ -2,8 +2,9 @@
 // 決定のボタン（value="done"）で閉じたときだけ実行し、終わったら onDone() を呼ぶ。
 import { addFolder, findMenu, FRIEND_COUNT, moveMenus, namesText, removeMenus, showMenu, stopMenu } from '../library.js';
 import { renderMenu } from '../preview.js';
+import { describeAction, isActionSet } from '../actions.js';
 import { getState } from '../state.js';
-import { areaName, describeAction, unsetAreas } from '../templates.js';
+import { areaName, unsetAreas } from '../templates.js';
 
 export function initListDialogs({ onDone }) {
   const dialogs = [];
@@ -100,6 +101,7 @@ function initShow(setup, open) {
 }
 
 // ---------- 設定済みアクション（見るだけ） ----------
+const menuNameOf = (id) => findMenu(id)?.name ?? ''; // リッチメニュー切り替えの行き先の名前
 function initActions(setup, open) {
   const dialog = setup('list-actions', () => {});
   const itemTemplate = document.getElementById('tpl-set-action');
@@ -109,8 +111,9 @@ function initActions(setup, open) {
     dialog.querySelector('[data-actions-menu]').textContent = name;
     dialog.querySelector('[data-actions-list]').replaceChildren(...menu.areas.map((area, index) => {
       const item = itemTemplate.content.firstElementChild.cloneNode(true);
-      const { title, detail } = area.action ? describeAction(area) : { title: '未設定', detail: 'タップしても何も起きません' };
-      item.dataset.status = area.action ? 'set' : 'unset';
+      const set = isActionSet(area.action);
+      const { title, detail } = set ? describeAction(area, menuNameOf) : { title: '未設定', detail: 'タップしても何も起きません' };
+      item.dataset.status = set ? 'set' : 'unset';
       item.querySelector('[data-number]').textContent = String(index + 1);
       item.querySelector('[data-name]').textContent = areaName(menu, index);
       item.querySelector('[data-title]').textContent = title;

@@ -66,10 +66,20 @@
     width: var(--stepper-w);
   }
 
+  /* 色の一覧は、画面では popover で開く。部品一覧では開いたときの見た目をそのまま並べる */
+  .p-catalog__popover {
+    display: grid;
+    justify-self: start;
+    gap: var(--space-2);
+  }
+
   /* ---------- 編集画面の作業領域：左にスマホプレビュー、右に設定パネル ---------- */
   .p-workspace {
     display: grid;
-    grid-template-columns: min(33%, var(--phone-max-w), var(--phone-fit-w)) minmax(0, 1fr); /* 左はスマホの幅（.c-phone と同じ式）。残りはすべて設定パネル */
+    /* 左はスマホの幅（.c-phone と同じ式）。残りはすべて設定パネル。
+       幅は画面の高さだけから決め、列の割合（%）は使わない。割合にすると、右の欄の高さが変わるたびにスマホの中まで組み直し、
+       STEP①の切り替えが0.2秒を超えていた（ログ #99） */
+    grid-template-columns: min(var(--phone-max-w), var(--phone-fit-w)) minmax(0, 1fr);
     align-items: start;
     gap: var(--space-8); /* プレビューを独立した列に見せる（docs/05 の4章） */
   }
@@ -163,7 +173,6 @@
   }
 
   .p-menu__area {
-    --area-bg: var(--menu-color); /* 塗りのアイコンの中の色に使う */
     position: relative;
     display: grid;
     place-items: center;
@@ -176,19 +185,39 @@
       --menu-font-label: var(--menu-font-name);
     }
 
-    /* 枠線・角丸（S2 のボタンの設定） */
-    &[data-border="on"] {
-      box-shadow: inset 0 0 0 calc(var(--menu-gap-sm) * 0.6) currentColor;
-      color: var(--menu-color);
-    }
+    /* 角丸（S2 のボタンの設定）：0〜10 の段階。1段でメニューのすき間の 0.3 倍ずつ丸くなる（ログ #105） */
+    border-radius: calc(var(--menu-gap) * 0.3 * var(--radius-step, 0));
 
-    &[data-radius="sm"] {
-      border-radius: var(--menu-gap);
-    }
+    &[data-radius="1"] { --radius-step: 1; }
+    &[data-radius="2"] { --radius-step: 2; }
+    &[data-radius="3"] { --radius-step: 3; }
+    &[data-radius="4"] { --radius-step: 4; }
+    &[data-radius="5"] { --radius-step: 5; }
+    &[data-radius="6"] { --radius-step: 6; }
+    &[data-radius="7"] { --radius-step: 7; }
+    &[data-radius="8"] { --radius-step: 8; }
+    &[data-radius="9"] { --radius-step: 9; }
+    &[data-radius="10"] { --radius-step: 10; }
 
-    &[data-radius="lg"] {
-      border-radius: calc(var(--menu-gap) * 3);
-    }
+    /* 枠線の太さ：1〜5 の段階。1段でメニューの細いすき間の 0.3 倍（初めは2段＝これまでの太さ） */
+    &[data-border-width="1"] { --border-step: 1; }
+    &[data-border-width="2"] { --border-step: 2; }
+    &[data-border-width="3"] { --border-step: 3; }
+    &[data-border-width="4"] { --border-step: 4; }
+    &[data-border-width="5"] { --border-step: 5; }
+  }
+
+  /* 枠線：ボタンの内側のふちに引く。色は枠線の色（--menu-color。preview.js の paintColor）で、地とは別に決める */
+  .p-menu__border {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    color: var(--menu-color);
+    pointer-events: none;
+  }
+
+  .p-menu__area[data-border="on"] .p-menu__border {
+    box-shadow: inset 0 0 0 calc(var(--menu-gap-sm) * 0.3 * var(--border-step, 2)) currentColor;
   }
 
   .p-menu__fg {
@@ -209,27 +238,10 @@
     object-fit: contain;
   }
 
+  /* アイコンは文字と別の色にできる（data-color。ログ #99） */
   .p-menu__icon {
-    stroke-width: var(--menu-stroke-normal);
-  }
-
-  /* アイコンのスタイルと線の太さ（S2 の「全体の見た目」。メニュー全体でそろえる）。サムネイルと S3 の一覧でも使う */
-  :is(.p-menu, .p-icon-grid) {
-    &[data-icon-stroke="thin"] :is(.p-menu__icon, .p-icon-option__icon) {
-      stroke-width: var(--menu-stroke-thin);
-    }
-
-    &[data-icon-stroke="bold"] :is(.p-menu__icon, .p-icon-option__icon) {
-      stroke-width: var(--menu-stroke-bold);
-    }
-  }
-
-  /* 塗り：Lucide には塗りのアイコンが無いため、文字色の丸の中に地の色で線を描く（ログ #35） */
-  .p-menu[data-icon-style="fill"] .p-menu__icon {
-    padding: calc(var(--menu-icon) * 0.18);
-    border-radius: var(--radius-pill);
-    background: var(--menu-color);
-    color: var(--area-bg);
+    stroke-width: var(--menu-stroke);
+    color: var(--menu-color);
   }
 
   .p-menu__label {
@@ -240,151 +252,564 @@
     font: var(--font-weight-regular) var(--menu-font-sub) / var(--menu-lh) var(--font-family);
   }
 
-  /* ---------- S1 テンプレートを選ぶ ---------- */
-  .p-template__list {
-    display: grid;
-    /* カードは常に3つなので auto-fit で空の列を作らない。最大幅までは伸び、それより広い画面では大きくしない */
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  /* ---------- S1 新規作成（モーダル）。作り方を選ぶだけにする（ログ #83） ---------- */
+  .p-new {
     gap: var(--space-4);
-    min-width: 0; /* 狭い画面で列を減らし、右にはみ出さない */
-    max-width: var(--panel-max-w);
   }
 
-  .p-template__thumb {
-    border-radius: var(--radius-sm);
-  }
-
-  .p-template__defaults {
+  .p-new__fields {
     display: grid;
-    max-width: var(--panel-max-w); /* 上のテンプレートの一覧と、右端をそろえる */
-    gap: var(--space-1);
-    padding: var(--space-3) var(--space-4);
-    border: var(--border-w) solid var(--color-border);
-    border-radius: var(--radius-md);
+    grid-template-columns: minmax(0, 1fr) var(--new-folder-w);
+    gap: var(--space-4);
   }
 
-  .p-template__defaults-title {
-    font-weight: var(--font-weight-medium);
+  .p-new__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
   }
 
-  .p-template__defaults-list {
-    padding: 0;
-    list-style: none;
+  .p-new__top-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--control-h-sm);
+    cursor: pointer;
+  }
+
+  .p-new__checkbox {
+    width: var(--icon-md);
+    height: var(--icon-md);
+    margin: 0;
+    accent-color: var(--color-link); /* 一覧（S7）のチェックと同じ */
+    cursor: pointer;
+  }
+
+  .p-new__top-note {
+    color: var(--color-text-sub);
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 
-  /* ---------- S2 プレビューで部品を選ぶ ---------- */
-  .p-menu--editable {
-    cursor: pointer;
+  .p-new__heading {
+    font: var(--font-weight-medium) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
+  }
 
-    & .p-menu__area:hover {
-      outline: var(--border-w) dashed var(--color-main);
-      outline-offset: calc(var(--border-w) * -1);
+  .p-new__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  /* カード：絵／説明／要点／ボタン。ボタンの高さを2枚でそろえる */
+  .p-new-card {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    position: relative; /* ボタンの押せる範囲をカード全体に広げる（下の .p-new-card__action::after） */
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .p-new-card__text {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .p-new-card__title {
+    font: var(--font-weight-semibold) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
+  }
+
+  .p-new-card__points {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+
+    & li {
+      display: flex;
+      align-items: start;
+      gap: var(--space-2);
+    }
+
+    & .c-icon {
+      flex: none;
+      color: var(--color-main-strong);
     }
   }
 
-  /* 選んでいる部品・エリア：緑の枠。名前は右のチップとパネルの見出しに文字で出す（色だけで示さない。ログ #55） */
-  :is(.p-menu[data-selected], .p-menu__area[data-selected]) {
+  [data-demo="upload"] .p-new-card__points .c-icon {
+    color: var(--color-text-sub);
+  }
+
+  /* ---------- S1 カードの絵。止まっているときは最後の絵（できあがり）を見せる ---------- */
+  /* ボタンの文字は真ん中、矢印は右端から決まった距離に置く。文字の長さで矢印の位置が変わらないようにする。
+     左に矢印と同じ幅の空き（::before）を置いて3列にし、文字を真ん中の列に入れる。
+     位置の基準をカードにしたいので、ボタンには position を付けない */
+  .p-new-card__action {
+    display: grid;
+    grid-template-columns: var(--icon-sm) minmax(0, 1fr) var(--icon-sm);
+    justify-items: center;
+    gap: var(--space-2);
+    padding-inline: var(--space-4);
+
+    &::before {
+      content: "";
+    }
+
+    /* カードのどこを押しても、このボタンを押したことにする（ログ #93）。色が変わる範囲と押せる範囲をそろえる（#77） */
+    &::after {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      content: "";
+    }
+  }
+
+  /* マウスを乗せると、枠ではなく絵の背景が色づく（ログ #93）。ボタンの色も一緒に変わる */
+  .p-new-card:is(:hover, :focus-within) .p-new-card__illust {
+    background: var(--color-bg-hover);
+  }
+
+  .p-new-card[data-demo="elme"]:is(:hover, :focus-within) .p-new-card__illust {
+    background: var(--color-main-weak);
+  }
+
+  .p-new-card__illust {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-3);
+    aspect-ratio: 2 / 1;
+    overflow: hidden; /* スマホは上のほうを切って、メニューのある下のほうだけを見せる */
+    border-radius: var(--radius-md);
+    background: var(--color-bg-section);
+    transition: background var(--dur-base) var(--ease);
+  }
+
+  .p-new-card__picks {
+    display: grid;
+    gap: var(--space-2);
+
+    & .p-menu {
+      width: var(--demo-thumb-w);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 0 0 var(--border-w) var(--color-border);
+    }
+
+    & [data-picked] {
+      outline: var(--border-w-strong) solid var(--color-main);
+      outline-offset: var(--border-w-strong);
+    }
+  }
+
+  .p-new-card__arrow {
+    flex: none;
+    color: var(--color-text-sub);
+  }
+
+  .p-new-card__phone {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: end;
+    align-self: end;
+    width: var(--demo-phone-w);
+    aspect-ratio: var(--phone-ratio);
+    margin: 0 0 var(--space-3);
+    overflow: hidden;
+    border: var(--phone-bezel) solid var(--color-text);
+    border-radius: var(--radius-device);
+    background: var(--color-preview-chat);
+  }
+
+  .p-new-card__screen {
+    position: relative;
+    display: grid;
+    aspect-ratio: 2500 / 1686;
+
+    /* 動きの前と後の絵を重ねる */
+    & > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .p-new-card__bar {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 14 / 3;
+    border-top: var(--border-w) solid var(--color-border);
+    background: var(--color-white);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-new-card__badge {
+    position: absolute;
+    inset: var(--space-2) var(--space-2) auto auto;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--color-main-strong);
+    color: var(--color-white);
+    font: var(--font-weight-semibold) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-new-card__file {
+    display: grid;
+    gap: var(--space-1);
+    width: var(--demo-file-w);
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    box-shadow: var(--shadow-float);
+
+    & .p-menu {
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  .p-new-card__file-name {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-new-card__slot {
+    border: var(--border-w-strong) dashed var(--color-text-sub);
+    background: var(--color-white);
+  }
+
+  /* エルメ：タップエリアは自動で付く（緑の実線）。アップロード：自分で囲む（赤の点線）。絵なので番号は付けない */
+  [data-demo-part="after"] .p-menu__area {
     outline: var(--border-w-strong) solid var(--color-main);
     outline-offset: calc(var(--border-w-strong) * -1);
   }
 
-  /* ---------- S4 タップエリア：暗い膜をかけず、細い枠と小さな番号で示す（課題2、docs/05 の6章） ---------- */
+  [data-demo-part="image"] .p-menu__area:nth-child(-n + 3) {
+    outline: var(--border-w-strong) dashed var(--color-error);
+    outline-offset: calc(var(--border-w-strong) * -1);
+  }
+
+  /* ---------- S1 カードの絵の動き。開いているあいだ、約4.5秒で繰り返す（ログ #92）。
+     最初の約3秒で流れを見せ、終わりの絵を約1.3秒止めて見せ、最後に薄くして初めに戻す。
+     動きを減らす設定では --dur-demo が 0 になり、最後の絵のまま（tokens.css） ---------- */
+  .p-new-card {
+    & [data-picked] {
+      animation: p-demo-pick var(--dur-demo) var(--ease) infinite;
+    }
+
+    & [data-demo-part="after"] {
+      animation: p-demo-show var(--dur-demo) var(--ease) infinite;
+    }
+
+    & [data-demo-part="after"] .p-menu__area {
+      animation: p-demo-auto var(--dur-demo) var(--ease) infinite;
+    }
+
+    & .p-new-card__badge {
+      animation: p-demo-badge var(--dur-demo) var(--ease) infinite;
+    }
+
+    & .p-new-card__file {
+      animation: p-demo-grab var(--dur-demo) var(--ease) infinite;
+    }
+
+    & [data-demo-part="image"] {
+      animation: p-demo-drop var(--dur-demo) var(--ease) infinite;
+    }
+
+    & [data-demo-part="image"] .p-menu__area:nth-child(-n + 3) {
+      animation: p-demo-draw var(--dur-demo) var(--ease) infinite;
+    }
+
+    & [data-demo-part="image"] .p-menu__area:nth-child(2) {
+      animation-name: p-demo-draw-2;
+    }
+
+    & [data-demo-part="image"] .p-menu__area:nth-child(3) {
+      animation-name: p-demo-draw-3;
+    }
+  }
+
+  /* ① 0〜1秒：テンプレートを1つ選ぶ／画像をつかむ */
+  @keyframes p-demo-pick {
+    0%,
+    7% {
+      outline-color: transparent;
+    }
+
+    15%,
+    92% {
+      outline-color: var(--color-main);
+    }
+
+    100% {
+      outline-color: transparent;
+    }
+  }
+
+  @keyframes p-demo-grab {
+    0%,
+    7% {
+      scale: 1;
+    }
+
+    17% {
+      scale: 1.06;
+    }
+
+    27% {
+      scale: 1;
+    }
+  }
+
+  /* ② 1〜2秒：スマホの色が変わる／画像がスマホに入る */
+  @keyframes p-demo-show {
+    0%,
+    23%,
+    100% {
+      opacity: 0;
+    }
+
+    37%,
+    92% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes p-demo-drop {
+    0%,
+    23% {
+      opacity: 0;
+      translate: 0 calc(var(--space-3) * -1);
+    }
+
+    37%,
+    92% {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* ③ 2〜3秒：タップエリアの枠が付く／自分で1つずつ囲む */
+  @keyframes p-demo-auto {
+    0%,
+    43%,
+    100% {
+      outline-color: transparent;
+    }
+
+    53%,
+    92% {
+      outline-color: var(--color-main);
+    }
+  }
+
+  @keyframes p-demo-badge {
+    0%,
+    50% {
+      opacity: 0;
+      translate: 0 var(--space-1);
+    }
+
+    60%,
+    92% {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes p-demo-draw {
+    0%,
+    41%,
+    100% {
+      outline-color: transparent;
+    }
+
+    47%,
+    92% {
+      outline-color: var(--color-error);
+    }
+  }
+
+  @keyframes p-demo-draw-2 {
+    0%,
+    49%,
+    100% {
+      outline-color: transparent;
+    }
+
+    55%,
+    92% {
+      outline-color: var(--color-error);
+    }
+  }
+
+  @keyframes p-demo-draw-3 {
+    0%,
+    57%,
+    100% {
+      outline-color: transparent;
+    }
+
+    63%,
+    92% {
+      outline-color: var(--color-error);
+    }
+  }
+
+  /* ---------- S2 テンプレートを選ぶ（ログ #83） ---------- */
+  /* グリッドにしない。右の欄（グリッド）→ ここ → 見出しの区切り → カードの並び と入れ子が深いと、
+     中のメニューの絵（container-type）の計算をブラウザが何度もやり直し、開くのに3秒以上かかったため（ログ #91） */
+  .p-template {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  /* 「テンプレートを選ぶ」の見出しの下の、業種の小さな見出しとチップ */
+  .p-template__industry {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .p-template__list {
+    display: grid;
+    /* 3列にそろえる。「もっと見る」で12種類に増えても、最初の3つの大きさは変わらない。最大幅までは伸び、それより広い画面では大きくしない */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    min-width: 0;
+    max-width: var(--panel-max-w);
+  }
+
+  .p-template__actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    max-width: var(--panel-max-w);
+  }
+
+  .p-template__more {
+    border-radius: var(--radius-pill);
+
+    &[aria-expanded="true"] .p-template__more-icon {
+      rotate: 180deg;
+    }
+  }
+
+  /* まだテンプレートを選んでいないスマホ：メニュー画像が入る所を、画面の幅いっぱいに細いメインの緑の点線で示す（ログ #100） */
+  .p-preview-empty {
+    display: grid;
+    place-items: center;
+    border: var(--border-w) dashed var(--color-main);
+    background: var(--color-white);
+    color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    text-align: center;
+  }
+
+  /* 編集の欄（テンプレートを選んだあと） */
+  .p-edit {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  /* ---------- S2 選んでいる部品：ほかの部品を薄く暗くして沈める（ログ #99） ----------
+     緑の枠や緑の膜は使わない。選んだ部品の色が、そのままの色で見えるようにするため。
+     「背景」を選んだときは、ボタンと看板をすべて沈め、地だけを残す。名前は右のチップとパネルの見出しに文字で出す（色だけで示さない） */
+  .p-menu--spotlight .p-menu__area::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-preview-dim);
+    opacity: 0;
+    transition: opacity var(--dur-fast);
+    pointer-events: none;
+  }
+
+  .p-menu--spotlight[data-has-selection] .p-menu__area:not([data-selected])::after {
+    opacity: 1;
+  }
+
+  /* 地（ボタンのすき間）も、「背景」を選んでいないときは同じ膜で沈める（ログ #104） */
+  .p-menu--spotlight[data-has-selection]:not([data-selected]) {
+    background: linear-gradient(var(--color-preview-dim), var(--color-preview-dim)), var(--menu-color);
+  }
+
+  /* ---------- S4 エリアの絵：今の管理画面と同じく、エリアに膜を重ね、大きな番号を出す（ログ #109） ----------
+     選んでいるエリアは緑の膜に番号だけ、ほかは灰色の膜に番号と「未設定」か「設定済み」（文字でも示す）。
+     番号と文字の大きさはメニュー画像の幅から決める（cqi。メニュー画像の中は12px未満も可） */
   .p-menu--taps .p-menu__area {
-    outline: var(--border-w) solid var(--color-main);
-    outline-offset: calc(var(--border-w) * -1);
     cursor: pointer;
 
-    /* 番号は左上の角に小さく置き、アイコンと文字にかぶせない */
     &::after {
       content: attr(data-number);
       position: absolute;
-      inset: 0 auto auto 0;
-      padding: 0 var(--space-1);
-      border-radius: 0 0 var(--radius-sm) 0;
-      background: var(--color-main-strong);
+      inset: 0;
+      z-index: 1;
+      display: grid;
+      place-content: center;
+      padding-block-end: calc(var(--menu-gap) * 3);
+      background: var(--color-tap-unset);
       color: var(--color-white);
-      font: var(--font-weight-medium) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+      font: var(--font-weight-semibold) 9cqi / 1 var(--font-family);
     }
 
-    /* 未設定：赤の点線（色だけに頼らず、線の形でも分ける） */
-    &[data-status="unset"]:not([data-selected]) {
-      outline: var(--border-w-strong) dashed var(--color-error);
-      outline-offset: calc(var(--border-w-strong) * -1);
-
-      &::after {
-        background: var(--color-error-strong);
-      }
+    &::before {
+      content: attr(data-label);
+      position: absolute;
+      inset: auto 0 22% 0;
+      z-index: 2;
+      color: var(--color-white);
+      font: var(--font-weight-semibold) 3.6cqi / 1.2 var(--font-family);
+      text-align: center;
     }
 
-    &:hover {
-      outline-width: var(--border-w-strong);
-      outline-offset: calc(var(--border-w-strong) * -1);
+    &[data-status="set"]::after {
+      background: var(--color-tap-set);
+    }
+
+    &[data-selected]::after {
+      padding-block-end: 0;
+      background: var(--color-tap-selected);
+    }
+
+    &:hover::after {
+      background: var(--color-tap-hover);
+    }
+
+    &[data-selected]:hover::after {
+      background: var(--color-tap-selected);
+    }
+
+    &:focus-visible {
+      outline: var(--border-w-strong) solid var(--color-white);
+      outline-offset: calc(var(--border-w-strong) * -2);
     }
   }
 
   /* ---------- S2 文字・色・ロゴを編集 ---------- */
-  .p-edit__title {
-    font: var(--font-weight-medium) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
-  }
-
-  .p-edit__head {
+  /* 色の欄（すべてのボタン、看板、ボタン）：背景・文字・アイコンの色を横に並べる。
+     色を選ぶボタンは中身の幅のまま並べ、入りきらなければ次の行に送る（色コードは折り返さない） */
+  .p-colors {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--space-2);
-  }
-
-  /* 全体の見た目：配色とアイコンの設定を横に並べる。入りきらなければ、アイコンの2つをまとめて次の行に送る */
-  .p-look,
-  .p-look__group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: start;
-    gap: var(--space-2) var(--space-6);
-  }
-
-  .p-palette-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  /* 配色の見本：左に明るい地、右に濃い色。選択中は枠とチェック */
-  .p-palette {
-    position: relative;
-    display: flex;
-    padding: 0;
-    overflow: hidden;
-    border: var(--border-w) solid var(--color-border);
-    border-radius: var(--radius-sm);
-    background: none;
-
-    & > [data-color] {
-      width: var(--swatch-size);
-      height: var(--icon-lg);
-      background: var(--menu-color);
-    }
-
-    & .p-palette__check {
-      position: absolute;
-      inset: 0;
-      margin: auto;
-      border-radius: var(--radius-pill);
-      background: var(--color-main);
-      color: var(--color-white);
-      visibility: hidden;
-    }
-
-    &[aria-pressed="true"] {
-      border-color: var(--color-main);
-      box-shadow: 0 0 0 var(--border-w) var(--color-main);
-
-      & .p-palette__check {
-        visibility: visible;
-      }
-    }
+    gap: var(--space-3) var(--space-6);
   }
 
   .p-part-panel {
@@ -415,49 +840,74 @@
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 
-  .p-logo {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
+  /* アイコンの欄：大きく出したアイコンそのものを押すと S3 が開く。右上の「×」で外す（ログ #105）。
+     「×」は、乗せたときとキーボードで選んだときに出す（タッチでも押せるよう、外す手段を乗せたときだけにしない） */
+  .p-icon-tile {
+    position: relative;
+    justify-self: start;
+    width: var(--icon-tile);
+    height: var(--icon-tile);
   }
 
-  .p-logo__preview {
+  .p-icon-tile__button {
     display: grid;
     place-items: center;
-    width: 72px;
-    height: var(--control-h-md);
-    border: var(--border-w) dashed var(--color-text-disabled);
-    border-radius: var(--radius-sm);
-    color: var(--color-text-sub);
-    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    width: 100%;
+    height: 100%;
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    color: var(--color-text);
+
+    &:hover {
+      border-color: var(--color-main);
+      background: var(--color-bg-hover);
+    }
+
+    /* アイコンが無いとき：点線の枠に「＋」 */
+    &[data-empty="true"] {
+      border-style: dashed;
+      color: var(--color-text-sub);
+    }
   }
 
-  .p-logo__img {
-    max-width: 100%;
-    max-height: 100%;
+  .p-icon-tile__icon,
+  .p-icon-tile__img {
+    width: var(--icon-tile-inner);
+    height: var(--icon-tile-inner);
+  }
+
+  .p-icon-tile__icon {
+    stroke-width: var(--menu-stroke);
+  }
+
+  .p-icon-tile__img {
     object-fit: contain;
   }
 
-  .p-icon-current {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .p-icon-current__box {
+  .p-icon-tile__remove {
+    position: absolute;
+    inset: calc(var(--space-2) * -1) calc(var(--space-2) * -1) auto auto;
     display: grid;
     place-items: center;
-    width: var(--control-h-md);
-    height: var(--control-h-md);
-    border: var(--border-w) solid var(--color-border);
-    border-radius: var(--radius-sm);
-  }
-
-  .p-icon-current__img {
     width: var(--icon-lg);
     height: var(--icon-lg);
-    object-fit: contain;
+    padding: 0;
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    color: var(--color-text);
+    box-shadow: var(--shadow-float);
+    opacity: 0;
+    transition: opacity var(--dur-fast);
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  .p-icon-tile:is(:hover, :focus-within) .p-icon-tile__remove {
+    opacity: 1;
   }
 
   /* ---------- S3 アイコンを選ぶ ---------- */
@@ -483,20 +933,46 @@
     padding-left: calc(var(--space-3) * 2 + var(--icon-sm));
   }
 
+  /* 一覧の場所は、タブや検索の結果の数にかかわらず同じ高さ（アイコン2行分）にする。
+     結果の数で高さが変わると、真ん中に置いたモーダルの上下の端が動き、ガタガタして見えていた（ログ #106）。
+     2行に収まらないとき（「すべて」など）は一覧の中だけをスクロールする。
+     アイコンの四角の一辺は、一覧の幅（モーダルの中身の幅＝100cqi）から決まる */
+  .p-icon-body {
+    container-type: inline-size;
+  }
+
   .p-icon-panel {
-    display: grid;
+    --icon-option-size: calc((100cqi - var(--space-1) * 2 - var(--space-2) * 5) / 6);
+    display: flex;
+    flex-direction: column;
     gap: var(--space-2);
+    height: calc(var(--icon-option-size) * 2 + var(--space-2) + var(--space-1) * 2);
   }
 
   .p-icon-panel__status:empty {
     display: none;
   }
 
+  /* アップロードのタブ：まだ画像が無いときは、一覧の場所いっぱいをドロップ枠にする（ログ #108） */
+  .p-icon-drop {
+    flex: 1;
+    align-content: center;
+  }
+
+  /* 一覧の場所に画像をドラッグしている間は、枠を緑にする */
+  .p-icon-panel[data-dragging] {
+    border-radius: var(--radius-md);
+    outline: var(--border-w-strong) dashed var(--color-main);
+    outline-offset: var(--space-1);
+  }
+
   .p-icon-grid {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: var(--space-2);
-    max-height: 280px; /* 一覧だけをスクロールし、フッターのボタンは見えたままにする */
+    flex: 1;
+    min-height: 0; /* 結果の文が出たときは、その分だけ一覧を縮めてスクロールさせる */
+    align-content: start; /* 数が少なくても四角を縦に伸ばさない */
     margin: 0;
     padding: var(--space-1);
     overflow-y: auto;
@@ -541,20 +1017,21 @@
     opacity: 0;
   }
 
+  /* 画像があるときの先頭の「＋ 追加」：点線の四角 */
+  .p-icon-add {
+    align-content: center;
+    gap: var(--space-1);
+    border-style: dashed;
+    color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
   .p-icon-option__icon,
   .p-icon-option__img {
     width: 44%;
     height: 44%;
-    stroke-width: var(--menu-stroke-normal);
+    stroke-width: var(--menu-stroke);
     object-fit: contain;
-  }
-
-  /* 一覧でも塗りの見え方を出す */
-  .p-icon-grid[data-icon-style="fill"] .p-icon-option__icon {
-    padding: 8%;
-    border-radius: var(--radius-pill);
-    background: var(--color-text);
-    color: var(--color-white);
   }
 
   .p-icon-footer {
@@ -569,83 +1046,34 @@
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 
-  /* ---------- S4 タップエリアとアクション ---------- */
-  /* エリアの設定状況：横一列に並べ、各カードが均等に伸びる（docs/05 の8章）。
-     ボタン6つのベーシックだけは、一列だと「未設定」も読めない幅になるため、メニュー画像と同じ3列×2段にする（ログ #39） */
-  .p-area-status {
+  /* ---------- S4 タップエリアとアクション（ログ #109） ---------- */
+  .p-taps {
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: var(--space-2);
+    gap: var(--space-6);
     max-width: var(--panel-max-w);
-    padding: 0;
-    list-style: none;
-
-    &[data-layout="basic"] {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-auto-flow: row;
-    }
   }
 
-  .p-area-status__item {
+  .p-taps__select {
     display: grid;
-    justify-items: start;
-    width: 100%;
-    height: 100%;
-    padding: var(--space-2); /* 1024で4つ並べても「設定済み」が1行に収まるように */
-    border: var(--border-w) solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-white);
-    text-align: start;
-    cursor: pointer;
-
-    &:hover {
-      border-color: var(--color-text-sub);
-    }
-
-    &[data-status="unset"] {
-      border-color: var(--color-error);
-      background: var(--color-error-weak);
-    }
-
-    /* 選んでいるエリア：選択カードと同じ「緑の枠2px＋メイン弱の背景」（docs/05 の1章） */
-    &[aria-pressed="true"] {
-      border-color: var(--color-main);
-      box-shadow: 0 0 0 var(--border-w) var(--color-main);
-      background: var(--color-main-weak);
-    }
+    gap: var(--space-3);
   }
 
-  /* 長いボタン名（「ご予約・お申込み」など）は末尾を … で切る */
-  .p-area-status__name {
-    max-width: 100%;
-    overflow: hidden;
-    font-weight: var(--font-weight-medium);
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .p-taps__title {
+    font-weight: var(--font-weight-semibold);
   }
 
-  .p-area-status__number {
-    margin-inline-end: var(--space-1);
-  }
-
-  .p-area-status__state {
-    display: flex;
-    align-items: center;
-    gap: var(--space-1);
-    white-space: nowrap;
-    color: var(--color-main-strong);
-    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
-
-    [data-status="unset"] > & {
-      color: var(--color-error-strong);
-    }
+  /* エリアの絵：灰色の地に置いて、今の管理画面と同じ大きさで出す */
+  .p-taps__frame {
+    justify-self: start;
+    width: var(--tap-select-w);
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-section);
   }
 
   .p-action {
     display: grid;
     gap: var(--space-2);
-    max-width: var(--panel-max-w); /* 上の「エリアの設定状況」と、右端をそろえる */
   }
 
   .p-action__title {
@@ -663,12 +1091,6 @@
     border: var(--border-w) solid var(--color-border);
     border-radius: var(--radius-md);
     overflow: hidden;
-
-    /* おすすめと設定済みは、タイルより上に置く。下だと、ノートPCの高さでは見えない（ログ #65） */
-    & > .c-notice,
-    & > .p-suggest {
-      margin: var(--space-3) var(--space-4) var(--space-1);
-    }
   }
 
   .p-action__head {
@@ -688,9 +1110,52 @@
     font-weight: var(--font-weight-medium);
   }
 
-  .p-action__scheme {
+  /* アクションのコピー：アイコンだけのボタン（名前はホバーと読み上げで出す） */
+  .p-action__copy {
+    display: grid;
+    place-items: center;
+    width: var(--control-h-sm);
+    height: var(--control-h-sm);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--color-text);
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  /* タブの帯：左にタブ、右に「⇄ LINE URLスキーム」 */
+  .p-action__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-4);
+    border-bottom: var(--border-w) solid var(--color-border);
+
+    & .c-tabs {
+      border-bottom: 0;
+    }
+  }
+
+  .p-action__mode {
     border-color: var(--color-main);
     color: var(--color-main-strong);
+  }
+
+  /* そのタブに決まったアクションがある：タブの名前の右上に緑の点（読み上げでは「設定あり」） */
+  .p-action__dot {
+    display: inline-block;
+    width: var(--space-2);
+    height: var(--space-2);
+    margin-inline: var(--space-1) 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-main);
+    vertical-align: super;
   }
 
   /* 設定パネルは1280で約440pxしかないため、タブの左右の余白を8に詰め、列の余白はなくして1行に収める。
@@ -705,6 +1170,7 @@
 
   .p-action__panel {
     padding: var(--space-3) var(--space-4);
+    background: var(--color-bg-section);
   }
 
   .p-action__tiles {
@@ -731,54 +1197,419 @@
     &:hover {
       background: var(--color-bg-hover);
     }
+
+    /* 選んでいる友だちアクション・LINE URLスキーム：緑の枠と文字、右上にチェック */
+    &[aria-pressed="true"] {
+      border-color: var(--color-main);
+      background: var(--color-main-weak);
+      color: var(--color-main-strong);
+      font-weight: var(--font-weight-semibold);
+
+      & .p-action__tile-check {
+        visibility: visible;
+      }
+    }
+  }
+
+  .p-action__tile {
+    position: relative;
+  }
+
+  .p-action__tile-check {
+    position: absolute;
+    inset: calc(var(--space-2) * -1) calc(var(--space-2) * -1) auto auto;
+    padding: var(--space-1);
+    border-radius: var(--radius-pill);
+    background: var(--color-main);
+    color: var(--color-white);
+    visibility: hidden;
+  }
+
+  .p-action__panel {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  /* タイルの上の道具（「アクション設定を削除」など）と注意 */
+  .p-action__tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+
+    & > .c-button:only-child {
+      margin-inline: auto 0;
+    }
+  }
+
+  .p-action__warn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-error-strong);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-action__detail {
+    max-width: var(--form-max-w);
+  }
+
+  /* 決めたエルメアクションの要約の行。押すと、その種類を広げてポップアップを開く */
+  .p-action__list {
+    display: grid;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .p-action__row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: var(--control-h-md);
+    padding: 0 var(--space-3);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    text-align: start;
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  .p-action__row-name {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .p-action__row-summary,
+  .p-elme-card__summary {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    /* まだ中身を決めていない：補足の色で「未設定」 */
+    &[data-unset] {
+      color: var(--color-error-strong);
+    }
+  }
+
+  /* リッチメニュー表示停止の絵 */
+  .p-switch-stop {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+    justify-self: start;
+    width: var(--tap-select-w);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-section);
+    text-align: center;
+  }
+
+  .p-switch-stop__image {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    background: var(--color-fill-disabled);
+    color: var(--color-text-sub);
+  }
+
+  .p-switch-stop__icon {
+    width: var(--icon-tile);
+    height: var(--icon-tile);
+  }
+
+  .p-switch-stop__note {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  /* ---------- S4 エルメアクションのポップアップ（今の管理画面の「アクション」。ログ #109） ---------- */
+  .p-elme__body {
+    grid-template-columns: var(--elme-menu-w) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+  }
+
+  .p-elme-menu {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .p-elme-menu__list {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .p-elme-menu__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    min-height: var(--control-h-md);
+    padding: 0 var(--space-3);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    font-weight: var(--font-weight-medium);
+    text-align: start;
+
+    &:hover:not(:disabled) {
+      background: var(--color-bg-hover);
+    }
+
+    /* 足してある種類：緑の地に白い文字 */
+    &[aria-pressed="true"] {
+      border-color: var(--color-main);
+      background: var(--color-main);
+      color: var(--color-white);
+
+      &:hover {
+        background: var(--color-main-strong);
+      }
+    }
+
+    &:disabled {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  .p-elme-menu__note {
+    color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  /* 右側：足した種類を積み重ねる。高さはそろえ、中だけをスクロールする */
+  .p-elme-cards {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    height: var(--elme-cards-h);
+    padding: var(--space-1);
+    overflow-y: auto;
+  }
+
+  .p-elme-cards__empty {
+    padding: var(--space-6) var(--space-3);
+    color: var(--color-text-sub);
+    text-align: center;
+  }
+
+  .p-elme-card {
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+
+    /* 広げている1つ：緑の枠 */
+    &[data-open] {
+      border-color: var(--color-main);
+      box-shadow: 0 0 0 var(--border-w) var(--color-main);
+    }
+  }
+
+  .p-elme-card__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .p-elme-card__toggle {
+    display: grid;
+    flex: 1;
+    grid-template-columns: var(--elme-name-w) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+    min-height: var(--control-h-sm);
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: start;
+  }
+
+  .p-elme-card__name {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .p-elme-card__filter {
+    flex: none;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-section);
+    color: var(--color-text-sub);
+    font: var(--font-weight-medium) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-elme-card__remove {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--control-h-sm);
+    height: var(--control-h-sm);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--color-text-sub);
+
+    &:hover {
+      background: var(--color-bg-hover);
+      color: var(--color-error-strong);
+    }
+  }
+
+  .p-elme-card__body {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0 var(--space-3) var(--space-3);
+  }
+
+  .p-elme-field {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .p-elme-field__label {
+    color: var(--color-text-sub);
+    font: var(--font-weight-medium) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  /* テンプレートとタグ：左に分類、右に選ぶもの（今の管理画面と同じ2つの列） */
+  .p-elme-picker {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: var(--elme-picker-h);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .p-elme-picker__category {
+    align-self: start;
+    margin: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-main);
+    color: var(--color-white);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .p-elme-picker__items {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    border-inline-start: var(--border-w) solid var(--color-border);
+  }
+
+  .p-elme-radios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+  }
+
+  .p-elme-radio {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+
+    & input {
+      accent-color: var(--color-main);
+    }
+
+    .p-elme-picker__items & {
+      padding: var(--space-1) var(--space-2);
+      border: var(--border-w) solid var(--color-border);
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  .p-elme-insert {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .p-elme-text {
+    min-height: var(--elme-text-h);
+    padding: var(--space-2) var(--space-3);
+    resize: vertical;
+  }
+
+  .p-elme-count {
+    color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .p-elme-datetime {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+
+    & .c-input {
+      width: auto;
+    }
+  }
+
+  /* ---------- S4 アクションのコピー（モーダル） ---------- */
+  .p-copy-list {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .p-copy-list__items {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .p-copy-list__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+
+    & input {
+      accent-color: var(--color-main);
+    }
+
+    &:has(:checked) {
+      border-color: var(--color-main);
+      background: var(--color-main-weak);
+    }
+  }
+
+  .p-copy-list__state {
+    color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 
   .p-action__empty {
     word-break: auto-phrase;
     padding: var(--space-3);
     border-radius: var(--radius-sm);
-    background: var(--color-bg-section);
+    background: var(--color-white); /* 灰色のパネルの上に、白い帯で出す（今の管理画面と同じ） */
     text-align: center;
-
-    /* タイルのすぐ上に出すとき。下だと、低い画面ではフッターに隠れて見えない */
-    &.p-action__empty--above {
-      margin-block-end: var(--space-2);
-    }
-  }
-
-  /* おすすめ：点線の枠で「まだ決まっていない提案」であることを示す（docs/04 の S4） */
-  .p-suggest {
-    display: grid;
-    gap: var(--space-1);
-    padding: var(--space-3);
-    border: var(--border-w) dashed var(--color-main);
-    border-radius: var(--radius-md);
-    background: var(--color-main-weak);
-  }
-
-  .p-suggest__title {
-    font-weight: var(--font-weight-medium);
-  }
-
-  .p-suggest__note {
-    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
-    color: var(--color-text-sub);
-  }
-
-  .p-suggest__field {
-    display: flex;
-    gap: var(--space-2);
-
-    & .c-button {
-      flex: none; /* 「設定する」が折り返さないように */
-    }
-  }
-
-  .p-suggest__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-block-start: var(--space-1);
   }
 
   /* ---------- S5 詳細設定 ---------- */
@@ -1322,6 +2153,10 @@
     &[data-status="unset"] {
       color: var(--color-error-strong);
     }
+  }
+
+  .p-set-actions__number {
+    font-weight: var(--font-weight-medium);
   }
 
   .p-set-actions__name {

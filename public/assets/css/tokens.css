@@ -18,6 +18,13 @@
   --color-main: #08bf5a;          /* メイン：主ボタンの背景、選択中の枠、ステップの現在地 */
   --color-main-weak: #f4fbf2;     /* メイン弱：選択中カードの背景、成功の通知背景 */
   --color-main-strong: #23814d;   /* メイン強：白背景上の緑の文字（コントラスト4.86:1） */
+  --color-focus-field: #abe9c8;   /* 入力欄にフォーカスしたときの枠。今の管理画面と同じ明るい緑（ログ #99） */
+  --color-preview-dim: rgba(34, 34, 34, 0.45); /* S2 のプレビューで、選んでいない部品に重ねる膜（ログ #99） */
+  --color-tap-unset: rgba(60, 60, 60, 0.82);   /* STEP③ のエリアの絵：未設定のエリアの膜（今の管理画面と同じ灰色。ログ #109） */
+  --color-tap-set: rgba(60, 60, 60, 0.7);      /* 設定済みのエリアの膜（少し薄く。下の文字と「設定済み」が重ならない濃さ） */
+  --color-tap-hover: rgba(60, 60, 60, 0.6);    /* 乗せたとき */
+  --color-tap-selected: color-mix(in srgb, var(--color-main) 90%, transparent); /* 選んでいるエリアの膜（緑） */
+  --gradient-rainbow: conic-gradient(#ff5a5a, #ffd23f, #4fd16a, #3fc8e0, #4a70f0, #c45ae0, #ff5a5a); /* 色の一覧の「好きな色を選ぶ」の丸（ログ #103） */
 
   /* ---------- Color: テキスト・背景（課題指定） ---------- */
   --color-text: #222222;          /* テキスト */
@@ -44,6 +51,8 @@
   /* ---------- Overlay（課題指定外） ---------- */
   --color-overlay: rgba(34, 34, 34, 0.45); /* モーダルの背面。テキスト色#222を45% */
   --color-preview-chat: #91a8d6;           /* スマホプレビューのトーク画面の地（既存のプレビューに合わせた値。課題指定外） */
+  --color-upgrade: #1b68f7;               /* 上部バーの「アップグレード」（今の管理画面に合わせた値。課題指定外。白との比 4.77:1） */
+  --color-avatar: #c5c5c5;                /* 上部バーの、顔写真が無い人の丸（今の管理画面に合わせた値。課題指定外） */
 
   /* ---------- Menu color: プレビュー内のメニュー画像の色（課題指定外。ワイヤーの値） ----------
      管理画面のUIの色とは別物。利用者が色見本から選ぶので、名前は画面に出す色の名前と揃える。
@@ -71,9 +80,7 @@
   --menu-icon: 7cqi;
   --menu-icon-head: 9cqi;
   --menu-lh: 1.25;
-  --menu-stroke-thin: 1.25;   /* アイコンの線の太さ：細・標準・太（S3。メニュー全体でそろえる） */
-  --menu-stroke-normal: 1.75;
-  --menu-stroke-bold: 2.5;
+  --menu-stroke: 1.75;   /* メニュー画像のアイコンの線の太さ（S3 の一覧も同じ）。太さは選べない（ログ #99） */
 
   /* ---------- Typography（課題指定） ---------- */
   --font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
@@ -99,7 +106,7 @@
   --space-10: 40px;
 
   /* ---------- Radius / Shadow / Size（課題指定外） ---------- */
-  --radius-sm: 4px;   /* 入力欄、チップ、タイル */
+  --radius-sm: 4px;   /* 入力欄、タイル */
   --radius-md: 6px;   /* ボタン、通知、カード内の枠 */
   --radius-lg: 8px;   /* カード */
   --radius-xl: 10px;  /* モーダル */
@@ -114,12 +121,25 @@
   --control-h-sm: 32px;  /* 小ボタン */
   --input-h: 40px;       /* 入力欄 */
   --tap-min: 44px;       /* クリック対象の最小（WCAG 2.5.5 目安） */
+  --avatar-size: 28px;   /* 上部バーのアカウントのロゴと、人の丸 */
+  --account-w: 420px;    /* 上部バーのアカウントの欄。画面が狭いと縮む */
 
   --icon-sm: 16px;       /* アイコンの大きさは3段階だけ（docs/05 の7章） */
   --icon-md: 20px;
   --icon-lg: 24px;
   --icon-stroke: 1.75;   /* UIのアイコンの線の太さ（docs/05 の7章） */
-  --swatch-size: 24px;   /* 色見本の直径 */
+  --swatch-size: 24px;   /* 色見本の直径（色を選ぶボタンと色の一覧） */
+  --icon-tile: 56px;     /* S2 のアイコンの欄（押すとアイコンを選ぶ）。ログ #105 */
+  --icon-tile-inner: 32px; /* その中のアイコン */
+  --range-w: 160px;      /* スライダー（角丸、枠線の太さ）の長さ */
+  --range-track-h: 4px;  /* スライダーのバーの太さ（ログ #107） */
+  --range-thumb: 18px;   /* スライダーのつまみの直径（ブラウザの元の大きさに近い） */
+  --tap-select-w: 320px;  /* STEP③ のエリアの絵の幅（今の管理画面と同じくらい。ログ #109） */
+  --elme-menu-w: 240px;   /* アクションのポップアップの左の一覧の幅 */
+  --elme-name-w: 168px;   /* 畳んだ行の種類の名前の幅（要約の位置をそろえる。「送信するテンプレート」が1行に入る） */
+  --elme-cards-h: 440px;  /* アクションのポップアップの右側の高さ（中だけスクロール） */
+  --elme-picker-h: 160px; /* テンプレート・タグを選ぶ枠の高さ */
+  --elme-text-h: 120px;   /* 送信するテキストの入力欄の高さ */
   --phone-bezel: 8px;    /* スマホプレビューの黒枠の太さ */
   --radius-device: 14% / 7%; /* スマホプレビューの角丸。幅の14%。縦は幅の2倍なので7%にすると、小さくなっても正円の角になる */
 
@@ -137,7 +157,7 @@
   --stepper-w: 200px;
   --phone-max-w: 220px;  /* スマホプレビューの幅。今の管理画面と同じ（ログ #80）。画面が低いときだけ縮む */
   --phone-min-h: 352px;  /* これより小さくしない高さ（幅176）。高さ700pxの画面でも、メニュー画像はすべて見える */
-  --phone-reserve-h: 392px; /* スマホの上（上部バー〜「エルメで作る」の切り替え＝310）と下（フッター65＋余白）に要る高さ */
+  --phone-reserve-h: 360px; /* スマホの上（上部バー〜STEPの見出しの帯の下＝252）と下（いちばん高いSTEP③のフッター＝約104）に要る高さ。STEP①の切り替えを外した分だけ減らした（ログ #86） */
   --phone-ratio: 1 / 2;  /* スマホの形。今の管理画面と同じで、どの画面でも変えない（ログ #79・#80） */
   --phone-fit-w: calc(max(var(--phone-min-h), 100dvh - var(--phone-reserve-h)) * var(--phone-ratio)); /* 画面の高さに収まる幅 */
   --folders-w: 232px;    /* 一覧（S7）のフォルダの幅。閉じると --folders-w-closed */
@@ -146,12 +166,19 @@
   --list-shown-w: 152px; /* 「表示中」の列の幅。右に固定する「操作」の列の位置にも使う */
   --list-reserve-h: 120px; /* 一覧の上（見出し）と下（余白）に要る高さ。残りをフォルダと表の高さにする */
   --modal-w-sm: 560px;   /* 確認ダイアログ */
-  --modal-w-lg: 760px;   /* アイコン選択 */
+  --modal-w-lg: 760px;   /* アイコン選択、新規作成 */
+  --new-folder-w: 240px; /* 新規作成（S1）のフォルダの欄。管理名の欄は残りの幅 */
+  --demo-phone-w: 128px; /* 新規作成のカードの絵の中のスマホ。下のほうだけを見せる */
+  --demo-thumb-w: 64px;  /* 絵の中で選ぶテンプレート */
+  --demo-file-w: 104px;  /* 絵の中の画像ファイル */
+  --shadow-float: 0 2px 8px rgba(0, 0, 0, 0.14); /* 絵の中で浮かせた画像ファイル、サイドメニューを閉じる丸いボタン */
+  --shadow-focus-field: 0 0 0 var(--space-1) var(--color-main-weak); /* 入力欄にフォーカスしたときの外の影（今の管理画面と同じ4pxのやわらかい緑） */
 
   /* ---------- Motion ---------- */
   --dur-fast: 120ms;
   --dur-base: 200ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-demo: 4.5s;      /* 新規作成のカードの絵の動き。1回り（S1） */
   --load-notice-wait: 3s; /* 画面を読み込めないときのお知らせを出すまでの時間（ログ #72） */
 }
 
@@ -167,6 +194,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --dur-fast: 0ms; --dur-base: 0ms; }
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-demo: 0ms; } /* 絵は動かさず、最後の絵を見せる */
 }
 }

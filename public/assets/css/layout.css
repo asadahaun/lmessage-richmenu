@@ -34,21 +34,75 @@
     background: var(--color-white);
   }
 
-  .l-topbar__account {
+  /* アカウントの欄と人の欄（ロゴの丸・名前・▼）。今の管理画面と同じく、乗せると灰色になる */
+  .l-topbar__select {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: var(--space-2);
-    width: 300px;
-    padding: var(--space-1) var(--space-3);
+    gap: var(--space-3);
+    min-height: var(--tap-min);
+    padding: 0 var(--space-3) 0 var(--space-2);
     border: var(--border-w) solid var(--color-border);
     border-radius: var(--radius-md);
     background: var(--color-white);
+    white-space: nowrap;
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  /* 幅は今の画面に合わせる。上部バーに入りきらない狭い画面では縮み、名前は「…」で切る */
+  .l-topbar__account {
+    flex: 0 1 var(--account-w);
+    min-width: 0;
+  }
+
+  .l-topbar__user {
+    flex: none;
+    margin: 0 0 0 var(--space-2); /* お知らせとの間を、ほかの項目の間より少し空ける */
+  }
+
+  .l-topbar__name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: var(--font-weight-medium);
+    text-align: start;
+  }
+
+  /* ロゴ・顔写真の丸 */
+  .l-topbar__avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    border-radius: var(--radius-pill);
+
+    /* お店のロゴ（このプロトタイプでは、看板と同じキナリにはさみ） */
+    &.l-topbar__avatar--shop {
+      background: var(--menu-color-kinari);
+      color: var(--menu-color-blue);
+    }
+
+    /* 顔写真が無い人 */
+    &.l-topbar__avatar--person {
+      background: var(--color-avatar);
+      color: var(--color-white);
+    }
+  }
+
+  /* ▼。Lucide の三角を塗りつぶして下に向け、今の画面の大きさまで縮める */
+  .l-topbar__caret {
+    fill: currentColor;
+    rotate: 180deg;
+    scale: 0.6;
   }
 
   /* アカウント名の右の、友だち追加の QR コード（丸いボタン） */
   .l-topbar__qr {
     display: grid;
+    flex: none; /* 狭い画面で縮むのはアカウントの欄だけにする */
     place-items: center;
     width: var(--tap-min);
     height: var(--tap-min);
@@ -63,21 +117,29 @@
 
   .l-topbar__actions {
     display: flex;
+    flex: none;
     align-items: center;
     gap: var(--space-2);
     margin: 0 0 0 auto; /* 右端に寄せる */
   }
 
+  /* 今の管理画面と同じ青。乗せると色が入れ替わり、青の地に白い文字になる */
   .l-topbar__upgrade {
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
     min-height: var(--control-h-sm);
     padding: 0 var(--space-3);
-    border: var(--border-w) solid var(--color-link);
-    border-radius: var(--radius-sm);
+    border: var(--border-w) solid var(--color-upgrade);
+    border-radius: var(--radius-md);
     background: var(--color-white);
-    color: var(--color-link-strong);
+    color: var(--color-upgrade);
+    white-space: nowrap;
+
+    &:hover {
+      background: var(--color-upgrade);
+      color: var(--color-white);
+    }
   }
 
   /* アイコンの下に名前（配信数・サポート・お知らせ） */
@@ -103,7 +165,7 @@
     top: 0;
     z-index: 3; /* 1280px未満で重ねて開いたとき、上部バーより上に出す */
     display: grid;
-    grid-template-rows: var(--topbar-h) minmax(0, 1fr) auto; /* ロゴ／メニュー（ここだけスクロール）／開閉ボタン */
+    grid-template-rows: var(--topbar-h) minmax(0, 1fr); /* ロゴ／メニュー（ここだけスクロール）。開閉ボタンは右の境目に重ねる */
     height: 100dvh;
     border-right: var(--border-w) solid var(--color-border);
     background: var(--color-white);
@@ -136,8 +198,7 @@
   .l-sidebar__nav {
     position: relative; /* 折りたたみ時に隠した文字（position: absolute）を、このスクロールの中に収める。外に出るとページの高さが伸びる */
     overflow-y: auto;
-    scrollbar-width: thin; /* 項目が多くスクロールするので、スクロールバーが項目の幅を取りすぎないように */
-    padding-block: var(--space-2);
+    padding-block: var(--space-2) calc(var(--control-h-sm) + var(--space-6)); /* 一番下までスクロールしたとき、最後の項目が開閉ボタンに隠れないように */
   }
 
   .l-sidebar__heading {
@@ -213,14 +274,19 @@
     font: var(--font-weight-semibold) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 
+  /* 開閉ボタン。今の管理画面と同じく、サイドメニューの右の境目に半分はみ出す丸いボタンにする（ログ #97） */
   .l-sidebar__toggle {
+    position: absolute;
+    inset: auto calc(var(--control-h-sm) / -2) var(--space-6) auto;
     display: grid;
     place-items: center;
-    min-height: var(--tap-min);
-    border: 0;
-    border-top: var(--border-w) solid var(--color-border);
+    width: var(--control-h-sm); /* 小ボタンと同じ32。周りは空いているので、押せる範囲は足りる（docs/05 の5章） */
+    height: var(--control-h-sm);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-pill);
     background: var(--color-white);
-    color: var(--color-text-sub);
+    box-shadow: var(--shadow-float);
+    color: var(--color-text);
 
     &:hover {
       background: var(--color-bg-hover);

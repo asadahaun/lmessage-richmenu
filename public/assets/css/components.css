@@ -100,6 +100,16 @@
     cursor: pointer;
   }
 
+  /* ---------- 読み上げだけで伝える文字（画面には出さない） ---------- */
+  .c-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   /* ---------- 入力欄（ラベル行＋入力） ---------- */
   .c-field {
     display: grid;
@@ -135,9 +145,12 @@
     border-radius: var(--radius-sm);
     background: var(--color-white);
 
-    /* 05 は「main-weak のリング」だが白地ではほぼ見えないため、base.css の main-strong のリングを使う */
+    /* 今の管理画面と同じく、明るい緑の枠と、外にやわらかい緑の影を付ける。
+       base.css の濃い緑のリングは重ねない（枠とリングが二重に見えていた。ログ #99） */
     &:focus-visible {
-      border-color: var(--color-main);
+      border-color: var(--color-focus-field);
+      outline: none;
+      box-shadow: var(--shadow-focus-field);
     }
 
     &[aria-invalid="true"] {
@@ -159,7 +172,7 @@
     min-height: var(--control-h-sm);
     padding: 0 var(--space-3);
     border: var(--border-w) solid var(--color-border);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-pill); /* 丸くして、押せるボタンだと分かるようにする（ログ #94） */
     background: var(--color-white);
     white-space: nowrap;
 
@@ -167,12 +180,18 @@
       background: var(--color-bg-hover);
     }
 
-    /* 色に加えて太さでも選択中を示す */
+    /* 選択中は緑の塗りに白い文字。塗りと白い字の差で、色が分からなくても選択中が分かる。
+       白文字×main は 2.44:1 なので、主ボタンと同じく文字を W6 にする（docs/05 の2章） */
     &[aria-pressed="true"] {
       border-color: var(--color-main);
-      background: var(--color-main-weak);
-      color: var(--color-main-strong);
-      font-weight: var(--font-weight-medium);
+      background: var(--color-main);
+      color: var(--color-white);
+      font-weight: var(--font-weight-semibold);
+
+      &:hover {
+        border-color: var(--color-main-strong);
+        background: var(--color-main-strong);
+      }
     }
   }
 
@@ -208,12 +227,68 @@
       color: var(--color-white);
       font-weight: var(--font-weight-semibold);
     }
+
+    /* フォーカスリングは内側に描く。外に描くと、枠の overflow で左右の縦線だけが残って見えていた（ログ #105） */
+    &:focus-visible {
+      outline-offset: calc(var(--border-w-strong) * -1);
+    }
   }
 
-  /* 小さいセグメント（S2 の「全体の見た目」） */
-  .c-segment--small .c-segment__item {
-    min-height: var(--control-h-sm);
-    padding: 0 var(--space-3);
+  /* ---------- スライダー（角丸、枠線の太さ。ログ #105） ----------
+     つまんで動かし、右に今の段階の数字を出す */
+  .c-range {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--control-h-md);
+  }
+
+  /* バーは灰色の細い線、つまみは main の丸（ブラウザの見た目は太く、進んだ側が緑と黒で目立ちすぎた。ログ #107） */
+  .c-range__input {
+    width: var(--range-w);
+    height: var(--range-thumb);
+    margin: 0;
+    appearance: none;
+    background: none;
+    cursor: pointer;
+
+    &::-webkit-slider-runnable-track {
+      height: var(--range-track-h);
+      border-radius: var(--radius-pill);
+      background: var(--color-fill-disabled);
+    }
+
+    &::-webkit-slider-thumb {
+      width: var(--range-thumb);
+      height: var(--range-thumb);
+      margin-top: calc((var(--range-track-h) - var(--range-thumb)) / 2);
+      border: var(--border-w-strong) solid var(--color-white);
+      border-radius: var(--radius-pill);
+      background: var(--color-main);
+      box-shadow: var(--shadow-float);
+      appearance: none;
+    }
+
+    &::-moz-range-track {
+      height: var(--range-track-h);
+      border-radius: var(--radius-pill);
+      background: var(--color-fill-disabled);
+    }
+
+    &::-moz-range-thumb {
+      width: var(--range-thumb);
+      height: var(--range-thumb);
+      border: var(--border-w-strong) solid var(--color-white);
+      border-radius: var(--radius-pill);
+      background: var(--color-main);
+      box-shadow: var(--shadow-float);
+    }
+  }
+
+  .c-range__value {
+    min-width: var(--space-6);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
   }
 
   /* ---------- タブ（既存のUI。選択中は文字 main-strong、下線 main。ログ #26） ---------- */
@@ -243,15 +318,18 @@
     }
   }
 
-  /* ---------- 選択カード（テンプレート）。中のラジオボタンで選ぶ ---------- */
+  /* ---------- 選択カード（テンプレート）。中のラジオボタンか、カードそのもののボタン（aria-pressed）で選ぶ ---------- */
+  /* 中身は縦に並べるだけなので flex にする。グリッドの中のグリッドにすると、中のメニューの絵の計算が何倍にも増える（ログ #91） */
   .c-option-card {
     position: relative;
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: var(--space-2);
     padding: var(--space-2);
     border: var(--border-w) solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-white);
+    text-align: start;
     cursor: pointer;
 
     &:hover {
@@ -259,7 +337,8 @@
     }
 
     /* 枠を2pxに見せる。border を太くすると中身が1pxずれるため、外側の影で足す */
-    &:has(:checked) {
+    &:has(:checked),
+    &[aria-pressed="true"] {
       border-color: var(--color-main);
       box-shadow: 0 0 0 var(--border-w) var(--color-main);
       background: var(--color-main-weak);
@@ -269,10 +348,26 @@
       }
     }
 
-    &:has(:focus-visible) {
+    &:has(:focus-visible),
+    &:focus-visible {
       outline: var(--border-w-strong) solid var(--color-main-strong);
       outline-offset: var(--border-w-strong);
     }
+  }
+
+  /* 絵をカードの幅いっぱいに出し、名前と説明の所だけ余白を残す（S2 のテンプレート。ログ #98）。
+     絵の上の角は、カードの角丸で切る */
+  .c-option-card--media {
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .c-option-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3);
   }
 
   .c-option-card__input {
@@ -303,14 +398,98 @@
     color: var(--color-text-sub);
   }
 
-  /* ---------- 色見本 ---------- */
-  .c-swatch-group {
+  /* ---------- 色を選ぶボタンと色の一覧（S2。ログ #99・#102） ----------
+     ボタンには今の色の見本と色コードを出す。押すと、ボタンの下に一覧を開く（popover。Esc と外のクリックで閉じる）。
+     一覧はメニュー用の12色の見本と、自由に選ぶ欄（ブラウザの色の選択画面と色コード） */
+  .c-color-picker {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--control-h-md);
+    padding: 0 var(--space-3) 0 var(--space-2);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    color: var(--color-text);
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+
+    /* 一覧を開いているボタン。一覧はこのボタンの下に出す（anchor-name。対応していないブラウザでは画面の中央に出る） */
+    &[aria-expanded="true"] {
+      border-color: var(--color-main);
+      anchor-name: --color-picker;
+    }
+  }
+
+  /* 今の色の丸。「すべてのボタン」で色が混ざっているときは、3つまで重ねて並べる（ログ #103） */
+  .c-color-picker__dots {
     display: flex;
-    flex-wrap: wrap;
+  }
+
+  .c-color-picker__swatch {
+    width: var(--swatch-size);
+    height: var(--swatch-size);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--menu-color);
+
+    /* 重ねた丸は、白い縁で前の丸と分ける */
+    & + .c-color-picker__swatch {
+      margin-inline: calc(var(--swatch-size) / -3) 0;
+      box-shadow: 0 0 0 var(--border-w-strong) var(--color-white);
+    }
+  }
+
+  .c-color-picker__code {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .c-color-picker__caret {
+    color: var(--color-text-sub);
+  }
+
+  .c-color-popover {
+    position-anchor: --color-picker;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-block;
+    margin: var(--space-1) 0;
+    padding: var(--space-3);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    box-shadow: var(--shadow-modal);
+    color: var(--color-text);
+
+    /* 閉じているときはブラウザが隠す。display は開いているときだけ書く */
+    &:popover-open {
+      display: grid;
+      gap: var(--space-2);
+    }
+  }
+
+  .c-color-popover__title {
+    font-weight: var(--font-weight-medium);
+  }
+
+  /* 「このメニューで使っている色」「おすすめの色」：見出しの下に丸を並べる */
+  .c-color-popover__group {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .c-color-popover__swatches {
+    display: grid;
+    grid-template-columns: repeat(7, var(--swatch-size));
     gap: var(--space-3);
   }
 
-  .c-swatch {
+  /* 見本の丸。名前は読み上げとホバーで出す。選択中は main のリング（間を2px空ける）とチェック */
+  .c-color-swatch {
     display: grid;
     place-items: center;
     width: var(--swatch-size);
@@ -321,19 +500,75 @@
     background: var(--menu-color);
     color: var(--menu-on-color);
 
-    & .c-swatch__check {
+    & .c-color-swatch__check {
       visibility: hidden;
     }
 
-    /* 選択中：mainのリング（間を2px空ける）＋チェック */
     &[aria-pressed="true"] {
       outline: var(--border-w-strong) solid var(--color-main);
       outline-offset: var(--border-w-strong);
 
-      & .c-swatch__check {
+      & .c-color-swatch__check {
         visibility: visible;
       }
     }
+  }
+
+  .c-color-popover__label {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    color: var(--color-text-sub);
+  }
+
+  /* 虹色の＋：好きな色を選ぶ入り口（Canva の「新しい色」と同じ形）。押すとブラウザの色の選択画面が開く。
+     色の入力欄は丸の上に透明に重ね、押したときとフォーカスはそれが受ける */
+  .c-color-add {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--swatch-size);
+    height: var(--swatch-size);
+    border-radius: var(--radius-pill);
+    background: var(--gradient-rainbow);
+    cursor: pointer;
+
+    &:has(:focus-visible) {
+      outline: var(--border-w-strong) solid var(--color-main-strong);
+      outline-offset: var(--border-w-strong);
+    }
+  }
+
+  .c-color-add__plus {
+    display: grid;
+    place-items: center;
+    width: calc(var(--swatch-size) - var(--space-2));
+    height: calc(var(--swatch-size) - var(--space-2));
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    color: var(--color-text);
+  }
+
+  .c-color-add__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  /* カラーコード：区切り線の下に、見出しと入力欄を横に並べる */
+  .c-color-popover__code-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: var(--border-w) solid var(--color-border);
+  }
+
+  .c-color-popover__code {
+    flex: 1;
+    width: auto;
+    font-variant-numeric: tabular-nums;
   }
 
   /* メニュー画像の色の対応表。data-color を付けた要素は --menu-color（地）と --menu-on-color（その上の文字）を持つ */
@@ -370,9 +605,9 @@
       background: var(--color-fill-disabled);
     }
 
-    /* 現在地：色に加えて太さでも示す */
+    /* 現在地：色に加えて太さでも示す。文字は今の管理画面と同じく、丸と同じ main（ログ #102） */
     &[data-status="current"] {
-      color: var(--color-main-strong);
+      color: var(--color-main);
       font-weight: var(--font-weight-semibold);
 
       & .c-stepper__num {
@@ -390,17 +625,12 @@
     }
   }
 
-  .c-stepper__link {
+  /* ステップ1つ分：丸と名前。押せない（ログ #102） */
+  .c-stepper__step {
     display: grid;
     grid-template-columns: var(--icon-lg) minmax(0, 1fr);
     align-items: start;
     gap: var(--space-3);
-    color: inherit;
-    text-decoration: none;
-
-    &[href]:hover .c-stepper__label {
-      text-decoration: underline;
-    }
   }
 
   .c-stepper__num {
@@ -429,15 +659,9 @@
   }
 
   /* 「タップエリアとアク／ション」のような単語の途中での折り返しを防ぎ、文節で折り返す（対応していないブラウザは従来どおり） */
-  .c-stepper__label,
-  .c-stepper__note {
+  .c-stepper__label {
     display: block;
     word-break: auto-phrase;
-  }
-
-  .c-stepper__note {
-    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
-    color: var(--color-text-sub);
   }
 
   /* ---------- 通知（エラー・成功・注意） ---------- */
