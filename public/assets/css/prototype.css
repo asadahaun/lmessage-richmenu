@@ -767,11 +767,12 @@
   }
 
   /* ---------- S2 文字・色・ロゴを編集 ---------- */
-  /* 色の欄（全体の見た目、看板とボタン）：背景・文字・アイコンの色を横に並べる。入りきらなければ、列をそろえたまま次の行に送る */
+  /* 色の欄（全体の見た目、看板とボタン）：背景・文字・アイコンの色を横に並べる。
+     色を選ぶボタンは中身の幅のまま並べ、入りきらなければ次の行に送る（色コードは折り返さない） */
   .p-colors {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); /* 1280px の画面でも3つが1行に収まる幅 */
-    gap: var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
   }
 
   .p-part-panel {

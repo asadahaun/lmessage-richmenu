@@ -369,6 +369,7 @@
   .c-color-option__code {
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .c-color-picker__caret {
