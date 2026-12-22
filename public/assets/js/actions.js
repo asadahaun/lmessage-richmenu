@@ -3,7 +3,7 @@
 // {
 //   mode: 'normal' | 'scheme',  // LINE URLスキームにしているか（スキームはほかと同時に使えない）
 //   elme: [{ type, ... }],      // エルメアクション（複数を重ねられる。アクションのポップアップで決める）
-//   friend: { type, value } | null,          // 友だちアクション（1つ）
+//   friend: { type, value, raw, page?, kind? } | null, // 友だちアクション（1つ）。page：予約のどのページか、kind：単品か継続か
 //   switch: { mode: 'show' | 'stop', menuId } | null, // リッチメニュー切り替え
 //   scheme: { type, value } | null,          // LINE URLスキーム（1つ）
 // }
@@ -23,7 +23,8 @@ export const SAMPLES = {
   salon: ['カット・カラーの予約'],
   lesson: ['ヘアセット講座の予約'],
   events: ['周年イベントの予約'],
-  shops: ['ヘアケア商品の販売ページ'],
+  shopSingle: ['ヘアオイル', 'シャンプーとトリートメントのセット'],
+  shopSubscription: ['ヘアケアの定期便'],
   conversions: ['予約完了ページ'],
 };
 
@@ -74,19 +75,33 @@ export function summarizeElme(item) {
   }
 }
 
-// 友だちアクション（タイルの順）。input：決めるもの。url・tel・email・text は入力、それ以外は見本から選ぶ
+// 友だちアクション（タイルの順）。今の管理画面と同じく、種類ごとに下に出す欄が違う。
+// input：url・tel・email は1行の入力、text は複数行の入力、それ以外は SAMPLES の見本から選ぶ（shop は kind で見本を替える）。
+// label・placeholder は今の管理画面の文言。pages：予約ページか予約履歴・キャンセルページかを選ぶ。
+// after：外部のページに移るもの（「ページ表示後に」の案内を出す）
 export const FRIEND_TYPES = [
-  { id: 'page', name: '指定ページをひらく', icon: 'monitor', input: 'url', label: 'ひらくページのURL' },
-  { id: 'form', name: '回答フォームをひらく', icon: 'clipboard-list', input: 'forms', label: 'ひらく回答フォーム' },
-  { id: 'salon', name: 'サロン予約をひらく', icon: 'calendar-heart', input: 'salon', label: 'ひらくサロン予約' },
-  { id: 'lesson', name: 'レッスン予約をひらく', icon: 'calendar-check', input: 'lesson', label: 'ひらくレッスン予約' },
-  { id: 'event', name: 'イベント予約をひらく', icon: 'flag', input: 'events', label: 'ひらくイベント予約' },
-  { id: 'shop', name: '商品販売ページをひらく', icon: 'store', input: 'shops', label: 'ひらく商品販売ページ' },
-  { id: 'conversion', name: 'コンバージョン登録ページをひらく', icon: 'waypoints', input: 'conversions', label: 'ひらくコンバージョン登録ページ' },
-  { id: 'tel', name: '電話をかけさせる', icon: 'phone', input: 'tel', label: '電話番号' },
-  { id: 'say', name: 'テキストを送らせる', icon: 'message-circle-more', input: 'text', label: '友だちに送らせるテキスト' },
-  { id: 'mail', name: 'メールを送らせる', icon: 'mail', input: 'email', label: '宛先のメールアドレス' },
+  { id: 'page', name: '指定ページをひらく', icon: 'monitor', input: 'url', label: '指定ページのURL', placeholder: '指定ページのURLを入力してください', after: true },
+  { id: 'form', name: '回答フォームをひらく', icon: 'clipboard-list', input: 'forms', label: '回答フォームをひらく', placeholder: '回答フォームを選択してください' },
+  { id: 'salon', name: 'サロン予約をひらく', icon: 'calendar-heart', input: 'salon', label: 'サロン・面談予約をひらく', placeholder: 'サロン・面談予約を選択してください', pages: true, after: true },
+  { id: 'lesson', name: 'レッスン予約をひらく', icon: 'calendar-check', input: 'lesson', label: 'レッスン予約をひらく', placeholder: 'レッスン予約を選択してください', pages: true, after: true },
+  { id: 'event', name: 'イベント予約をひらく', icon: 'flag', input: 'events', label: 'イベント予約をひらく', placeholder: 'イベント予約を選択してください', after: true },
+  { id: 'shop', name: '商品販売ページをひらく', icon: 'store', input: 'shop', label: '商品販売ページをひらく', placeholder: '商品を選択してください', after: true },
+  { id: 'conversion', name: 'コンバージョン登録ページをひらく', icon: 'waypoints', input: 'conversions', label: 'コンバージョン登録ページをひらく', placeholder: 'コンバージョンを選択してください', after: true },
+  { id: 'tel', name: '電話をかけさせる', icon: 'phone', input: 'tel', label: '電話番号を入力', placeholder: '電話番号を入力してください　例）08012345678' },
+  { id: 'say', name: 'テキストを送らせる', icon: 'message-circle-more', input: 'text', label: 'テキストを送らせる', placeholder: '送信させたいテキストを入力してください' },
+  { id: 'mail', name: 'メールを送らせる', icon: 'mail', input: 'email', label: 'メールを送らせる', placeholder: '送信先のメールアドレスを入力してください' },
 ];
+
+// 友だちアクションで選べる見本。商品販売ページは、単品商品か継続商品かで替わる
+export const friendSamples = (friend) => (friend.type === 'shop'
+  ? SAMPLES[friend.kind === 'subscription' ? 'shopSubscription' : 'shopSingle']
+  : SAMPLES[FRIEND_TYPES.find((item) => item.id === friend.type).input]);
+
+// 初めの形。見本から選ぶものも、今の管理画面と同じく「選択してください」から始める（選ぶまで未設定）
+export function newFriend(type) {
+  const { pages } = FRIEND_TYPES.find((item) => item.id === type);
+  return { type, value: '', raw: '', ...(pages && { page: 'reserve' }), ...(type === 'shop' && { kind: 'single' }) };
+}
 
 // LINE URLスキーム（タイルの順）。input が null のものは、選ぶだけで決まる
 export const SCHEME_TYPES = [
@@ -111,6 +126,12 @@ export function isActionSet(action) {
     || (action.switch?.mode === 'stop' || Boolean(action.switch?.menuId));
 }
 
+// 友だちアクションの説明。予約は履歴のページを選んだときだけ添え、商品は継続商品のときだけ添える
+function describeFriend(friend) {
+  const extra = { history: '・予約履歴・キャンセルページ', subscription: '・継続商品' }[friend.page ?? friend.kind] ?? '';
+  return `${findType(FRIEND_TYPES, friend.type).name}（${friend.value}${extra}）`;
+}
+
 // 設定したアクションの説明（S7 の「設定済みアクション」）。title：最初の1つ、detail：残り
 export function describeAction({ action }, menuNameOf = () => '') {
   const parts = [];
@@ -122,7 +143,7 @@ export function describeAction({ action }, menuNameOf = () => '') {
       const summary = summarizeElme(item);
       if (summary) parts.push(`${elmeTypeName(item.type)} ${summary}`);
     }
-    if (hasValue(FRIEND_TYPES, action.friend)) parts.push(`${findType(FRIEND_TYPES, action.friend.type).name}（${action.friend.value}）`);
+    if (hasValue(FRIEND_TYPES, action.friend)) parts.push(describeFriend(action.friend));
     if (action.switch?.mode === 'stop') parts.push('リッチメニューの表示を停止する');
     else if (action.switch?.menuId) parts.push(`リッチメニュー「${menuNameOf(action.switch.menuId)}」に切り替える`);
   }

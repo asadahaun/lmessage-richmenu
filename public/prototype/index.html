@@ -409,7 +409,8 @@
                       <p class="p-action__empty" data-elme-empty>エルメアクションが登録されていません</p>
                     </div>
 
-                    <div class="p-action__panel" id="s4-panel-friend" role="tabpanel" aria-labelledby="s4-tab-friend" data-tab-panel="friend" hidden>
+                    <div class="p-action__panel p-action__panel--split" id="s4-panel-friend" role="tabpanel" aria-labelledby="s4-tab-friend" data-tab-panel="friend" hidden>
+                      <div class="p-action__pick">
                       <div class="p-action__tools" data-friend-tools hidden>
                         <button type="button" class="c-button c-button--small" data-friend-clear><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#trash-2"></use></svg>アクション設定を削除</button>
                       </div>
@@ -425,14 +426,33 @@
                           <li><button type="button" class="p-action__tile" aria-pressed="false" data-friend="say"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#message-circle-more"></use></svg><span>テキストを<br>送らせる</span></button></li>
                           <li><button type="button" class="p-action__tile" aria-pressed="false" data-friend="mail"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#mail"></use></svg><span>メールを<br>送らせる</span></button></li>
                         </ul>
-                      <div class="c-field p-action__detail" data-friend-detail hidden>
-                        <div class="c-field__label-row"><label for="s4-friend-value" data-friend-label></label></div>
-                        <input class="c-input" id="s4-friend-value" type="text" autocomplete="off" aria-describedby="s4-friend-error" data-friend-input>
-                        <select class="c-input" id="s4-friend-select" data-friend-select hidden></select>
-                        <p class="c-field__error" id="s4-friend-error" data-friend-error hidden><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg><span data-friend-error-text></span></p>
-                      </div>
-                      <p class="p-action__warn" data-friend-warn hidden><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>エルメアクションを併用しない場合、このエリアのタップ回数はカウントされません</p>
                       <p class="p-action__empty" data-friend-empty>友だちアクションが登録されていません</p>
+                      </div>
+                      <!-- 選んだ種類の欄（今の管理画面と同じく、種類ごとに中身が違う。白い地に出す） -->
+                      <div class="p-action__form" data-friend-detail hidden>
+                        <p class="p-action__warn p-action__warn--box" data-friend-warn hidden><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>エルメアクションを併用しない場合、このエリアのタップ回数はカウントされません。</p>
+                        <div class="c-segment" role="group" aria-label="商品の種類" data-friend-kind hidden>
+                          <button type="button" class="c-segment__item" data-value="single" aria-pressed="true">単品商品</button>
+                          <button type="button" class="c-segment__item" data-value="subscription" aria-pressed="false">継続商品</button>
+                        </div>
+                        <div class="c-field p-action__field">
+                          <div class="c-field__label-row"><label for="s4-friend-value" data-friend-label></label><span class="p-action__count" data-friend-count hidden><span data-friend-count-value>0</span> / 900</span></div>
+                          <input class="c-input" id="s4-friend-value" type="text" autocomplete="off" aria-describedby="s4-friend-error" data-friend-input>
+                          <textarea class="c-input p-action__textarea" id="s4-friend-text" rows="4" maxlength="900" data-friend-text hidden></textarea>
+                          <select class="c-input p-action__select" id="s4-friend-select" data-friend-select hidden></select>
+                          <p class="c-field__error" id="s4-friend-error" data-friend-error hidden><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg><span data-friend-error-text></span></p>
+                        </div>
+                        <div class="p-action__radios" role="radiogroup" aria-label="ひらくページ" data-friend-pages hidden>
+                          <label class="p-action__radio"><input type="radio" name="s4-friend-page" value="reserve" data-friend-page>予約ページ</label>
+                          <label class="p-action__radio"><input type="radio" name="s4-friend-page" value="history" data-friend-page>予約履歴・キャンセルページ</label>
+                        </div>
+                      </div>
+                      <!-- 外部のページに移るもの：LINE の注意の出方と対処の案内（今の管理画面と同じ文言） -->
+                      <div class="p-action__after" data-friend-after hidden>
+                        <p>ページ表示後に</p>
+                        <p class="p-action__after-message">外部サイトに移動したため機能が正常に動作しないか<br>セキュリティが保証されていない場合があります。</p>
+                        <p>と表示される場合の対応方法は<span class="p-action__link">こちら</span></p>
+                      </div>
                     </div>
 
                     <div class="p-action__panel" id="s4-panel-switch" role="tabpanel" aria-labelledby="s4-tab-switch" data-tab-panel="switch" hidden>
@@ -440,16 +460,14 @@
                         <button type="button" class="c-segment__item" data-value="show" aria-pressed="true"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#smartphone"></use></svg>表示する</button>
                         <button type="button" class="c-segment__item" data-value="stop" aria-pressed="false"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#ban"></use></svg>停止する</button>
                       </div>
-                      <div class="c-field p-action__detail" data-switch-show>
-                        <div class="c-field__label-row"><label for="s4-switch-menu">表示するリッチメニューを選択</label></div>
-                        <select class="c-input" id="s4-switch-menu" data-switch-menu></select>
-                      </div>
+                      <button type="button" class="c-button c-button--primary c-button--small p-action__switch-open" data-switch-show data-switch-open><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#smartphone"></use></svg>表示するリッチメニューを選択</button>
                       <div class="p-switch-stop" data-switch-stop hidden>
                         <p class="p-switch-stop__title">リッチメニュー表示停止</p>
                         <span class="p-switch-stop__image"><svg class="c-icon p-switch-stop__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#ban"></use></svg></span>
                         <p class="p-switch-stop__note">表示停止は友だち全員が対象です</p>
                       </div>
                       <p class="p-action__empty" data-switch-empty>切り替え先のリッチメニューが選択されていません</p>
+                      <p class="p-action__empty" data-switch-chosen hidden>切り替え先：「<span data-switch-name></span>」を表示します</p>
                     </div>
                   </div>
 
@@ -1075,6 +1093,31 @@
   </div>
 </dialog>
 
+<!-- S4 リッチメニュー切り替えの行き先を選ぶ（今の管理画面の「リッチメニュー選択」。左でフォルダ、右でメニュー） -->
+<dialog class="c-modal c-modal--large p-menu-pick" id="s4-menu-dialog" aria-labelledby="s4-menu-title" aria-describedby="s4-menu-desc">
+  <div class="c-modal__header">
+    <div class="p-menu-pick__heading">
+      <h2 class="c-modal__title" id="s4-menu-title">リッチメニュー選択</h2>
+      <p id="s4-menu-desc">切り替え先のリッチメニューを選択してください</p>
+    </div>
+    <form method="dialog"><button class="c-modal__close" aria-label="閉じる"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg></button></form>
+  </div>
+  <div class="c-modal__body">
+    <div class="p-menu-pick__panes">
+      <ul class="p-menu-pick__folders" role="list" aria-label="フォルダ" data-pick-folders></ul>
+      <fieldset class="p-menu-pick__menus">
+        <legend class="c-visually-hidden">リッチメニュー</legend>
+        <div class="p-menu-pick__items" data-pick-menus></div>
+        <p class="p-menu-pick__empty" data-pick-empty hidden>このフォルダにはリッチメニューがありません</p>
+      </fieldset>
+    </div>
+  </div>
+  <div class="c-modal__footer p-menu-pick__footer">
+    <button type="button" class="c-button p-menu-pick__button p-menu-pick__button--close" data-pick-cancel>閉じる</button>
+    <button type="button" class="c-button c-button--primary p-menu-pick__button" data-pick-apply>決定</button>
+  </div>
+</dialog>
+
 <dialog class="c-modal" id="list-actions" aria-labelledby="list-actions-title">
   <div class="c-modal__header">
     <h2 class="c-modal__title" id="list-actions-title">設定済みアクション</h2>
@@ -1174,6 +1217,8 @@
 
 <!-- S4 のひな形（s4-area.js。ログ #109） -->
 <template id="tpl-elme-choice"><label class="p-elme-radio"><input type="radio"><span></span></label></template>
+<template id="tpl-pick-folder"><li><button type="button" class="p-menu-pick__folder" aria-pressed="false"></button></li></template>
+<template id="tpl-pick-menu"><label class="p-menu-pick__item"><input type="radio" name="s4-menu-pick"><span></span></label></template>
 <template id="tpl-elme-row"><li><button type="button" class="p-action__row"><span class="p-action__row-name"></span><span class="p-action__row-summary"></span><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></button></li></template>
 <template id="tpl-copy-area"><label class="p-copy-list__item"><input type="checkbox"><span class="p-copy-list__name"></span><span class="p-copy-list__state"></span></label></template>
 

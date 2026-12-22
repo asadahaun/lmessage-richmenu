@@ -1258,6 +1258,109 @@
     max-width: var(--form-max-w);
   }
 
+  /* 友だちアクション：上の灰色の地でタイルを選び、下の白い地に種類ごとの欄を出す（今の管理画面と同じ） */
+  .p-action__panel--split {
+    gap: 0;
+    padding: 0;
+    background: var(--color-white);
+  }
+
+  .p-action__pick {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-bg-section);
+  }
+
+  .p-action__form {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  /* 白い地の上の注意：灰色の帯に、赤いアイコンと本文の色の文字 */
+  .p-action__warn--box {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-section);
+    color: var(--color-text);
+
+    & .c-icon {
+      color: var(--color-error);
+    }
+  }
+
+  /* 欄の名前は、今の管理画面と同じく本文の大きさの W6 */
+  .p-action__field .c-field__label-row {
+    align-items: baseline;
+    font: var(--font-weight-semibold) var(--text-body-size) / var(--text-body-lh) var(--font-family);
+  }
+
+  .p-action__count {
+    color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 選ぶ欄は今の管理画面と同じくらいの幅にする。入力欄は横いっぱい */
+  .p-action__select {
+    max-width: var(--tap-select-w);
+  }
+
+  .p-action__textarea {
+    min-height: var(--elme-text-h);
+    resize: vertical;
+  }
+
+  .p-action__radios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  /* 予約ページ／予約履歴・キャンセルページ：選んでいるほうに灰色の地 */
+  .p-action__radio {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+
+    & input {
+      accent-color: var(--color-main);
+    }
+
+    &:has(:checked) {
+      background: var(--color-bg-section);
+    }
+  }
+
+  /* 外部のページに移るもの：LINE の注意の出方（白い吹き出し）と対処の案内 */
+  .p-action__after {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-bg-section);
+  }
+
+  .p-action__after-message {
+    justify-self: start;
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+  }
+
+  /* 今の管理画面ではヘルプへのリンク。プロトタイプには飛び先が無いので、押せないリンクを作らず、文字の見た目だけを合わせる */
+  .p-action__link {
+    color: var(--color-link);
+    text-decoration: underline;
+  }
+
+  .p-action__switch-open {
+    justify-self: start;
+  }
+
   /* 決めたエルメアクションの要約の行。押すと、その種類を広げてポップアップを開く */
   .p-action__list {
     display: grid;
@@ -1613,6 +1716,112 @@
     border-radius: var(--radius-sm);
     background: var(--color-white); /* 灰色のパネルの上に、白い帯で出す（今の管理画面と同じ） */
     text-align: center;
+  }
+
+  /* ---------- S4 リッチメニュー選択（モーダル。今の管理画面と同じ：左にフォルダ、右にメニュー） ---------- */
+  .p-menu-pick__heading {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .p-menu-pick__panes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    height: var(--menu-pick-h);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-section);
+    overflow: hidden;
+  }
+
+  .p-menu-pick__folders {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    border-right: var(--border-w) solid var(--color-border);
+    list-style: none;
+    overflow-y: auto;
+  }
+
+  /* 選んでいるフォルダ：緑の地に白い文字 */
+  .p-menu-pick__folder {
+    width: 100%;
+    min-height: var(--control-h-md);
+    padding: 0 var(--space-4);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    font-weight: var(--font-weight-medium);
+    text-align: start;
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--color-main);
+      color: var(--color-white);
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+
+  .p-menu-pick__menus {
+    margin: 0;
+    padding: var(--space-4);
+    border: 0;
+    overflow-y: auto;
+  }
+
+  .p-menu-pick__items {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  /* メニューの行：選ぶと緑の枠・地・文字になる */
+  .p-menu-pick__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--control-h-md);
+    padding: 0 var(--space-4);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+
+    & input {
+      accent-color: var(--color-main);
+    }
+
+    &:hover {
+      border-color: var(--color-main);
+    }
+
+    &:has(:checked) {
+      border-color: var(--color-main);
+      background: var(--color-main-weak);
+      color: var(--color-main);
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+
+  .p-menu-pick__empty {
+    color: var(--color-text-sub);
+  }
+
+  /* 下の端：左に「閉じる」、右に「決定」。どちらも幅を取った大きなボタン */
+  .p-menu-pick__footer {
+    justify-content: space-between;
+  }
+
+  .p-menu-pick__button {
+    min-width: var(--menu-pick-button-w);
+  }
+
+  .p-menu-pick__button--close {
+    border-color: var(--color-bg-hover);
+    background: var(--color-bg-hover);
   }
 
   /* ---------- S5 詳細設定 ---------- */
