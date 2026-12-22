@@ -1144,7 +1144,7 @@
 
   .p-action__mode {
     border-color: var(--color-main);
-    color: var(--color-main-strong);
+    color: var(--color-main);
   }
 
   /* そのタブに決まったアクションがある：タブの名前の右上に緑の点（読み上げでは「設定あり」） */
@@ -1194,15 +1194,18 @@
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
     text-align: center;
 
+    /* 乗せたとき：今の管理画面と同じく、緑の枠と文字（灰色にはしない。ログ #111） */
     &:hover {
-      background: var(--color-bg-hover);
+      border-color: var(--color-main);
+      background: var(--color-main-weak);
+      color: var(--color-main);
     }
 
-    /* 選んでいる友だちアクション・LINE URLスキーム：緑の枠と文字、右上にチェック */
+    /* 選んでいる友だちアクション・LINE URLスキーム：緑の枠と文字、右上にチェック。文字はメインの緑（ログ #111） */
     &[aria-pressed="true"] {
       border-color: var(--color-main);
       background: var(--color-main-weak);
-      color: var(--color-main-strong);
+      color: var(--color-main);
       font-weight: var(--font-weight-semibold);
 
       & .p-action__tile-check {
