@@ -2376,13 +2376,10 @@
     text-decoration: none;
   }
 
-  /* 管理名：今の管理画面と同じく、下線なしの青い太字。乗せたときだけ下線（ログ #118） */
+  /* 管理名：今の管理画面と同じく、下線なしの青い太字。乗せても下線は付けない（行のどこを押しても開くので、
+     管理名だけがリンクに見えないように。ログ #118・#119） */
   .p-list__link-name {
     color: var(--color-link);
-
-    .p-list__link:hover & {
-      text-decoration: underline;
-    }
   }
 
   .p-list__thumb {
@@ -2509,12 +2506,13 @@
     color: var(--color-white);
     font-weight: var(--font-weight-semibold);
 
-    &:hover {
+    /* 乗せたときの色は、押せるときだけ。押せないときに一括削除だけ赤くなっていた（ログ #119） */
+    &:hover:not(:disabled) {
       border-color: var(--color-link-strong);
       background: var(--color-link-strong);
     }
 
-    &[data-bulk="delete"] {
+    &[data-bulk="delete"]:not(:disabled) {
       border-color: var(--color-error);
       background: var(--color-error);
 
