@@ -105,7 +105,13 @@
     <div class="l-main__view" id="editor-view" hidden>
       <div class="l-page-header">
         <div>
-          <p class="l-page-header__crumb">TOP ＞ リッチメニュー 編集</p>
+          <!-- パンくず。区切りの矢印は文字ではなく Lucide の chevron-right（ログ #130） -->
+          <nav class="l-page-header__crumb" aria-label="パンくずリスト">
+            <ol class="l-page-header__crumb-list" role="list">
+              <li>TOP</li>
+              <li aria-current="page"><svg class="l-page-header__crumb-sep" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg>リッチメニュー 編集</li>
+            </ol>
+          </nav>
           <h1 class="l-page-header__title">リッチメニュー 編集</h1>
         </div>
         <div class="l-page-header__meta">
