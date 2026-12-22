@@ -5,14 +5,13 @@ export const SPRITE = '../assets/icons/sprite.svg';
 const areaTemplate = document.getElementById('tpl-menu-area');
 
 // root は <span class="p-menu"><span class="p-menu__grid"></span></span>
-// selected：選んでいる部品（S2 は 'bg' か areas の番号、S4 は areas の番号）。枠で示す
+// selected：選んでいる部品（S2 は 'bg' か areas の番号、S4 は areas の番号）。S2 はほかを薄く暗くし、S4 は枠で示す
 // taps：S4 のタップエリアの表示。エリアに番号と設定状況（data-number、data-status）を付ける
 export function renderMenu(root, menu, { selected = null, taps = false } = {}) {
   root.dataset.layout = menu.layout;
   root.dataset.color = menu.bg;
-  root.dataset.iconStyle = menu.iconStyle ?? 'line';
-  root.dataset.iconStroke = menu.iconStroke ?? 'normal';
   root.toggleAttribute('data-selected', selected === 'bg');
+  root.toggleAttribute('data-has-selection', selected !== null); // S2 は、選んでいる部品のほかを薄く暗くする（ログ #99）
 
   const areas = menu.areas.map((area, index) => {
     const node = areaTemplate.content.firstElementChild.cloneNode(true);
@@ -27,6 +26,7 @@ export function renderMenu(root, menu, { selected = null, taps = false } = {}) {
       node.dataset.status = area.action ? 'set' : 'unset';
     }
     node.querySelector('.p-menu__fg').dataset.color = area.colors.fg;
+    node.querySelector('.p-menu__icon').dataset.color = area.colors.icon ?? area.colors.fg; // アイコンだけ別の色にできる（ログ #99）
 
     // 自分の画像（看板のロゴ、ボタンのアイコン）があれば、アイコンの代わりに出す
     const icon = node.querySelector('.p-menu__icon');

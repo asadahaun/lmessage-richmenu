@@ -1,20 +1,25 @@
 // S2 文字・色・ロゴを編集（docs/04）。
-// 部品（看板・背景・ボタン）を、左のプレビューを直接クリックするかチップで選び、右のパネルで編集する。
-// 変更はその場でプレビューに反映する（1文字ごと）。
-import { applyPalette, partName } from '../templates.js';
+// 部品（看板・背景・ボタン）をチップで選び、右のパネルで編集する。左のプレビューは見るためのもので、押しても何も起きない。
+// 選んでいる部品のほかは、プレビューで薄く暗くして示す（ログ #99）。変更はその場でプレビューに反映する（1文字ごと）。
+// 色は「色を選ぶボタン」から、メニュー用の12色の一覧を開いて選ぶ。一覧は1つだけで、押したボタンの色を変える
+import { partName } from '../templates.js';
 import { iconName } from '../icons.js';
 import { renderMenu, SPRITE } from '../preview.js';
 import { ensureMenu, getState, setState, subscribe, update } from '../state.js';
 
 const EDIT_ROUTES = new Set(['s2', 's3', 's4', 's5', 's6']);
+// 「全体の見た目」の色：すべての部分（看板とボタン）の、どの色をそろえて変えるか
+const ALL_FIELDS = { 'all-bg': 'bg', 'all-fg': 'fg', 'all-icon': 'icon' };
 
 export function initEditScreen() {
   const screen = document.getElementById('screen-s2');
   const preview = screen.querySelector('[data-preview-menu]');
   const chipsRoot = screen.querySelector('[data-part-chips]');
   const chipTemplate = document.getElementById('tpl-part-chip');
-  const palettes = screen.querySelectorAll('[data-palette]');
   const panels = screen.querySelectorAll('[data-part-panel]');
+  const pickers = screen.querySelectorAll('[data-color-field]');
+  const popover = screen.querySelector('[data-color-popover]');
+  const options = popover.querySelectorAll('[data-value]');
 
   // S2 以降を直接開いたときは、編集中のメニューを用意する（state.js）。
   // 「新規作成」から来たときは、S2 でテンプレートを選んだときに用意される（s2-template.js）
@@ -31,43 +36,64 @@ export function initEditScreen() {
   const selectPart = (part) => setState({ selectedPart: part });
   const editArea = (change) => update(({ menu, selectedPart }) => change(menu.areas[selectedPart], menu));
 
-  // プレビューを直接クリック：エリアならその部品、エリアの外（下段の地）なら背景
-  preview.addEventListener('click', (event) => {
-    const area = event.target.closest('.p-menu__area');
-    selectPart(area ? Number(area.dataset.index) : 'bg');
-  });
-
   chipsRoot.addEventListener('click', (event) => {
     const chip = event.target.closest('[data-part]');
     if (chip) selectPart(chip.dataset.part === 'bg' ? 'bg' : Number(chip.dataset.part));
   });
 
-  for (const button of palettes) {
-    button.addEventListener('click', () => update(({ menu }) => applyPalette(menu, button.dataset.palette)));
+  // ---------- 色を選ぶ ----------
+  // 色コードは tokens.css の --menu-color-* から読む（色の値はそこにしか書かない）
+  const rootStyle = getComputedStyle(document.documentElement);
+  const hex = (color) => rootStyle.getPropertyValue(`--menu-color-${color}`).trim();
+  for (const code of popover.querySelectorAll('[data-color-hex]')) {
+    code.textContent = hex(code.dataset.colorHex);
   }
 
-  // 色見本：看板・ボタンの背景色と文字色、下段の背景色。自分で色を変えたら「全体の配色」の選択は外す
-  for (const group of screen.querySelectorAll('.c-swatch-group[data-field]')) {
-    group.addEventListener('click', (event) => {
-      const swatch = event.target.closest('[data-value]');
-      if (!swatch) return;
-      const { field } = group.dataset;
-      update(({ menu, selectedPart }) => {
-        if (field === 'menu-bg') menu.bg = swatch.dataset.value;
-        else menu.areas[selectedPart].colors[field] = swatch.dataset.value;
-        menu.palette = null;
-      });
-    });
+  let activePicker = null; // 一覧を開いたボタン
+  for (const picker of pickers) {
+    picker.addEventListener('click', () => { activePicker = picker; }); // 一覧が開くより先に呼ばれる
   }
 
-  // アイコンの線／塗りと線の太さ：すべてのアイコンにそろえて当てる
-  const menuFields = screen.querySelectorAll('[data-menu-field]');
-  for (const group of menuFields) {
-    group.addEventListener('click', (event) => {
-      const item = event.target.closest('[data-value]');
-      if (item) update(({ menu }) => { menu[group.dataset.menuField] = item.dataset.value; });
+  // 開くとき：見出しを押したボタンの項目名にし、今の色に印を付け、ボタンの下に出す（anchor-name。prototype.css）
+  popover.addEventListener('beforetoggle', (event) => {
+    const isOpen = event.newState === 'open';
+    for (const picker of pickers) {
+      picker.setAttribute('aria-expanded', String(isOpen && picker === activePicker));
+    }
+    if (!isOpen) return;
+    const { menu, selectedPart } = getState();
+    const labelId = activePicker.getAttribute('aria-labelledby').split(' ')[0];
+    popover.querySelector('[data-color-popover-title]').textContent = document.getElementById(labelId).textContent;
+    const { value, others } = colorOf(activePicker.dataset.colorField, menu, selectedPart);
+    for (const option of options) {
+      option.setAttribute('aria-pressed', String(others === 0 && option.dataset.value === value)); // 色が混ざっているときは印を付けない
+    }
+  });
+  // 開いたら今の色（なければ先頭）にフォーカス。Esc や外のクリックで閉じたら、行き場の無いフォーカスをボタンに戻す
+  popover.addEventListener('toggle', (event) => {
+    if (event.newState === 'open') {
+      (popover.querySelector('[aria-pressed="true"]') ?? options[0]).focus();
+    } else if (document.activeElement === document.body || popover.contains(document.activeElement)) {
+      activePicker.focus();
+    }
+  });
+
+  popover.addEventListener('click', (event) => {
+    const option = event.target.closest('[data-value]');
+    if (!option) return;
+    const field = activePicker.dataset.colorField;
+    update(({ menu, selectedPart }) => {
+      if (field in ALL_FIELDS) {
+        for (const area of menu.areas) area.colors[ALL_FIELDS[field]] = option.dataset.value;
+      } else if (field === 'menu-bg') {
+        menu.bg = option.dataset.value;
+      } else {
+        menu.areas[selectedPart].colors[field] = option.dataset.value;
+      }
     });
-  }
+    popover.hidePopover();
+    activePicker.focus();
+  });
 
   // 枠線・角丸
   for (const group of screen.querySelectorAll('.c-segment[data-field]')) {
@@ -133,18 +159,17 @@ export function initEditScreen() {
       chip.setAttribute('aria-pressed', String(String(selectedPart) === chip.dataset.part));
     }
 
-    for (const button of palettes) {
-      button.setAttribute('aria-pressed', String(button.dataset.palette === menu.palette));
-    }
-
-    for (const group of menuFields) {
-      for (const item of group.children) {
-        item.setAttribute('aria-pressed', String(item.dataset.value === menu[group.dataset.menuField]));
-      }
-    }
-
     // 選んだ部品のパネルだけを出し、今の値を入れる
     const area = selectedPart === 'bg' ? null : menu.areas[selectedPart];
+
+    // 色を選ぶボタン：今の色の見本と色コード。「全体の見た目」で部分ごとに色が違うときは、いちばん多い色に「ほかN色」と添える
+    for (const picker of pickers) {
+      const { colorField } = picker.dataset;
+      if (!area && !(colorField in ALL_FIELDS) && colorField !== 'menu-bg') continue; // 隠れている部品の欄
+      const { value, others } = colorOf(colorField, menu, selectedPart);
+      picker.querySelector('[data-color-swatch]').dataset.color = value;
+      picker.querySelector('[data-color-code]').textContent = others ? `${hex(value)} ほか${others}色` : hex(value);
+    }
     const kind = area ? area.kind : 'bg';
     for (const panel of panels) {
       panel.hidden = panel.dataset.partPanel !== kind;
@@ -154,14 +179,22 @@ export function initEditScreen() {
   });
 }
 
-function fillPanel(panel, menu, area, selectedPart) {
-  for (const group of panel.querySelectorAll('.c-swatch-group[data-field]')) {
-    const value = group.dataset.field === 'menu-bg' ? menu.bg : area.colors[group.dataset.field];
-    for (const swatch of group.children) {
-      swatch.setAttribute('aria-pressed', String(swatch.dataset.value === value));
+// 色を選ぶボタンの今の色。value：色（「全体の見た目」は、いちばん多くの部分が使っている色）、others：ほかに使っている色の数
+function colorOf(field, menu, selectedPart) {
+  if (field in ALL_FIELDS) {
+    const counts = new Map();
+    for (const area of menu.areas) {
+      const color = area.colors[ALL_FIELDS[field]];
+      counts.set(color, (counts.get(color) ?? 0) + 1);
     }
+    const [value] = [...counts].sort((a, b) => b[1] - a[1])[0];
+    return { value, others: counts.size - 1 };
   }
+  if (field === 'menu-bg') return { value: menu.bg, others: 0 };
+  return { value: menu.areas[selectedPart].colors[field], others: 0 };
+}
 
+function fillPanel(panel, menu, area, selectedPart) {
   if (!area) {
     panel.querySelector('[data-bg-title]').textContent = partName(menu, 'bg');
     return;
@@ -191,7 +224,10 @@ function fillPanel(panel, menu, area, selectedPart) {
     panel.querySelector('[data-logo-remove]').hidden = !area.image;
     panel.querySelector('[data-icon-row]').hidden = Boolean(area.image);
     panel.querySelector('[data-icon-remove]').hidden = !area.icon;
-  } else {
+  }
+  // アイコンの色は、アイコンを出しているときだけ（ロゴや自分の画像は色を変えられない）
+  panel.querySelector('[data-icon-color-row]').hidden = Boolean(area.image) || !area.icon;
+  if (area.kind !== 'head') {
     panel.querySelector('[data-button-title]').textContent = partName(menu, selectedPart);
   }
 

@@ -332,37 +332,124 @@
     color: var(--color-text-sub);
   }
 
-  /* ---------- 色見本 ---------- */
-  .c-swatch-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
+  /* ---------- 色を選ぶボタンと色の一覧（S2。ログ #99） ----------
+     ボタンには今の色の見本と色コードを出す。押すと、ボタンの下にメニュー用の12色の一覧を開く（popover。Esc と外のクリックで閉じる） */
+  .c-color-picker {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--control-h-md);
+    padding: 0 var(--space-3) 0 var(--space-2);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    color: var(--color-text);
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+
+    /* 一覧を開いているボタン。一覧はこのボタンの下に出す（anchor-name。対応していないブラウザでは画面の中央に出る） */
+    &[aria-expanded="true"] {
+      border-color: var(--color-main);
+      anchor-name: --color-picker;
+    }
   }
 
-  .c-swatch {
+  .c-color-picker__swatch {
+    width: var(--swatch-size);
+    height: var(--swatch-size);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--menu-color);
+  }
+
+  .c-color-picker__code,
+  .c-color-option__code {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .c-color-picker__caret {
+    color: var(--color-text-sub);
+  }
+
+  .c-color-popover {
+    position-anchor: --color-picker;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-block;
+    margin: var(--space-1) 0;
+    padding: var(--space-3);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    box-shadow: var(--shadow-modal);
+    color: var(--color-text);
+
+    /* 閉じているときはブラウザが隠す。display は開いているときだけ書く */
+    &:popover-open {
+      display: grid;
+      gap: var(--space-2);
+    }
+  }
+
+  .c-color-popover__title {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .c-color-popover__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1) var(--space-2);
+  }
+
+  /* 色の一覧の1行：見本・名前・色コード。選択中は薄い緑の地とチェック */
+  .c-color-option {
+    display: grid;
+    grid-template-columns: var(--swatch-size) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--control-h-sm);
+    padding: 0 var(--space-2);
+    border: none;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--color-text);
+    text-align: start;
+    white-space: nowrap;
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--color-main-weak);
+      font-weight: var(--font-weight-semibold);
+
+      & .c-color-option__check {
+        visibility: visible;
+      }
+    }
+  }
+
+  .c-color-option__swatch {
     display: grid;
     place-items: center;
     width: var(--swatch-size);
     height: var(--swatch-size);
-    padding: 0;
     border: var(--border-w) solid var(--color-border);
     border-radius: var(--radius-pill);
     background: var(--menu-color);
     color: var(--menu-on-color);
+  }
 
-    & .c-swatch__check {
-      visibility: hidden;
-    }
+  .c-color-option__check {
+    visibility: hidden;
+  }
 
-    /* 選択中：mainのリング（間を2px空ける）＋チェック */
-    &[aria-pressed="true"] {
-      outline: var(--border-w-strong) solid var(--color-main);
-      outline-offset: var(--border-w-strong);
-
-      & .c-swatch__check {
-        visibility: visible;
-      }
-    }
+  .c-color-option__code {
+    color: var(--color-text-sub);
   }
 
   /* メニュー画像の色の対応表。data-color を付けた要素は --menu-color（地）と --menu-on-color（その上の文字）を持つ */

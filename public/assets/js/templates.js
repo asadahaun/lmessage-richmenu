@@ -9,7 +9,7 @@ export const INDUSTRY_NAMES = {
   salon: '美容室・サロン', restaurant: '飲食店', school: 'スクール・教室', clinic: '整体・クリニック', other: 'その他',
 };
 
-// 「全体の配色」（S2）。light：明るい地、dark：濃い地と文字、headFg：看板の文字（省略時は dark）
+// テンプレートの配色（S2 のカードの色違い）。light：明るい地、dark：濃い地と文字、headFg：看板の文字（省略時は dark）
 export const PALETTES = [
   { id: 'kinari-blue', name: 'キナリ×ブルー', light: 'kinari', dark: 'blue', headFg: 'dusty-blue' },
   { id: 'white-black', name: 'ホワイト×ブラック', light: 'white', dark: 'black' },
@@ -38,17 +38,24 @@ export const TEMPLATE_CHOICES = [
   ...EXTRA_PALETTES.flatMap((palette) => LAYOUTS.map((layout) => ({ layout, palette: palette[layout], colorName: COLOR_NAMES[palette[layout]] }))),
 ];
 
-// カードの型と配色で、メニューを作る
+// カードの型と配色で、メニューを作る。どのカードから作ったかを source.palette に残す
 export function buildChoice(industryId, { layout, palette }) {
   const menu = buildTemplate(industryId, layout);
-  if (palette) applyPalette(menu, palette);
+  if (palette) {
+    applyPalette(menu, palette);
+    menu.source.palette = palette;
+  }
   return menu;
 }
 
-// 編集中のメニューが、そのカードの型と配色のままか（S2 で選んでいるカードに印を付ける）
+// 編集中のメニューが、そのカードから作ったものか（S2 で選んでいるカードに印を付ける）。
+// 色を自分で変えても、選んだカードの印は外さない（ログ #99）
 export function isChoiceOf(menu, { layout, palette }) {
-  return menu.layout === layout && menu.palette === (palette ?? DEFAULT_PALETTE[layout]);
+  return menu.source.layout === layout && menu.source.palette === (palette ?? DEFAULT_PALETTE[layout]);
 }
+
+// 部品の色：地（bg）・文字（fg）・アイコン（icon）。アイコンは初めは文字と同じ色（ログ #99）
+const paint = (bg, fg) => ({ bg, fg, icon: fg });
 const RESERVE_COLORS = { bg: 'charcoal', button: { bg: 'white', fg: 'ink' }, primary: { bg: 'gold', fg: 'charcoal' } };
 
 // 業種ごとの中身。ボタンは [メインテキスト, サブテキスト, アイコン, 役割]。
@@ -94,7 +101,7 @@ export function buildTemplate(industryId, layoutId) {
     sub,
     icon,
     image: null, // 自分の画像（S3 でアップロード）
-    colors: { bg: 'white', fg: 'ink' },
+    colors: paint('white', 'ink'),
     border: false,
     radius: 'none',
     initial: layoutId !== 'natural' && index === 0 ? 'url' : 'suggest',
@@ -102,17 +109,14 @@ export function buildTemplate(industryId, layoutId) {
   }));
 
   const areas = layoutId === 'natural'
-    ? [{ kind: 'head', role: 'head', label: content.shopName, sub: '', icon: content.headIcon, image: null, colors: { bg: 'white', fg: 'ink' }, border: false, radius: 'none', initial: 'url', action: null }, ...buttons]
+    ? [{ kind: 'head', role: 'head', label: content.shopName, sub: '', icon: content.headIcon, image: null, colors: paint('white', 'ink'), border: false, radius: 'none', initial: 'url', action: null }, ...buttons]
     : buttons;
 
   const menu = {
-    source: { industry: industryId, layout: layoutId },
+    source: { industry: industryId, layout: layoutId, palette: DEFAULT_PALETTE[layoutId] },
     layout: layoutId,
     name: LAYOUT_NAMES[layoutId],
     bg: 'white',
-    palette: null,
-    iconStyle: 'line', // 'line' | 'fill'（S3。メニュー全体でそろえる）
-    iconStroke: 'normal', // 'thin' | 'normal' | 'bold'
     areas,
   };
 
@@ -121,7 +125,8 @@ export function buildTemplate(industryId, layoutId) {
   } else {
     menu.bg = RESERVE_COLORS.bg;
     for (const area of menu.areas) {
-      area.colors = { ...(area.primary ? RESERVE_COLORS.primary : RESERVE_COLORS.button) };
+      const { bg, fg } = area.primary ? RESERVE_COLORS.primary : RESERVE_COLORS.button;
+      area.colors = paint(bg, fg);
     }
   }
   return menu;
@@ -159,10 +164,9 @@ export function applyEdits(menu, { fields, actions }) {
   return menu;
 }
 
-// 「全体の配色」を当てる。看板・下段・ボタンの色をまとめて変える（docs/04 の S2）
+// テンプレートの配色を当てる。看板・下段・ボタンの色をまとめて変える（docs/04 の S2）
 export function applyPalette(menu, paletteId) {
   const { light, dark, headFg = dark } = PALETTES.find((palette) => palette.id === paletteId);
-  menu.palette = paletteId;
 
   // ナチュラルと予約重視は濃い地にボタンを白く浮かせる。ベーシックは明るい地に白いボタン
   menu.bg = menu.layout === 'basic' ? light : dark;
@@ -170,11 +174,11 @@ export function applyPalette(menu, paletteId) {
 
   for (const area of menu.areas) {
     if (area.kind === 'head') {
-      area.colors = { bg: light, fg: headFg };
+      area.colors = paint(light, headFg);
     } else if (area.primary) {
-      area.colors = menu.layout === 'reserve' ? { bg: light, fg: dark } : { bg: dark, fg: 'white' };
+      area.colors = menu.layout === 'reserve' ? paint(light, dark) : paint(dark, 'white');
     } else {
-      area.colors = { bg: plainBg, fg: dark };
+      area.colors = paint(plainBg, dark);
     }
   }
 }

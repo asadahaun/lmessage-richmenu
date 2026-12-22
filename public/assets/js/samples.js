@@ -1,6 +1,6 @@
 // 一覧（S7）に最初から並べておくサンプルのメニュー。
 // 表示・停止や入れ替わりの確認を試せるように、表示中のものと、停止したものを1つずつ用意する。
-import { applyPalette, buildTemplate, suggestedTemplate } from './templates.js';
+import { buildChoice, suggestedTemplate } from './templates.js';
 
 const INDUSTRY = 'salon';
 
@@ -18,8 +18,7 @@ export function sampleMenus(newDraft) {
 }
 
 function sampleMenu({ id, name, folderId, date, layout, palette }, { edits, settings }) {
-  const menu = buildTemplate(INDUSTRY, layout);
-  applyPalette(menu, palette);
+  const menu = buildChoice(INDUSTRY, { layout, palette });
   for (const area of menu.areas) {
     area.action = area.initial === 'url'
       ? { type: 'url', url: 'https://example.com/reserve' }

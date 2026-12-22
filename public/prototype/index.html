@@ -160,7 +160,7 @@
                 <figure class="c-phone">
                   <figcaption class="c-phone__label">プレビュー</figcaption>
                   <div></div>
-                  <div class="c-phone__menu p-menu p-menu--editable" data-preview-menu><div class="p-menu__grid"></div></div>
+                  <div class="c-phone__menu p-menu p-menu--spotlight" data-preview-menu><div class="p-menu__grid"></div></div>
                   <p class="c-phone__menu p-preview-empty" data-preview-empty hidden>テンプレートを<br>選んでください</p>
                   <div class="c-phone__bar">◀ お問合せ ／ メニュー ▲</div>
                 </figure>
@@ -192,55 +192,33 @@
 
                 <div class="p-edit" data-edit-body>
 
-                <!-- 全体に効くものを1か所に集める。線／塗りと線の太さも、すべてのアイコンにそろえて当たる（ログ #69） -->
+                <!-- 全体に効くものを1か所に集める。背景・文字・アイコンの色を、すべての部分にまとめて当てる（ログ #99） -->
                 <section class="p-panel-section" aria-labelledby="s2-palette-title">
-                  <h3 class="p-panel-section__title" id="s2-palette-title" tabindex="-1">全体の見た目<span class="p-panel-section__note">すべての部分の色とアイコンをまとめて変えます</span></h3>
-                  <div class="p-look">
-                    <div class="p-part-panel__row">
-                      <p class="p-part-panel__label" id="s2-palette">配色</p>
-                      <div class="p-palette-group" role="group" aria-labelledby="s2-palette">
-                        <button type="button" class="p-palette" data-palette="kinari-blue" aria-pressed="false" aria-label="キナリ×ブルー" title="キナリ×ブルー"><span data-color="kinari"></span><span data-color="blue"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                        <button type="button" class="p-palette" data-palette="white-black" aria-pressed="false" aria-label="ホワイト×ブラック" title="ホワイト×ブラック"><span data-color="white"></span><span data-color="black"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                        <button type="button" class="p-palette" data-palette="beige-brown" aria-pressed="false" aria-label="ベージュ×ブラウン" title="ベージュ×ブラウン"><span data-color="beige"></span><span data-color="brown"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                        <button type="button" class="p-palette" data-palette="mint-green" aria-pressed="false" aria-label="ミント×グリーン" title="ミント×グリーン"><span data-color="mint"></span><span data-color="green"></span><svg class="c-icon c-icon--sm p-palette__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      </div>
-                    </div>
-                    <div class="p-look__group">
-                      <div class="p-part-panel__row">
-                        <p class="p-part-panel__label" id="s2-iconStyle">アイコン</p>
-                        <div class="c-segment c-segment--small" role="group" aria-labelledby="s2-iconStyle" data-menu-field="iconStyle"><button type="button" class="c-segment__item" data-value="line" aria-pressed="false">線</button><button type="button" class="c-segment__item" data-value="fill" aria-pressed="false">塗り</button></div>
-                      </div>
-                      <div class="p-part-panel__row">
-                        <p class="p-part-panel__label" id="s2-iconStroke">線の太さ</p>
-                        <div class="c-segment c-segment--small" role="group" aria-labelledby="s2-iconStroke" data-menu-field="iconStroke"><button type="button" class="c-segment__item" data-value="thin" aria-pressed="false">細</button><button type="button" class="c-segment__item" data-value="normal" aria-pressed="false">標準</button><button type="button" class="c-segment__item" data-value="bold" aria-pressed="false">太</button></div>
-                      </div>
-                    </div>
+                  <h3 class="p-panel-section__title" id="s2-palette-title" tabindex="-1">全体の見た目</h3>
+                  <div class="p-colors">
+                  <div class="p-part-panel__row">
+                    <p class="p-part-panel__label" id="s2-look-bg">背景</p>
+                    <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-look-bg s2-look-bg-value" data-color-field="all-bg"><span class="c-color-picker__swatch" data-color-swatch></span><span class="c-color-picker__code" id="s2-look-bg-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
+                  </div>
+                  <div class="p-part-panel__row">
+                    <p class="p-part-panel__label" id="s2-look-fg">文字</p>
+                    <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-look-fg s2-look-fg-value" data-color-field="all-fg"><span class="c-color-picker__swatch" data-color-swatch></span><span class="c-color-picker__code" id="s2-look-fg-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
+                  </div>
+                  <div class="p-part-panel__row">
+                    <p class="p-part-panel__label" id="s2-look-icon">アイコン</p>
+                    <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-look-icon s2-look-icon-value" data-color-field="all-icon"><span class="c-color-picker__swatch" data-color-swatch></span><span class="c-color-picker__code" id="s2-look-icon-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
+                  </div>
                   </div>
                 </section>
 
                 <section class="p-panel-section" aria-labelledby="s2-part-title">
-                  <h3 class="p-panel-section__title" id="s2-part-title">編集する部分<span class="p-panel-section__note">左のプレビューで編集したい部分をクリックするか、ここから選びます</span></h3>
+                  <h3 class="p-panel-section__title" id="s2-part-title">編集する部分</h3>
                   <div class="c-chip-group" role="group" aria-labelledby="s2-part-title" data-part-chips></div>
                 </section>
 
                 <!-- 看板 -->
                 <section class="p-part-panel" data-part-panel="head" aria-labelledby="s2-head-title" hidden>
                   <h3 class="p-part-panel__title" id="s2-head-title">看板</h3>
-                  <div class="p-part-panel__row">
-                    <p class="p-part-panel__label" id="s2-head-bg">背景色</p>
-                    <div class="c-swatch-group" role="group" aria-labelledby="s2-head-bg" data-field="bg">
-                      <button type="button" class="c-swatch" data-color="white" data-value="white" aria-pressed="false" aria-label="ホワイト" title="ホワイト"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="kinari" data-value="kinari" aria-pressed="false" aria-label="キナリ" title="キナリ"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="beige" data-value="beige" aria-pressed="false" aria-label="ベージュ" title="ベージュ"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="mint" data-value="mint" aria-pressed="false" aria-label="ミント" title="ミント"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="blue" data-value="blue" aria-pressed="false" aria-label="ブルー" title="ブルー"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="black" data-value="black" aria-pressed="false" aria-label="ブラック" title="ブラック"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="brown" data-value="brown" aria-pressed="false" aria-label="ブラウン" title="ブラウン"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="green" data-value="green" aria-pressed="false" aria-label="グリーン" title="グリーン"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="charcoal" data-value="charcoal" aria-pressed="false" aria-label="チャコール" title="チャコール"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="gold" data-value="gold" aria-pressed="false" aria-label="ゴールド" title="ゴールド"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                    </div>
-                  </div>
                   <!-- ロゴがあるときは、看板にはロゴだけが出るので隠す（s2-edit.js） -->
                   <div class="p-part-panel__row" data-icon-row>
                     <p class="p-part-panel__label">アイコン</p>
@@ -264,18 +242,19 @@
                     <div class="c-field__label-row"><label for="s2-shop-name">店名テキスト</label><span class="c-field__count" aria-hidden="true"><span data-count="label"></span> / 20</span></div>
                     <input class="c-input" id="s2-shop-name" type="text" maxlength="20" data-text="label">
                   </div>
-                  <div class="p-part-panel__row">
-                    <p class="p-part-panel__label" id="s2-head-fg">文字色</p>
-                    <div class="c-swatch-group" role="group" aria-labelledby="s2-head-fg" data-field="fg">
-                      <button type="button" class="c-swatch" data-color="ink" data-value="ink" aria-pressed="false" aria-label="インク" title="インク"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="white" data-value="white" aria-pressed="false" aria-label="ホワイト" title="ホワイト"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="dusty-blue" data-value="dusty-blue" aria-pressed="false" aria-label="ダスティブルー" title="ダスティブルー"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="blue" data-value="blue" aria-pressed="false" aria-label="ブルー" title="ブルー"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="black" data-value="black" aria-pressed="false" aria-label="ブラック" title="ブラック"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="brown" data-value="brown" aria-pressed="false" aria-label="ブラウン" title="ブラウン"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="green" data-value="green" aria-pressed="false" aria-label="グリーン" title="グリーン"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="charcoal" data-value="charcoal" aria-pressed="false" aria-label="チャコール" title="チャコール"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="gold" data-value="gold" aria-pressed="false" aria-label="ゴールド" title="ゴールド"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+                  <!-- 色は3つを横に並べる（ログ #99） -->
+                  <div class="p-colors">
+                    <div class="p-part-panel__row">
+                      <p class="p-part-panel__label" id="s2-head-bg">背景色</p>
+                      <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-head-bg s2-head-bg-value" data-color-field="bg"><span class="c-color-picker__swatch" data-color-swatch></span><span class="c-color-picker__code" id="s2-head-bg-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
+                    </div>
+                    <div class="p-part-panel__row">
+                      <p class="p-part-panel__label" id="s2-head-fg">文字色</p>
+                      <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-head-fg s2-head-fg-value" data-color-field="fg"><span class="c-color-picker__swatch" data-color-swatch></span><span class="c-color-picker__code" id="s2-head-fg-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
+                    </div>
+                    <div class="p-part-panel__row" data-icon-color-row>
+                      <p class="p-part-panel__label" id="s2-head-icon">アイコンの色</p>
+                      <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-head-icon s2-head-icon-value" data-color-field="icon"><span class="c-color-picker__swatch" data-color-swatch></span><span class="c-color-picker__code" id="s2-head-icon-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
                     </div>
                   </div>
                 </section>
@@ -285,18 +264,7 @@
                   <h3 class="p-part-panel__title" id="s2-bg-title" data-bg-title>背景</h3>
                   <div class="p-part-panel__row">
                     <p class="p-part-panel__label" id="s2-bg-color">背景色</p>
-                    <div class="c-swatch-group" role="group" aria-labelledby="s2-bg-color" data-field="menu-bg">
-                      <button type="button" class="c-swatch" data-color="white" data-value="white" aria-pressed="false" aria-label="ホワイト" title="ホワイト"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="kinari" data-value="kinari" aria-pressed="false" aria-label="キナリ" title="キナリ"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="beige" data-value="beige" aria-pressed="false" aria-label="ベージュ" title="ベージュ"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="mint" data-value="mint" aria-pressed="false" aria-label="ミント" title="ミント"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="blue" data-value="blue" aria-pressed="false" aria-label="ブルー" title="ブルー"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="black" data-value="black" aria-pressed="false" aria-label="ブラック" title="ブラック"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="brown" data-value="brown" aria-pressed="false" aria-label="ブラウン" title="ブラウン"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="green" data-value="green" aria-pressed="false" aria-label="グリーン" title="グリーン"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="charcoal" data-value="charcoal" aria-pressed="false" aria-label="チャコール" title="チャコール"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="gold" data-value="gold" aria-pressed="false" aria-label="ゴールド" title="ゴールド"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                    </div>
+                    <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-bg-color s2-bg-color-value" data-color-field="menu-bg"><span class="c-color-picker__swatch" data-color-swatch></span><span class="c-color-picker__code" id="s2-bg-color-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
                   </div>
                 </section>
 
@@ -319,33 +287,18 @@
                     <div class="c-field__label-row"><label for="s2-sub-text">サブテキスト（なくても可）</label><span class="c-field__count" aria-hidden="true"><span data-count="sub"></span> / 12</span></div>
                     <input class="c-input" id="s2-sub-text" type="text" maxlength="12" data-text="sub">
                   </div>
-                  <div class="p-part-panel__row">
-                    <p class="p-part-panel__label" id="s2-button-bg">背景色</p>
-                    <div class="c-swatch-group" role="group" aria-labelledby="s2-button-bg" data-field="bg">
-                      <button type="button" class="c-swatch" data-color="white" data-value="white" aria-pressed="false" aria-label="ホワイト" title="ホワイト"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="kinari" data-value="kinari" aria-pressed="false" aria-label="キナリ" title="キナリ"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="beige" data-value="beige" aria-pressed="false" aria-label="ベージュ" title="ベージュ"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="mint" data-value="mint" aria-pressed="false" aria-label="ミント" title="ミント"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="blue" data-value="blue" aria-pressed="false" aria-label="ブルー" title="ブルー"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="black" data-value="black" aria-pressed="false" aria-label="ブラック" title="ブラック"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="brown" data-value="brown" aria-pressed="false" aria-label="ブラウン" title="ブラウン"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="green" data-value="green" aria-pressed="false" aria-label="グリーン" title="グリーン"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="charcoal" data-value="charcoal" aria-pressed="false" aria-label="チャコール" title="チャコール"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="gold" data-value="gold" aria-pressed="false" aria-label="ゴールド" title="ゴールド"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+                  <div class="p-colors">
+                    <div class="p-part-panel__row">
+                      <p class="p-part-panel__label" id="s2-button-bg">背景色</p>
+                      <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-button-bg s2-button-bg-value" data-color-field="bg"><span class="c-color-picker__swatch" data-color-swatch></span><span class="c-color-picker__code" id="s2-button-bg-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
                     </div>
-                  </div>
-                  <div class="p-part-panel__row">
-                    <p class="p-part-panel__label" id="s2-button-fg">文字色</p>
-                    <div class="c-swatch-group" role="group" aria-labelledby="s2-button-fg" data-field="fg">
-                      <button type="button" class="c-swatch" data-color="ink" data-value="ink" aria-pressed="false" aria-label="インク" title="インク"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="white" data-value="white" aria-pressed="false" aria-label="ホワイト" title="ホワイト"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="dusty-blue" data-value="dusty-blue" aria-pressed="false" aria-label="ダスティブルー" title="ダスティブルー"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="blue" data-value="blue" aria-pressed="false" aria-label="ブルー" title="ブルー"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="black" data-value="black" aria-pressed="false" aria-label="ブラック" title="ブラック"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="brown" data-value="brown" aria-pressed="false" aria-label="ブラウン" title="ブラウン"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="green" data-value="green" aria-pressed="false" aria-label="グリーン" title="グリーン"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="charcoal" data-value="charcoal" aria-pressed="false" aria-label="チャコール" title="チャコール"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
-                      <button type="button" class="c-swatch" data-color="gold" data-value="gold" aria-pressed="false" aria-label="ゴールド" title="ゴールド"><svg class="c-icon c-icon--sm c-swatch__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></button>
+                    <div class="p-part-panel__row">
+                      <p class="p-part-panel__label" id="s2-button-fg">文字色</p>
+                      <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-button-fg s2-button-fg-value" data-color-field="fg"><span class="c-color-picker__swatch" data-color-swatch></span><span class="c-color-picker__code" id="s2-button-fg-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
+                    </div>
+                    <div class="p-part-panel__row" data-icon-color-row>
+                      <p class="p-part-panel__label" id="s2-button-icon">アイコンの色</p>
+                      <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-button-icon s2-button-icon-value" data-color-field="icon"><span class="c-color-picker__swatch" data-color-swatch></span><span class="c-color-picker__code" id="s2-button-icon-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
                     </div>
                   </div>
                   <div class="p-part-panel__pair">
@@ -371,6 +324,25 @@
               <a class="c-button c-button--primary" href="#s4" data-s2-next hidden>次へ<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></a>
             </div>
           </footer>
+
+          <!-- 色を選ぶ一覧。どの「色を選ぶボタン」からも、この1つを開く（ログ #99）。色コードは s2-edit.js が tokens.css から読んで入れる -->
+          <div class="c-color-popover" id="s2-color-popover" popover data-color-popover>
+            <p class="c-color-popover__title" id="s2-color-popover-title" data-color-popover-title>色</p>
+            <div class="c-color-popover__list" role="group" aria-labelledby="s2-color-popover-title">
+              <button type="button" class="c-color-option" data-value="white" aria-pressed="false"><span class="c-color-option__swatch" data-color="white"><svg class="c-icon c-icon--sm c-color-option__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span><span class="c-color-option__name">ホワイト</span><span class="c-color-option__code" data-color-hex="white"></span></button>
+              <button type="button" class="c-color-option" data-value="kinari" aria-pressed="false"><span class="c-color-option__swatch" data-color="kinari"><svg class="c-icon c-icon--sm c-color-option__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span><span class="c-color-option__name">キナリ</span><span class="c-color-option__code" data-color-hex="kinari"></span></button>
+              <button type="button" class="c-color-option" data-value="beige" aria-pressed="false"><span class="c-color-option__swatch" data-color="beige"><svg class="c-icon c-icon--sm c-color-option__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span><span class="c-color-option__name">ベージュ</span><span class="c-color-option__code" data-color-hex="beige"></span></button>
+              <button type="button" class="c-color-option" data-value="mint" aria-pressed="false"><span class="c-color-option__swatch" data-color="mint"><svg class="c-icon c-icon--sm c-color-option__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span><span class="c-color-option__name">ミント</span><span class="c-color-option__code" data-color-hex="mint"></span></button>
+              <button type="button" class="c-color-option" data-value="gold" aria-pressed="false"><span class="c-color-option__swatch" data-color="gold"><svg class="c-icon c-icon--sm c-color-option__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span><span class="c-color-option__name">ゴールド</span><span class="c-color-option__code" data-color-hex="gold"></span></button>
+              <button type="button" class="c-color-option" data-value="dusty-blue" aria-pressed="false"><span class="c-color-option__swatch" data-color="dusty-blue"><svg class="c-icon c-icon--sm c-color-option__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span><span class="c-color-option__name">ダスティブルー</span><span class="c-color-option__code" data-color-hex="dusty-blue"></span></button>
+              <button type="button" class="c-color-option" data-value="blue" aria-pressed="false"><span class="c-color-option__swatch" data-color="blue"><svg class="c-icon c-icon--sm c-color-option__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span><span class="c-color-option__name">ブルー</span><span class="c-color-option__code" data-color-hex="blue"></span></button>
+              <button type="button" class="c-color-option" data-value="green" aria-pressed="false"><span class="c-color-option__swatch" data-color="green"><svg class="c-icon c-icon--sm c-color-option__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span><span class="c-color-option__name">グリーン</span><span class="c-color-option__code" data-color-hex="green"></span></button>
+              <button type="button" class="c-color-option" data-value="brown" aria-pressed="false"><span class="c-color-option__swatch" data-color="brown"><svg class="c-icon c-icon--sm c-color-option__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span><span class="c-color-option__name">ブラウン</span><span class="c-color-option__code" data-color-hex="brown"></span></button>
+              <button type="button" class="c-color-option" data-value="charcoal" aria-pressed="false"><span class="c-color-option__swatch" data-color="charcoal"><svg class="c-icon c-icon--sm c-color-option__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span><span class="c-color-option__name">チャコール</span><span class="c-color-option__code" data-color-hex="charcoal"></span></button>
+              <button type="button" class="c-color-option" data-value="black" aria-pressed="false"><span class="c-color-option__swatch" data-color="black"><svg class="c-icon c-icon--sm c-color-option__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span><span class="c-color-option__name">ブラック</span><span class="c-color-option__code" data-color-hex="black"></span></button>
+              <button type="button" class="c-color-option" data-value="ink" aria-pressed="false"><span class="c-color-option__swatch" data-color="ink"><svg class="c-icon c-icon--sm c-color-option__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span><span class="c-color-option__name">インク</span><span class="c-color-option__code" data-color-hex="ink"></span></button>
+            </div>
+          </div>
         </section>
 
         <!-- S4 タップエリアとアクション -->

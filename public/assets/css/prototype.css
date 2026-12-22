@@ -66,6 +66,13 @@
     width: var(--stepper-w);
   }
 
+  /* 色の一覧は、画面では popover で開く。部品一覧では開いたときの見た目をそのまま並べる */
+  .p-catalog__popover {
+    display: grid;
+    justify-self: start;
+    gap: var(--space-2);
+  }
+
   /* ---------- 編集画面の作業領域：左にスマホプレビュー、右に設定パネル ---------- */
   .p-workspace {
     display: grid;
@@ -166,7 +173,6 @@
   }
 
   .p-menu__area {
-    --area-bg: var(--menu-color); /* 塗りのアイコンの中の色に使う */
     position: relative;
     display: grid;
     place-items: center;
@@ -212,27 +218,10 @@
     object-fit: contain;
   }
 
+  /* アイコンは文字と別の色にできる（data-color。ログ #99） */
   .p-menu__icon {
-    stroke-width: var(--menu-stroke-normal);
-  }
-
-  /* アイコンのスタイルと線の太さ（S2 の「全体の見た目」。メニュー全体でそろえる）。サムネイルと S3 の一覧でも使う */
-  :is(.p-menu, .p-icon-grid) {
-    &[data-icon-stroke="thin"] :is(.p-menu__icon, .p-icon-option__icon) {
-      stroke-width: var(--menu-stroke-thin);
-    }
-
-    &[data-icon-stroke="bold"] :is(.p-menu__icon, .p-icon-option__icon) {
-      stroke-width: var(--menu-stroke-bold);
-    }
-  }
-
-  /* 塗り：Lucide には塗りのアイコンが無いため、文字色の丸の中に地の色で線を描く（ログ #35） */
-  .p-menu[data-icon-style="fill"] .p-menu__icon {
-    padding: calc(var(--menu-icon) * 0.18);
-    border-radius: var(--radius-pill);
-    background: var(--menu-color);
-    color: var(--area-bg);
+    stroke-width: var(--menu-stroke);
+    color: var(--menu-color);
   }
 
   .p-menu__label {
@@ -732,18 +721,25 @@
     gap: var(--space-6);
   }
 
-  /* ---------- S2 プレビューで部品を選ぶ ---------- */
-  .p-menu--editable {
-    cursor: pointer;
-
-    & .p-menu__area:hover {
-      outline: var(--border-w) dashed var(--color-main);
-      outline-offset: calc(var(--border-w) * -1);
-    }
+  /* ---------- S2 選んでいる部品：ほかの部品を薄く暗くして沈める（ログ #99） ----------
+     緑の枠や緑の膜は使わない。選んだ部品の色が、そのままの色で見えるようにするため。
+     「背景」を選んだときは、ボタンと看板をすべて沈め、地だけを残す。名前は右のチップとパネルの見出しに文字で出す（色だけで示さない） */
+  .p-menu--spotlight .p-menu__area::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-preview-dim);
+    opacity: 0;
+    transition: opacity var(--dur-fast);
+    pointer-events: none;
   }
 
-  /* 選んでいる部品・エリア：緑の枠。名前は右のチップとパネルの見出しに文字で出す（色だけで示さない。ログ #55） */
-  :is(.p-menu[data-selected], .p-menu__area[data-selected]) {
+  .p-menu--spotlight[data-has-selection] .p-menu__area:not([data-selected])::after {
+    opacity: 1;
+  }
+
+  /* S4 で選んでいるエリア：緑の枠。名前は右のパネルの見出しに文字で出す（色だけで示さない。ログ #55） */
+  :where(.p-menu--taps) .p-menu__area[data-selected] {
     outline: var(--border-w-strong) solid var(--color-main);
     outline-offset: calc(var(--border-w-strong) * -1);
   }
@@ -783,55 +779,11 @@
   }
 
   /* ---------- S2 文字・色・ロゴを編集 ---------- */
-  /* 全体の見た目：配色とアイコンの設定を横に並べる。入りきらなければ、アイコンの2つをまとめて次の行に送る */
-  .p-look,
-  .p-look__group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: start;
-    gap: var(--space-2) var(--space-6);
-  }
-
-  .p-palette-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  /* 配色の見本：左に明るい地、右に濃い色。選択中は枠とチェック */
-  .p-palette {
-    position: relative;
-    display: flex;
-    padding: 0;
-    overflow: hidden;
-    border: var(--border-w) solid var(--color-border);
-    border-radius: var(--radius-sm);
-    background: none;
-
-    & > [data-color] {
-      width: var(--swatch-size);
-      height: var(--icon-lg);
-      background: var(--menu-color);
-    }
-
-    & .p-palette__check {
-      position: absolute;
-      inset: 0;
-      margin: auto;
-      border-radius: var(--radius-pill);
-      background: var(--color-main);
-      color: var(--color-white);
-      visibility: hidden;
-    }
-
-    &[aria-pressed="true"] {
-      border-color: var(--color-main);
-      box-shadow: 0 0 0 var(--border-w) var(--color-main);
-
-      & .p-palette__check {
-        visibility: visible;
-      }
-    }
+  /* 色の欄（全体の見た目、看板とボタン）：背景・文字・アイコンの色を横に並べる。入りきらなければ、列をそろえたまま次の行に送る */
+  .p-colors {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); /* 1280px の画面でも3つが1行に収まる幅 */
+    gap: var(--space-3);
   }
 
   .p-part-panel {
@@ -992,16 +944,8 @@
   .p-icon-option__img {
     width: 44%;
     height: 44%;
-    stroke-width: var(--menu-stroke-normal);
+    stroke-width: var(--menu-stroke);
     object-fit: contain;
-  }
-
-  /* 一覧でも塗りの見え方を出す */
-  .p-icon-grid[data-icon-style="fill"] .p-icon-option__icon {
-    padding: 8%;
-    border-radius: var(--radius-pill);
-    background: var(--color-text);
-    color: var(--color-white);
   }
 
   .p-icon-footer {

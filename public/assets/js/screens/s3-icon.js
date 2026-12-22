@@ -2,7 +2,7 @@
 // 候補はボタンの文言から日本語の言い換え辞書で出す（ルール。ログ #12）。
 // 「このアイコンにする」で確定、キャンセルでは何も変えない。線／塗りと線の太さは、S2 の「全体の見た目」で変える（ログ #69）。
 import { ICONS, INDUSTRY_ICONS, iconName, searchIcons, suggestIcons } from '../icons.js';
-import { HAS_OWN_CONTENT, INDUSTRY_NAMES, PALETTES, partName } from '../templates.js';
+import { HAS_OWN_CONTENT, INDUSTRY_NAMES, partName } from '../templates.js';
 import { SPRITE } from '../preview.js';
 import { getState, update } from '../state.js';
 import { iconTargetIndex } from './s2-edit.js';
@@ -37,10 +37,7 @@ export function initIconDialog() {
     tabs[0].textContent = `「${words}」に合うもの`;
     tabs[0].hidden = isHead; // 看板の文言は店名なので、言葉からは候補を出せない
     tabs[1].textContent = `${HAS_OWN_CONTENT.has(industry) ? INDUSTRY_NAMES[industry] : 'お店'}でよく使う`;
-    const palette = PALETTES.find((item) => item.id === menu.palette);
-    dialog.querySelector('[data-icon-color-note]').textContent = palette
-      ? `色：配色「${palette.name}」に自動で合わせます（${isHead ? '看板' : 'ボタン'}の文字色と同じ）`
-      : `色：${isHead ? '看板' : 'ボタン'}の文字色に自動で合わせます`;
+    dialog.querySelector('[data-icon-color-note]').textContent = `色：${isHead ? '看板' : 'ボタン'}のアイコンの色に自動で合わせます`;
     render();
   });
 
@@ -69,9 +66,6 @@ export function initIconDialog() {
       tab.tabIndex = selected || (searching && tab === visibleTabs()[0]) ? 0 : -1;
     }
     panel.setAttribute('aria-labelledby', tabs.find((tab) => tab.dataset.tab === draft.tab).id);
-
-    grid.dataset.iconStyle = menu.iconStyle;
-    grid.dataset.iconStroke = menu.iconStroke;
 
     const ids = currentIds();
     const options = ids.map((id) => {
