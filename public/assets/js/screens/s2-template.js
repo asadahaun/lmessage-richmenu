@@ -14,7 +14,7 @@ const STAY_ROUTES = new Set(['s2', 's3']); // アイコンを選ぶモーダル�
 export function initTemplatePicker() {
   const screen = document.getElementById('screen-s2');
   const picker = screen.querySelector('[data-template-picker]');
-  const editTitle = screen.querySelector('#s2-palette-title'); // 選んだあとにフォーカスを移す、編集の欄の最初の見出し
+  const editTitle = screen.querySelector('#s2-part-title'); // 選んだあとにフォーカスを移す、編集の欄の最初の見出し
   const editBody = screen.querySelector('[data-edit-body]');
   const list = screen.querySelector('[data-template-list]');
   const more = screen.querySelector('[data-template-more]');

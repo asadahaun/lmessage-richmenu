@@ -194,28 +194,28 @@
 
                 <div class="p-edit" data-edit-body>
 
-                <!-- 全体に効くものを1か所に集める。背景・文字・アイコンの色を、すべての部分にまとめて当てる（ログ #99） -->
-                <section class="p-panel-section" aria-labelledby="s2-palette-title">
-                  <h3 class="p-panel-section__title" id="s2-palette-title" tabindex="-1">全体の見た目</h3>
-                  <div class="p-colors">
-                  <div class="p-part-panel__row">
-                    <p class="p-part-panel__label" id="s2-look-bg">背景</p>
-                    <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-look-bg s2-look-bg-value" data-color-field="all-bg"><span class="c-color-picker__dots" data-color-dots><span class="c-color-picker__swatch"></span><span class="c-color-picker__swatch" hidden></span><span class="c-color-picker__swatch" hidden></span></span><span class="c-color-picker__code" id="s2-look-bg-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
-                  </div>
-                  <div class="p-part-panel__row">
-                    <p class="p-part-panel__label" id="s2-look-fg">文字</p>
-                    <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-look-fg s2-look-fg-value" data-color-field="all-fg"><span class="c-color-picker__dots" data-color-dots><span class="c-color-picker__swatch"></span><span class="c-color-picker__swatch" hidden></span><span class="c-color-picker__swatch" hidden></span></span><span class="c-color-picker__code" id="s2-look-fg-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
-                  </div>
-                  <div class="p-part-panel__row">
-                    <p class="p-part-panel__label" id="s2-look-icon">アイコン</p>
-                    <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-look-icon s2-look-icon-value" data-color-field="all-icon"><span class="c-color-picker__dots" data-color-dots><span class="c-color-picker__swatch"></span><span class="c-color-picker__swatch" hidden></span><span class="c-color-picker__swatch" hidden></span></span><span class="c-color-picker__code" id="s2-look-icon-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
-                  </div>
-                  </div>
+                <section class="p-panel-section" aria-labelledby="s2-part-title">
+                  <h3 class="p-panel-section__title" id="s2-part-title" tabindex="-1">編集する部分</h3>
+                  <div class="c-chip-group" role="group" aria-labelledby="s2-part-title" data-part-chips></div>
                 </section>
 
-                <section class="p-panel-section" aria-labelledby="s2-part-title">
-                  <h3 class="p-panel-section__title" id="s2-part-title">編集する部分</h3>
-                  <div class="c-chip-group" role="group" aria-labelledby="s2-part-title" data-part-chips></div>
+                <!-- すべてのボタン：背景色・文字色・アイコンの色を、すべてのボタンにまとめて当てる（看板と下段の地は変えない。ログ #104） -->
+                <section class="p-part-panel" data-part-panel="buttons" aria-labelledby="s2-buttons-title" hidden>
+                  <h3 class="p-part-panel__title" id="s2-buttons-title">すべてのボタン</h3>
+                  <div class="p-colors">
+                    <div class="p-part-panel__row">
+                      <p class="p-part-panel__label" id="s2-buttons-bg">背景色</p>
+                      <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-buttons-bg s2-buttons-bg-value" data-color-field="all-bg"><span class="c-color-picker__dots" data-color-dots><span class="c-color-picker__swatch"></span><span class="c-color-picker__swatch" hidden></span><span class="c-color-picker__swatch" hidden></span></span><span class="c-color-picker__code" id="s2-buttons-bg-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
+                    </div>
+                    <div class="p-part-panel__row">
+                      <p class="p-part-panel__label" id="s2-buttons-fg">文字色</p>
+                      <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-buttons-fg s2-buttons-fg-value" data-color-field="all-fg"><span class="c-color-picker__dots" data-color-dots><span class="c-color-picker__swatch"></span><span class="c-color-picker__swatch" hidden></span><span class="c-color-picker__swatch" hidden></span></span><span class="c-color-picker__code" id="s2-buttons-fg-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
+                    </div>
+                    <div class="p-part-panel__row">
+                      <p class="p-part-panel__label" id="s2-buttons-icon">アイコンの色</p>
+                      <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-buttons-icon s2-buttons-icon-value" data-color-field="all-icon"><span class="c-color-picker__dots" data-color-dots><span class="c-color-picker__swatch"></span><span class="c-color-picker__swatch" hidden></span><span class="c-color-picker__swatch" hidden></span></span><span class="c-color-picker__code" id="s2-buttons-icon-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
+                    </div>
+                  </div>
                 </section>
 
                 <!-- 看板 -->

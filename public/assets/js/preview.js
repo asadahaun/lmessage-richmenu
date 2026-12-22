@@ -19,7 +19,7 @@ export function paintColor(el, color) {
 }
 
 // root は <span class="p-menu"><span class="p-menu__grid"></span></span>
-// selected：選んでいる部品（S2 は 'bg' か areas の番号、S4 は areas の番号）。S2 はほかを薄く暗くし、S4 は枠で示す
+// selected：選んでいる部品（S2 は 'buttons'（すべてのボタン）か 'bg' か areas の番号、S4 は areas の番号）。S2 はほかを薄く暗くし、S4 は枠で示す
 // taps：S4 のタップエリアの表示。エリアに番号と設定状況（data-number、data-status）を付ける
 export function renderMenu(root, menu, { selected = null, taps = false } = {}) {
   root.dataset.layout = menu.layout;
@@ -34,7 +34,7 @@ export function renderMenu(root, menu, { selected = null, taps = false } = {}) {
     paintColor(node, area.colors.bg);
     node.dataset.border = area.border ? 'on' : 'off';
     node.dataset.radius = area.radius;
-    node.toggleAttribute('data-selected', selected === index);
+    node.toggleAttribute('data-selected', selected === index || (selected === 'buttons' && area.kind === 'button'));
     if (taps) {
       node.dataset.number = String(index + 1);
       node.dataset.status = area.action ? 'set' : 'unset';

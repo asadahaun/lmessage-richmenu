@@ -8,8 +8,10 @@ import { isCustomColor, paintColor, renderMenu, SPRITE } from '../preview.js';
 import { ensureMenu, getState, setState, subscribe, update } from '../state.js';
 
 const EDIT_ROUTES = new Set(['s2', 's3', 's4', 's5', 's6']);
-// 「全体の見た目」の色：すべての部分（看板とボタン）の、どの色をそろえて変えるか
+// 「すべてのボタン」の色：すべてのボタンの、どの色をそろえて変えるか（看板は含めない。ログ #104）
 const ALL_FIELDS = { 'all-bg': 'bg', 'all-fg': 'fg', 'all-icon': 'icon' };
+const GROUP_PARTS = new Set(['buttons', 'bg']); // 1つのエリアではない部品
+const buttonsOf = (menu) => menu.areas.filter((area) => area.kind === 'button');
 
 export function initEditScreen() {
   const screen = document.getElementById('screen-s2');
@@ -38,7 +40,7 @@ export function initEditScreen() {
 
   chipsRoot.addEventListener('click', (event) => {
     const chip = event.target.closest('[data-part]');
-    if (chip) selectPart(chip.dataset.part === 'bg' ? 'bg' : Number(chip.dataset.part));
+    if (chip) selectPart(GROUP_PARTS.has(chip.dataset.part) ? chip.dataset.part : Number(chip.dataset.part));
   });
 
   // ---------- 色を選ぶ ----------
@@ -64,7 +66,7 @@ export function initEditScreen() {
     const field = activePicker.dataset.colorField;
     update(({ menu, selectedPart }) => {
       if (field in ALL_FIELDS) {
-        for (const area of menu.areas) area.colors[ALL_FIELDS[field]] = value;
+        for (const area of buttonsOf(menu)) area.colors[ALL_FIELDS[field]] = value;
       } else if (field === 'menu-bg') {
         menu.bg = value;
       } else {
@@ -200,6 +202,7 @@ export function initEditScreen() {
     if (renderedChipsFor !== menu) {
       const parts = [...menu.areas.keys()];
       parts.splice(menu.layout === 'natural' ? 1 : 0, 0, 'bg'); // 看板の次（ナチュラル）か先頭に「背景」
+      parts.unshift('buttons'); // いちばん先頭に「すべてのボタン」（ログ #104）
       chipsRoot.replaceChildren(...parts.map((part) => {
         const chip = chipTemplate.content.firstElementChild.cloneNode(true);
         chip.dataset.part = part;
@@ -209,17 +212,17 @@ export function initEditScreen() {
     }
     for (const chip of chipsRoot.children) {
       const { part } = chip.dataset;
-      chip.textContent = partName(menu, part === 'bg' ? part : Number(part)); // 文言を変えたら、チップの名前も変わる
+      chip.textContent = partName(menu, GROUP_PARTS.has(part) ? part : Number(part)); // 文言を変えたら、チップの名前も変わる
       chip.setAttribute('aria-pressed', String(String(selectedPart) === chip.dataset.part));
     }
 
     // 選んだ部品のパネルだけを出し、今の値を入れる
-    const area = selectedPart === 'bg' ? null : menu.areas[selectedPart];
+    const area = GROUP_PARTS.has(selectedPart) ? null : menu.areas[selectedPart];
 
-    // 色を選ぶボタン：今の色の丸と色コード。「全体の見た目」で部分ごとに色が違うときは、使っている色の丸を重ねて「N色」と書く（ログ #103）
+    // 色を選ぶボタン：今の色の丸と色コード。「すべてのボタン」でボタンごとに色が違うときは、使っている色の丸を重ねて「N色」と書く（ログ #103・#104）
     for (const picker of pickers) {
       const { colorField } = picker.dataset;
-      if (!area && !(colorField in ALL_FIELDS) && colorField !== 'menu-bg') continue; // 隠れている部品の欄
+      if (!area && !(colorField in ALL_FIELDS) && colorField !== 'menu-bg') continue; // 隠れている部品の欄（1つのエリアの色）
       const { colors } = colorOf(colorField, menu, selectedPart);
       picker.querySelectorAll('[data-color-dots] > *').forEach((dot, index) => {
         dot.hidden = index >= colors.length;
@@ -227,7 +230,7 @@ export function initEditScreen() {
       });
       picker.querySelector('[data-color-code]').textContent = colors.length === 1 ? hex(colors[0]) : `${colors.length}色`;
     }
-    const kind = area ? area.kind : 'bg';
+    const kind = area ? area.kind : selectedPart; // 'buttons' か 'bg'
     for (const panel of panels) {
       panel.hidden = panel.dataset.partPanel !== kind;
     }
@@ -236,12 +239,12 @@ export function initEditScreen() {
   });
 }
 
-// 色を選ぶボタンの今の色。colors：使っている色を、多くの部分が使っている順に（「全体の見た目」以外は1つ）。
+// 色を選ぶボタンの今の色。colors：使っている色を、多くのボタンが使っている順に（「すべてのボタン」以外は1つ）。
 // ボタンに重ねる丸は3つまでなので、4色以上のときは多い順の3つを出し、数は全部を数える
 function colorOf(field, menu, selectedPart) {
   if (field in ALL_FIELDS) {
     const counts = new Map();
-    for (const area of menu.areas) {
+    for (const area of buttonsOf(menu)) {
       const color = area.colors[ALL_FIELDS[field]];
       counts.set(color, (counts.get(color) ?? 0) + 1);
     }
@@ -257,6 +260,7 @@ function usedColors(menu) {
 }
 
 function fillPanel(panel, menu, area, selectedPart) {
+  if (selectedPart === 'buttons') return; // 色の欄だけ（上の描画で入れる）
   if (!area) {
     panel.querySelector('[data-bg-title]').textContent = partName(menu, 'bg');
     return;
@@ -310,8 +314,8 @@ function iconLabel({ image, icon }) {
 
 const firstButtonIndex = () => getState().menu.areas.findIndex((area) => area.kind === 'button');
 
-// S3 から使う：アイコンを変える部品（看板かボタン。背景を選んでいるときは最初のボタン）
+// S3 から使う：アイコンを変える部品（看板かボタン。すべてのボタンか背景を選んでいるときは最初のボタン）
 export function iconTargetIndex() {
   const { selectedPart } = getState();
-  return selectedPart === 'bg' ? firstButtonIndex() : selectedPart;
+  return GROUP_PARTS.has(selectedPart) ? firstButtonIndex() : selectedPart;
 }

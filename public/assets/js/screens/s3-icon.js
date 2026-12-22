@@ -1,6 +1,6 @@
 // S3 アイコンを選ぶ（モーダル。docs/04）。
 // 候補はボタンの文言から日本語の言い換え辞書で出す（ルール。ログ #12）。
-// 「このアイコンにする」で確定、キャンセルでは何も変えない。線／塗りと線の太さは、S2 の「全体の見た目」で変える（ログ #69）。
+// 「このアイコンにする」で確定、キャンセルでは何も変えない。アイコンの色は S2 の部品ごとの「アイコンの色」で変える（ログ #99）。
 import { ICONS, INDUSTRY_ICONS, iconName, searchIcons, suggestIcons } from '../icons.js';
 import { HAS_OWN_CONTENT, INDUSTRY_NAMES, partName } from '../templates.js';
 import { SPRITE } from '../preview.js';

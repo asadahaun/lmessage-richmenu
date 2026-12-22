@@ -185,6 +185,7 @@ export function applyPalette(menu, paletteId) {
 
 // 部品の名前（S2 のチップとパネルの見出し）。STEP③ のエリアと同じ名前で呼ぶ（ログ #66）
 export function partName(menu, part) {
+  if (part === 'buttons') return 'すべてのボタン'; // ボタンの色をまとめて変える（ログ #104）
   if (part === 'bg') return menu.layout === 'natural' ? '下段の背景' : '背景';
   return areaName(menu, part);
 }
