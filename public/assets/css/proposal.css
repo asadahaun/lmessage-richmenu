@@ -1,0 +1,183 @@
+/* =========================================================
+   Proposal — 提案ドキュメントのページ（public/index.html）
+   読み物なので最大760pxの1カラム。スマホでも読めるようにする（docs/05 の8章）
+   ========================================================= */
+@layer page {
+  .p-proposal {
+    background: var(--color-white);
+  }
+
+  .p-proposal__inner {
+    width: min(100% - var(--space-8), 760px);
+    margin-inline: auto;
+  }
+
+  .p-proposal__hero {
+    padding: var(--space-10) 0;
+    background: var(--color-main-weak);
+
+    & > .p-proposal__inner {
+      display: grid;
+      gap: var(--space-5);
+    }
+  }
+
+  .p-proposal__label,
+  .p-proposal__note {
+    font-size: var(--text-optional-size);
+  }
+
+  .p-proposal__title {
+    font: var(--font-weight-medium) var(--text-title-size) / var(--text-title-lh) var(--font-family);
+    text-wrap: pretty;
+  }
+
+  .p-proposal__main {
+    display: grid;
+    gap: calc(var(--space-10) * 2);
+    padding: calc(var(--space-10) * 1.5) 0;
+  }
+
+  .p-proposal__cta--end {
+    text-align: center;
+  }
+
+  .p-proposal__footer {
+    padding: var(--space-6) 0;
+    border-top: var(--border-w) solid var(--color-border);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-summary {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+  }
+
+  .p-summary__row {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: var(--space-3);
+
+    & > dt {
+      color: var(--color-main-strong);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    @media (width < 600px) {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  .p-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding: 0;
+    list-style: none;
+
+    & a {
+      color: var(--color-link-strong);
+    }
+  }
+
+  .p-chapter {
+    display: grid;
+    gap: var(--space-4);
+    scroll-margin-top: var(--space-6);
+
+    & strong {
+      font-weight: var(--font-weight-semibold);
+    }
+
+    & a {
+      color: var(--color-link-strong);
+    }
+  }
+
+  .p-chapter__title {
+    padding-bottom: var(--space-3);
+    border-bottom: var(--border-w-strong) solid var(--color-main);
+    font: var(--font-weight-medium) var(--text-screen-size) / var(--text-screen-lh) var(--font-family);
+  }
+
+  .p-block {
+    display: grid;
+    gap: var(--space-3);
+    padding-top: var(--space-5);
+  }
+
+  .p-block__title {
+    font: var(--font-weight-medium) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
+  }
+
+  .p-block__tag {
+    display: inline-block;
+    margin-right: var(--space-2);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-main-weak);
+    color: var(--color-main-strong);
+    font-size: var(--text-optional-size);
+  }
+
+  .p-figure {
+    display: grid;
+    gap: var(--space-2);
+
+    & img {
+      width: 100%;
+      height: auto;
+      border: var(--border-w) solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+
+    & figcaption {
+      font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    }
+  }
+
+  .p-pairs {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .p-pairs__item {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-4);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    @media (width < 600px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .p-pairs__to {
+    color: var(--color-main-strong);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .p-list {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0 0 0 var(--space-5);
+  }
+
+  .p-decisions {
+    display: grid;
+    gap: var(--space-4);
+    padding: 0 0 0 var(--space-5);
+  }
+
+  .p-decisions__title {
+    font-weight: var(--font-weight-semibold);
+  }
+}
