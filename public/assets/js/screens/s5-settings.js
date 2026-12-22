@@ -13,7 +13,6 @@ export function initSettingsScreen() {
   const closedNote = screen.querySelector('[data-closed-note]');
   const unsetNotice = screen.querySelector('[data-check="unset"]');
   const okNotice = screen.querySelector('[data-check="ok"]');
-  const okText = screen.querySelector('[data-check-ok-text]');
 
   // ---------- 操作 ----------
   barInput.addEventListener('input', () => update(({ settings }) => {
@@ -46,16 +45,12 @@ export function initSettingsScreen() {
     if (!menu) return;
     renderMenu(preview, menu);
 
-    const { unset, templates } = publishChecks();
+    const { unset } = publishChecks();
     unsetNotice.hidden = unset.length === 0;
     screen.querySelector('[data-check-unset-title]').textContent = `アクションが未設定のエリアが${unset.length}件あります`;
 
-    // 問題のないことは1つの通知にまとめる（ログ #63）。未設定が残っているときは、確かめられた送信先のことだけを書く
-    const allSet = unset.length === 0;
-    const templatesOk = templates > 0 ? `送信先のテンプレート${templates}件はすべて存在します` : '';
-    okNotice.hidden = !allSet && !templatesOk;
-    screen.querySelector('[data-check-ok-title]').textContent = allSet ? 'すべてのエリアにアクションが設定されています' : templatesOk;
-    okText.textContent = templatesOk;
-    okText.hidden = !allSet || !templatesOk;
+    // すべてのエリアに設定してあるときだけ、成功の通知を出す。送信先のテンプレートが存在することは書かない（ログ #130。#63 から変更）
+    okNotice.hidden = unset.length > 0;
+    screen.querySelector('[data-check-ok-title]').textContent = 'すべてのエリアにアクションが設定されています';
   });
 }

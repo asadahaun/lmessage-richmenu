@@ -1,8 +1,8 @@
-// 左のステップ表示（docs/04、ログ #101・#102）。今どこにいるかを見せるだけで、押しても移らない（行き来はフッターの「次へ」「戻る」）。
+// 左のステップ表示（docs/04、ログ #101・#130）。一度開いたステップは押して移れる（今の管理画面と同じ。#102 で押せなくしたのを戻した）。
 // 1 テンプレートを選ぶ／2 文字・色・アイコンの編集／3 タップエリアとアクション／4 詳細設定。
 // 1 と 2 はどちらも S2（#s2）の中の切り替えなので、S2 のどちらを出しているかは s2-template.js から受け取る。
 // 画像をアップロードして作るとき（E0・E1）は 2 が無いので隠し、1 の名前を「画像をアップロード」にして番号を詰める。
-// 見た目は変えず、aria-current・data-status・hidden・textContent の付け外しだけを行う（docs/07 の4-1）
+// 見た目は変えず、href・aria-current・data-status・hidden・textContent の付け外しだけを行う（docs/07 の4-1）
 import { getState, setState } from './state.js';
 
 const items = [...document.querySelectorAll('.c-stepper__item')];
@@ -31,7 +31,7 @@ function currentStep() {
   return route.step;
 }
 
-// 現在地より前で、一度開いたステップはチェックで「済み」と見せる。いちばん先のステップは、開いただけで終えていないので番号のまま
+// 一度開いたステップは押して移れる。現在地より前のものはチェックで「済み」と見せる。いちばん先のステップは、開いただけで終えていないので番号のまま
 function render() {
   const current = currentStep();
   if (current > getState().reachedStep) setState({ reachedStep: current });
@@ -51,12 +51,17 @@ function render() {
       label.textContent = isUpload ? label.dataset.uploadLabel : label.dataset.templateLabel;
     }
 
-    const body = item.querySelector('.c-stepper__step');
+    const link = item.querySelector('.c-stepper__step');
     const isOpen = current !== null && step !== current && step <= reached;
     if (step === current) {
-      body.setAttribute('aria-current', 'step');
+      link.setAttribute('aria-current', 'step');
     } else {
-      body.removeAttribute('aria-current');
+      link.removeAttribute('aria-current');
+    }
+    if (isOpen) {
+      link.setAttribute('href', link.dataset.target);
+    } else {
+      link.removeAttribute('href');
     }
     const other = step < reached ? 'done' : 'open';
     item.dataset.status = step === current ? 'current' : isOpen ? other : 'todo';

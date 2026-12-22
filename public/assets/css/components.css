@@ -338,9 +338,11 @@
     background: var(--color-white);
     text-align: start;
     cursor: pointer;
+    transition: box-shadow var(--dur-base) var(--ease), background-color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease);
 
+    /* 乗せたときは枠線を変えず、軽く影を付けて浮かせる（ログ #130） */
     &:hover {
-      border-color: var(--color-text-sub);
+      box-shadow: var(--shadow-hover);
     }
 
     /* 枠を2pxに見せる。border を太くすると中身が1pxずれるため、外側の影で足す */
@@ -349,6 +351,10 @@
       border-color: var(--color-main);
       box-shadow: 0 0 0 var(--border-w) var(--color-main);
       background: var(--color-main-weak);
+
+      &:hover {
+        box-shadow: 0 0 0 var(--border-w) var(--color-main), var(--shadow-hover);
+      }
 
       & .c-option-card__check {
         visibility: visible;
@@ -641,15 +647,60 @@
     }
   }
 
-  /* ステップ1つ分：丸と名前。押せない（ログ #102）。
+  /* ステップ1つ分：丸と名前と、乗せたときに出る編集のアイコン。一度開いたステップだけ href が付いて押せる（ログ #130）。
      名前が2行になっても丸は縦の中央にそろえる。どのステップも2行分の高さにし、
-     丸と上下の縦線の間を、1行のステップでも2行のステップでも同じにする（ログ #116） */
+     丸と上下の縦線の間を、1行のステップでも2行のステップでも同じにする（ログ #116）。
+     乗せたときの薄い地は、左右だけ外にはみ出させ、丸と縦線の位置は動かさない */
   .c-stepper__step {
+    position: relative;
     display: grid;
-    grid-template-columns: var(--icon-lg) minmax(0, 1fr);
+    grid-template-columns: var(--icon-lg) minmax(0, 1fr) var(--icon-sm);
     align-items: center;
     min-height: calc(var(--text-body-lh) * 2);
     gap: var(--space-3);
+    margin-inline: calc(var(--space-2) * -1);
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-md);
+    color: inherit;
+    text-decoration: none;
+
+    &[href]:is(:hover, :focus-visible) {
+      background: var(--color-bg-section);
+
+      & .c-stepper__edit {
+        opacity: 1;
+      }
+
+      & .c-stepper__tip {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+
+  /* 編集のアイコン（今の管理画面と同じ、メインの緑）。押せるステップに乗せたときだけ出す */
+  .c-stepper__edit {
+    color: var(--color-main);
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease);
+  }
+
+  /* 「この項目を編集」の吹き出し。ステップの上の真ん中に出す */
+  .c-stepper__tip {
+    position: absolute;
+    inset: auto auto calc(100% - var(--space-2)) 50%;
+    z-index: 1;
+    translate: -50% 0;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-text);
+    color: var(--color-white);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--dur-base) var(--ease), visibility var(--dur-base) allow-discrete;
   }
 
   .c-stepper__num {

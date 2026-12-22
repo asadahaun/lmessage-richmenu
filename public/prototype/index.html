@@ -105,7 +105,13 @@
     <div class="l-main__view" id="editor-view" hidden>
       <div class="l-page-header">
         <div>
-          <p class="l-page-header__crumb">TOP ＞ リッチメニュー 編集</p>
+          <!-- パンくず。区切りの矢印は文字ではなく Lucide の chevron-right（ログ #130） -->
+          <nav class="l-page-header__crumb" aria-label="パンくずリスト">
+            <ol class="l-page-header__crumb-list" role="list">
+              <li>TOP</li>
+              <li aria-current="page"><svg class="l-page-header__crumb-sep" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg>リッチメニュー 編集</li>
+            </ol>
+          </nav>
           <h1 class="l-page-header__title">リッチメニュー 編集</h1>
         </div>
         <div class="l-page-header__meta">
@@ -127,33 +133,41 @@
       </div>
 
       <div class="l-editor">
-        <!-- ステップ表示。今どこにいるかを見せるだけで、押しても移らない（行き来はフッターの「次へ」「戻る」。ログ #102）。
-             見た目は components.css、現在地と完了の印は stepper.js が付ける -->
+        <!-- ステップ表示。一度開いたステップは押して移れる（今の管理画面と同じ。ログ #130。#102 から戻した）。
+             乗せると右に編集のアイコンと「この項目を編集」の吹き出しが出る。data-target は、押せるときだけ stepper.js が href にする -->
         <nav class="l-editor__steps" aria-label="編集のステップ">
           <ol class="c-stepper__list" role="list">
             <li class="c-stepper__item" data-step="1">
-              <span class="c-stepper__step">
+              <a class="c-stepper__step" data-target="#s2" data-s2-view="pick">
                 <span class="c-stepper__num"><span class="c-stepper__digit">1</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
                 <span class="c-stepper__label" data-upload-label="画像をアップロード">テンプレートを選ぶ</span>
-              </span>
+                <svg class="c-icon c-icon--sm c-stepper__edit" aria-hidden="true"><use href="../assets/icons/sprite.svg#square-pen"></use></svg>
+                <span class="c-stepper__tip" aria-hidden="true">この項目を編集</span>
+              </a>
             </li>
             <li class="c-stepper__item" data-step="2">
-              <span class="c-stepper__step">
+              <a class="c-stepper__step" data-target="#s2" data-s2-view="edit">
                 <span class="c-stepper__num"><span class="c-stepper__digit">2</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
                 <span class="c-stepper__label">文字・色・アイコンの編集</span>
-              </span>
+                <svg class="c-icon c-icon--sm c-stepper__edit" aria-hidden="true"><use href="../assets/icons/sprite.svg#square-pen"></use></svg>
+                <span class="c-stepper__tip" aria-hidden="true">この項目を編集</span>
+              </a>
             </li>
             <li class="c-stepper__item" data-step="3">
-              <span class="c-stepper__step">
+              <a class="c-stepper__step" data-target="#s4">
                 <span class="c-stepper__num"><span class="c-stepper__digit">3</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
                 <span class="c-stepper__label">タップエリアとアクション</span>
-              </span>
+                <svg class="c-icon c-icon--sm c-stepper__edit" aria-hidden="true"><use href="../assets/icons/sprite.svg#square-pen"></use></svg>
+                <span class="c-stepper__tip" aria-hidden="true">この項目を編集</span>
+              </a>
             </li>
             <li class="c-stepper__item" data-step="4">
-              <span class="c-stepper__step">
+              <a class="c-stepper__step" data-target="#s5">
                 <span class="c-stepper__num"><span class="c-stepper__digit">4</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
                 <span class="c-stepper__label">詳細設定</span>
-              </span>
+                <svg class="c-icon c-icon--sm c-stepper__edit" aria-hidden="true"><use href="../assets/icons/sprite.svg#square-pen"></use></svg>
+                <span class="c-stepper__tip" aria-hidden="true">この項目を編集</span>
+              </a>
             </li>
           </ol>
         </nav>
@@ -571,7 +585,6 @@
                     <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-check"></use></svg>
                     <div>
                       <p class="c-notice__title" data-check-ok-title></p>
-                      <p class="c-notice__text" data-check-ok-text></p>
                     </div>
                   </div>
                 </section>
@@ -1297,10 +1310,6 @@
   <button type="button" class="c-option-card c-option-card--media" aria-pressed="false">
     <span class="c-option-card__check"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
     <span class="p-menu" aria-hidden="true"><span class="p-menu__grid"></span></span>
-    <span class="c-option-card__body">
-      <span class="c-option-card__title"></span>
-      <span class="c-option-card__note"></span>
-    </span>
   </button>
 </template>
 

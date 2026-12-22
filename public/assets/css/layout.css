@@ -373,6 +373,28 @@
     color: var(--color-text-sub);
   }
 
+  .l-page-header__crumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none; /* Safari で一覧の意味が消えないよう、HTML 側に role="list" を付ける */
+
+    & > li {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+  }
+
+  /* 区切りの矢印。文字と同じ灰色で、文字より少し小さく（c-icon は components のレイヤーで大きさが勝つので付けない） */
+  .l-page-header__crumb-sep {
+    flex: none;
+    width: var(--icon-xs);
+    height: var(--icon-xs);
+    stroke-width: var(--icon-stroke);
+  }
+
   .l-page-header__title {
     font: var(--font-weight-medium) var(--text-screen-size) / var(--text-screen-lh) var(--font-family);
   }
