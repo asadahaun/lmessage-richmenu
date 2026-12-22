@@ -2098,12 +2098,15 @@
     gap: var(--space-4);
   }
 
+  /* 一覧の大きさと余白は、今の管理画面で読み取った値に合わせる（ログ #122） */
   .p-list-header__title {
-    font: var(--font-weight-medium) var(--text-screen-size) / var(--text-screen-lh) var(--font-family);
+    font: var(--font-weight-semibold) var(--text-screen-size) / var(--text-screen-lh) var(--font-family);
   }
 
   .p-list-header__new {
     min-width: 188px;
+    min-height: var(--control-h-list);
+    font-size: var(--text-heading-size);
   }
 
   .p-list {
@@ -2135,7 +2138,7 @@
 
   .p-folders__title {
     flex: 1;
-    font: var(--font-weight-medium) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
+    font: var(--font-weight-semibold) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
   }
 
   .p-folders__tool {
@@ -2167,10 +2170,10 @@
     align-items: center;
     gap: var(--space-2);
     width: 100%;
-    min-height: var(--tap-min);
+    min-height: var(--control-h-md);
     padding: 0 var(--space-3);
     border: 0;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     background: none;
     text-align: start;
 
@@ -2202,10 +2205,10 @@
     justify-content: center;
     align-items: center;
     gap: var(--space-2);
-    min-height: var(--control-h-md);
+    min-height: var(--control-h-list);
     padding: 0;
     border: 0;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     background: var(--color-bg-section);
 
     &:hover {
@@ -2246,8 +2249,8 @@
   .p-list__search-input {
     flex: 1;
     min-width: 0;
-    min-height: var(--control-h-sm);
-    padding: 0 var(--space-3);
+    min-height: var(--control-h-list);
+    padding: 0 var(--space-4);
     border: 0;
     outline: 0; /* 枠は、検索ボタンも含めた外側（.p-list__search）に出す */
     background: none;
@@ -2257,7 +2260,7 @@
     display: grid;
     flex: none;
     place-items: center;
-    width: var(--control-h-sm);
+    width: var(--control-h-list);
     padding: 0;
     border: 0;
     border-left: var(--border-w) solid var(--color-border);
@@ -2287,6 +2290,25 @@
     flex: none;
     gap: var(--space-2);
     margin: 0 0 0 auto;
+
+    /* 道具のボタン：今の管理画面と同じ高さ36、角丸を小さく、アイコンは12 */
+    & .c-button {
+      min-height: var(--control-h-list);
+      border-radius: var(--radius-sm);
+    }
+
+    & .c-icon {
+      width: var(--icon-xs);
+      height: var(--icon-xs);
+    }
+  }
+
+  /* 表の中のボタン（アクション設定済、データ表示）：今の管理画面と同じ高さ36、左右20、角丸を小さく */
+  .p-list__table .c-button--small {
+    min-height: var(--control-h-list);
+    padding: 0 var(--space-5);
+    border-radius: var(--radius-sm);
+    letter-spacing: normal;
   }
 
   .p-list__scroll {
@@ -2300,13 +2322,21 @@
     table-layout: fixed;
 
     & :is(th, td) {
-      padding: var(--space-3) var(--space-2);
+      padding: var(--list-cell-pad-y) var(--space-4);
+      letter-spacing: var(--letter-spacing-table); /* 今の管理画面と同じ 0.05em */
+
+      /* 1600px未満では左右を12にする。16のままだと、1440pxで中身が欄に収まらない（ログ #122） */
+      @media (width < 1600px) {
+        padding-inline: var(--space-3);
+      }
       border-bottom: var(--border-w) solid var(--color-border);
       background: var(--color-white); /* 固定した列の下に、スクロールした中身が透けないように */
       text-align: start;
     }
 
     & th {
+      height: var(--list-head-h);
+      padding-block: 0;
       border-bottom: 0;
       background: var(--color-bg-section);
       font-weight: var(--font-weight-semibold);
@@ -2354,11 +2384,11 @@
      管理名の列は幅を決めず、残り（約26%）を受け持つ。割合の合計が100%に届かないと、余りがチェックの列に回るため。
      狭い画面では表の最小幅（--list-min-w）で止め、横にスクロールする */
   .p-list__table .p-list__actions {
-    width: 16%;
+    width: 19%; /* 「設定済みアクション」の見出しが、表の最小幅でも1行に入る */
   }
 
   .p-list__table .p-list__date {
-    width: 13%;
+    width: 14%;
     font-variant-numeric: tabular-nums;
   }
 
@@ -2371,7 +2401,7 @@
     position: sticky;
     right: 0;
     z-index: 1;
-    width: 20%;
+    width: 19%;
     border-left: var(--border-w) solid var(--color-border);
     animation: p-list-edge linear both;
     animation-timeline: scroll(x);
@@ -2382,6 +2412,11 @@
     place-items: center;
     min-height: var(--tap-min);
     cursor: pointer;
+
+    /* 見出しの行は、今の管理画面と同じ高さ40にそろえる（押せる範囲が行を押し広げないように。ログ #122） */
+    th & {
+      min-height: var(--list-head-h);
+    }
   }
 
   .p-list__checkbox {
@@ -2400,7 +2435,12 @@
     border: 0;
     background: none;
     font-weight: inherit;
+    letter-spacing: inherit;
 
+    & .c-icon {
+      width: var(--icon-sort);
+      height: var(--icon-sort);
+    }
   }
 
   .p-list__link {
@@ -2408,7 +2448,7 @@
     justify-items: start;
     gap: var(--space-1);
     overflow-wrap: anywhere;
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-regular); /* 今の管理画面は太字ではない（ログ #122） */
     text-decoration: none;
   }
 
@@ -2419,7 +2459,7 @@
   }
 
   .p-list__thumb {
-    width: 112px;
+    width: 118px; /* 今の管理画面と同じ */
   }
 
   .p-list__draft {
@@ -2537,10 +2577,12 @@
 
   /* 一括のボタン。選ぶまでは白いまま薄くし、選ぶと色が付く（今の管理画面と同じ。ログ #76） */
   .p-list__bulk {
+    min-height: var(--control-h-list);
     border-color: var(--color-link);
+    border-radius: var(--radius-sm);
     background: var(--color-link);
     color: var(--color-white);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-regular);
 
     /* 乗せたときの色は、押せるときだけ。押せないときに一括削除だけ赤くなっていた（ログ #119） */
     &:hover:not(:disabled) {
@@ -2561,7 +2603,7 @@
     &:disabled {
       border-color: var(--color-border);
       background: var(--color-white);
-      color: var(--color-text-disabled);
+      color: var(--color-text-sub); /* 今の管理画面と同じ #888（ログ #122） */
     }
   }
 
