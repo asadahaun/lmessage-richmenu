@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>リッチメニュー作成の改善提案 | L Message</title>
+  <meta name="description" content="L Message のリッチメニューを、画像づくりから公開まで1つの流れで作れるようにする提案です。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/proposal.css">
+</head>
+<body class="p-proposal">
+
+<header class="p-proposal__hero">
+  <div class="p-proposal__inner">
+    <p class="p-proposal__label">株式会社ミショナ UI/UXデザイナー 職種別適性テスト</p>
+    <h1 class="p-proposal__title">リッチメニューを、画像づくりから公開まで1つの流れに</h1>
+    <dl class="p-summary">
+      <div class="p-summary__row"><dt>誰の</dt><dd>Canvaのテンプレートから作り始めるけれど、自分の店らしく直す編集が難しい、個人や小さな店のオーナー</dd></div>
+      <div class="p-summary__row"><dt>困りごと</dt><dd>画像はCanva、登録はL Messageと行き来する必要があり、保存しても公開されない</dd></div>
+      <div class="p-summary__row"><dt>どう解消</dt><dd>業種別テンプレートを選んで直すだけで、タップエリアも決まり、そのまま公開まで進める</dd></div>
+    </dl>
+    <p class="p-proposal__cta"><a class="c-button c-button--primary" href="prototype/">プロトタイプを触る</a></p>
+    <p class="p-proposal__note">PC向けです（基準1280px）。最初の画面で「新規作成」→「テンプレートを選ぶ」と進むと、提案の中心をひと通り試せます。</p>
+    <nav aria-label="目次">
+      <ul class="p-toc">
+        <li><a href="#theme">① テーマ選定</a></li>
+        <li><a href="#issues">② 課題分析</a></li>
+        <li><a href="#proposal">③ 提案内容</a></li>
+        <li><a href="#ai">④ AI活用プロセス</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="p-proposal__inner p-proposal__main">
+
+  <section class="p-chapter" id="theme" aria-labelledby="theme-title">
+    <h2 class="p-chapter__title" id="theme-title">① テーマ選定</h2>
+    <p>美容室向けのLINE公式アカウントのデモをL Messageで作ったとき、いちばん手間がかかったのがリッチメニューでした。Canvaで画像を作り、L Messageに戻ってアップロードし、タップエリアを指定し、アクションを設定する、という往復になったためです。</p>
+    <p>あとでL Messageをあらためて触ると、「便利ツール」の中に独自の画像作成機能がすでにありました。<strong>当時の私は、その機能に気づいていませんでした。</strong>足りないのは機能ではなく、機能と登録の流れのつながりだと考えました。</p>
+    <p>リッチメニューは、友だちが毎回目にする「店の入口」です。1人で運用するオーナーでも作りきれるようにすることが、予約や来店につながると考え、この機能を選びました。</p>
+  </section>
+
+  <section class="p-chapter" id="issues" aria-labelledby="issues-title">
+    <h2 class="p-chapter__title" id="issues-title">② 課題分析</h2>
+
+    <article class="p-block">
+      <h3 class="p-block__title">課題1：画像作成が、登録の流れとつながっていない</h3>
+      <p>登録画面のヒントは、自社の画像作成ではなくCanvaを案内しています。画像作成は「便利ツール」の中にあり、作った画像はダウンロードして、登録画面にアップロードし直す必要があります。</p>
+      <figure class="p-figure">
+        <a href="assets/img/before/step1.jpg"><img src="assets/img/before/step1.jpg" width="1400" height="909" alt="現在のSTEP①。画像のアップロード欄の下のヒントが、Canvaでの作成を案内している" loading="lazy"></a>
+        <figcaption>現在の画面：STEP①のヒントがCanvaを案内している</figcaption>
+      </figure>
+    </article>
+
+    <article class="p-block">
+      <h3 class="p-block__title">課題2：保存しても公開されない</h3>
+      <p>最後の画面のボタンは「保存してTOPに戻る」です。公開するには、一覧画面で別の操作をする必要があります。</p>
+      <figure class="p-figure">
+        <a href="assets/img/before/step4.jpg"><img src="assets/img/before/step4.jpg" width="1400" height="802" alt="現在のSTEP④。保存ボタンの横に「リッチメニューを保存しただけでは友だちには表示されません」と出ている" loading="lazy"></a>
+        <figcaption>現在の画面：「保存しただけでは友だちには表示されません」という注意が出る</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <section class="p-chapter" id="proposal" aria-labelledby="proposal-title">
+    <h2 class="p-chapter__title" id="proposal-title">③ 提案内容</h2>
+
+    <ul class="p-pairs">
+      <li class="p-pairs__item"><p class="p-pairs__from">課題1：作成と登録が分かれている</p><p class="p-pairs__to">業種別テンプレートを、登録の最初のSTEPに置く</p></li>
+      <li class="p-pairs__item"><p class="p-pairs__from">課題2：保存しても公開されない</p><p class="p-pairs__to">最後の画面から公開し、表示前に必ず確認する</p></li>
+    </ul>
+
+    <article class="p-block">
+      <h3 class="p-block__title"><span class="p-block__tag">新機能</span>選ぶだけで、画像とタップエリアが同時に決まる</h3>
+      <p>美容室・サロンと飲食店に、6種類ずつテンプレートを用意しました。選んだレイアウトがそのままタップエリアになるので、ダウンロードもアップロードも要りません。押すとすぐスマホの見本に映り、見比べてから進めます。</p>
+      <figure class="p-figure">
+        <a href="assets/img/after/template.webp"><img src="assets/img/after/template.webp" width="1920" height="1200" alt="提案のSTEP①。左にスマホのプレビュー、右に美容室・サロン向けの6種類のテンプレートが並ぶ" loading="lazy"></a>
+        <figcaption>提案：STEP① テンプレートを選ぶ</figcaption>
+      </figure>
+    </article>
+
+    <article class="p-block">
+      <h3 class="p-block__title"><span class="p-block__tag">新機能</span>スマホの見本を見ながら、自分の店らしく直せる</h3>
+      <p>看板やボタンごとに、文字・色・アイコンを変えられます。変更はその場でプレビューに映ります。アイコンは、ボタンの文言から合う候補を先に出します。Canvaで店に合うアイコンを探すのに時間がかかった、自分の体験から考えました。</p>
+      <figure class="p-figure">
+        <a href="assets/img/after/edit.webp"><img src="assets/img/after/edit.webp" width="1920" height="1200" alt="提案のSTEP②。編集中の看板だけが明るく見え、右の欄で店名と色を変えられる" loading="lazy"></a>
+        <figcaption>提案：STEP② 編集中の部分だけを明るく見せる</figcaption>
+      </figure>
+    </article>
+
+    <article class="p-block">
+      <h3 class="p-block__title"><span class="p-block__tag">新機能</span>最後の画面から、確かめて公開できる</h3>
+      <p>「保存して友だちに表示する」を押すと、メニューの絵・表示先・反映のタイミングを毎回確認します。アクションが未設定のエリアがあれば件数を知らせ、「STEP③に戻って設定する」を主ボタンにします。まだ見せたくないときは、下書き保存を使えます。</p>
+      <figure class="p-figure">
+        <a href="assets/img/after/confirm.webp"><img src="assets/img/after/confirm.webp" width="1920" height="1200" alt="表示前の確認。メニューの絵と表示先、未設定のエリアが5件あることを示し、STEP③に戻るボタンが緑になっている" loading="lazy"></a>
+        <figcaption>提案：表示前の確認。未設定があれば、直すほうへ誘う</figcaption>
+      </figure>
+    </article>
+
+    <article class="p-block">
+      <h3 class="p-block__title">実現性と、デザインの決まり</h3>
+      <ul class="p-list">
+        <li><strong>実現性</strong>：未設定のチェックやアイコンの候補は、AIではなくルールで判定します。結果が毎回同じになり、検証もしやすいためです。</li>
+        <li><strong>Canvaとの関係</strong>：Canvaのテンプレートを直接組み込む案は、利用者ごとに上位プランが必要と分かり、見送りました。Canvaなどで作った画像は、これまでどおりアップロードできます。</li>
+        <li><strong>ガイドから外した所</strong>：管理画面はガイドのフォントと色に準拠しています。メニュー画像の中だけは、店の雰囲気を出すため、明朝・英字の飾り文字とガイド外の色を使っています。ほかに、アップグレードのボタンなど一部の色は、今の管理画面に合わせました。</li>
+      </ul>
+    </article>
+
+    <article class="p-block">
+      <h3 class="p-block__title">今回は作らなかったもの</h3>
+      <ul class="p-list">
+        <li>テンプレートの写真を、自分の写真に差し替える</li>
+        <li>テンプレートの文字の形（ゴシック・明朝など）を選ぶ</li>
+        <li>アップロードした画像に、タップエリアを指定する流れ</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="p-chapter" id="ai" aria-labelledby="ai-title">
+    <h2 class="p-chapter__title" id="ai-title">④ AI活用プロセス</h2>
+    <p>課題の決定と最終判断は自分、調査・抜け漏れの指摘・反論・実装はAI、と分けました。</p>
+
+    <article class="p-block">
+      <h3 class="p-block__title">使ったツール</h3>
+      <ul class="p-list">
+        <li><strong>Claude</strong>：調査、課題の整理、ワイヤー、レビュー</li>
+        <li><strong>Claude Code</strong>：プロトタイプとこのページの実装</li>
+        <li><strong>ChatGPT</strong>：テンプレートの背景画像の生成</li>
+      </ul>
+    </article>
+
+    <article class="p-block">
+      <h3 class="p-block__title">AIの出力を、どう判断・調整したか</h3>
+      <ol class="p-decisions">
+        <li class="p-decisions__item">
+          <h4 class="p-decisions__title">課題を捉え直した</h4>
+          <p>最初は「Canvaのような編集画面がほしい」と考えていました。しかし自分でL Messageを触るうちに、画像を作れる機能がすでにあると気づきました。AIに調べさせた公式マニュアルの内容とも照らし合わせ、課題を「機能がない」から「作成と登録の分断」に変えました。</p>
+        </li>
+        <li class="p-decisions__item">
+          <h4 class="p-decisions__title">AIの目玉案を採用しなかった</h4>
+          <p>AIは、画像を読み取ってタップエリアとアクションを自動で提案する機能をすすめました。正確さの検証と実装のコストが高いため見送り、確実に決まるテンプレートにしました。</p>
+        </li>
+        <li class="p-decisions__item">
+          <h4 class="p-decisions__title">根拠のない「おすすめ」を外した</h4>
+          <p>AIは、アクションのおすすめを残す案を出しました。何を根拠にすすめるのかを説明できないため、出さないことにしました。</p>
+        </li>
+        <li class="p-decisions__item">
+          <h4 class="p-decisions__title">見比べられるように直させた</h4>
+          <p>最初の実装は、テンプレートを押した瞬間に次の画面へ進みました。これでは見比べられないので、「押すと選ぶだけ、決めたら次へ」に変えました。</p>
+        </li>
+        <li class="p-decisions__item">
+          <h4 class="p-decisions__title">AIの反論で考え直した</h4>
+          <p>いきなり本番に出るのが怖く、「保存だけ」に戻すことも考えました。AIから、それは課題2そのものだと指摘され、公開までつなげたうえで、毎回確認を出す形にしました。</p>
+        </li>
+      </ol>
+    </article>
+
+    <article class="p-block">
+      <h3 class="p-block__title">くわしい記録（GitHub）</h3>
+      <ul class="p-list">
+        <li><a href="https://github.com/asadahaun/lmessage-richmenu/blob/main/docs/process/prompts.md">主要なプロンプトと、その意図</a></li>
+        <li><a href="https://github.com/asadahaun/lmessage-richmenu/blob/main/docs/process/decision-log.md">意思決定ログ（採用・却下の理由）</a></li>
+        <li><a href="https://github.com/asadahaun/lmessage-richmenu/commits/main">コミット履歴</a></li>
+      </ul>
+    </article>
+  </section>
+
+  <p class="p-proposal__cta p-proposal__cta--end"><a class="c-button c-button--primary" href="prototype/">プロトタイプを触る</a></p>
+</main>
+
+<footer class="p-proposal__footer">
+  <p class="p-proposal__inner">選考課題のための提案です。画面の店舗名・設定内容は見本です。現在の画面は、自分のアカウントで2026年12月14日に撮影しました。</p>
+</footer>
+</body>
+</html>
