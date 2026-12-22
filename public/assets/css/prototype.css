@@ -2693,12 +2693,8 @@
     word-break: auto-phrase; /* 「作れ／ます」「くだ／さい」のように語の途中で折り返さない */
   }
 
-  .p-upload__lead {
-    font-weight: var(--font-weight-medium);
-    text-align: center;
-  }
-
-  /* 既存の点線のドロップ領域。全体がファイルを選ぶボタンで、ドラッグ＆ドロップも受ける */
+  /* 今の管理画面と同じ点線の枠。全体がファイルを選ぶボタンで、ドラッグ＆ドロップも受ける。
+     「クリック」に色や下線は付けず、乗せたときは薄い青の地（ログ #123） */
   .p-upload__drop {
     display: grid;
     justify-items: center;
@@ -2711,18 +2707,15 @@
 
     &:hover,
     &[data-dragging] {
-      border-color: var(--color-main);
-      background: var(--color-main-weak);
+      border-color: var(--color-link);
+      background: var(--color-link-weak);
     }
   }
 
   .p-upload__drop-icon {
+    width: var(--upload-icon);
+    height: var(--upload-icon);
     color: var(--color-text-sub);
-  }
-
-  .p-upload__drop-link {
-    color: var(--color-link-strong);
-    text-decoration: underline;
   }
 
   .p-upload__drop-note {
@@ -2747,45 +2740,67 @@
     margin-block-start: var(--space-2);
   }
 
+  /* ヒント：今の管理画面と同じ、緑の枠の箱と、上に緑のタブ（ログ #123） */
   .p-upload__hint {
     display: grid;
-    justify-items: start;
-    gap: var(--space-2);
-    padding: var(--space-4);
+    gap: var(--space-3);
+    margin: var(--space-6) 0 0; /* 上に出したタブの分 */
+    padding: var(--space-5) var(--space-4) var(--space-4);
     border: var(--border-w) solid var(--color-main);
-    border-radius: var(--radius-md);
+    border-radius: 0 var(--radius-md) var(--radius-md);
+    position: relative;
   }
 
   .p-upload__hint-title {
+    position: absolute;
+    bottom: 100%;
+    left: calc(var(--border-w) * -1);
     display: flex;
     align-items: center;
     gap: var(--space-1);
-    color: var(--color-main-strong);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    background: var(--color-main);
+    color: var(--color-white);
     font-weight: var(--font-weight-semibold);
   }
 
-  /* 2つのサイズを、実際の縦横比の箱で見せる */
+  /* 「以下の2パターンのみ」：今の管理画面と同じ赤 */
+  .p-upload__hint-em {
+    color: var(--color-error-strong);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .p-upload__hint-link {
+    color: var(--color-link);
+    text-decoration: underline;
+  }
+
+  /* 2つのサイズの見本の絵と、下に灰色の札 */
   .p-upload__sizes {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 160px));
+    grid-template-columns: repeat(2, minmax(0, var(--upload-sample-w)));
     align-items: end;
     gap: var(--space-4);
   }
 
   .p-upload__size {
     display: grid;
-    gap: var(--space-1);
-    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    justify-items: center;
+    gap: var(--space-2);
+    margin: 0;
   }
 
-  .p-upload__size-box {
-    aspect-ratio: 2500 / 1686;
-    border: var(--border-w) solid var(--color-border);
+  .p-upload__size-img {
+    width: 100%;
+    height: auto;
+  }
+
+  .p-upload__size-label {
+    padding: var(--space-1) var(--space-3);
     border-radius: var(--radius-sm);
     background: var(--color-bg-section);
-
-    &[data-size="small"] {
-      aspect-ratio: 2500 / 843;
-    }
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    white-space: nowrap;
   }
 }
