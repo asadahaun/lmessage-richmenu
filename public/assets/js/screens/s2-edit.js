@@ -151,16 +151,19 @@ export function initEditScreen() {
     showCodeError(!parseCode(codeInput.value));
   });
 
-  // 枠線・角丸
-  for (const group of screen.querySelectorAll('.c-segment[data-field]')) {
+  // 枠線：なし／あり。「あり」のときだけ、線の色と太さの欄を出す（ログ #105）
+  for (const group of screen.querySelectorAll('.c-segment[data-field="border"]')) {
     group.addEventListener('click', (event) => {
       const item = event.target.closest('[data-value]');
-      if (!item) return;
-      const { field } = group.dataset;
-      editArea((area) => {
-        area[field] = field === 'border' ? item.dataset.value === 'on' : item.dataset.value;
-      });
+      if (item) editArea((area) => { area.border = item.dataset.value === 'on'; });
     });
+  }
+
+  // 角丸（0〜10）と枠線の太さ（1〜5）：スライダーを動かしている間もプレビューに映す
+  for (const range of screen.querySelectorAll('input[data-range]')) {
+    range.addEventListener('input', () => editArea((area) => {
+      area[range.dataset.range] = Number(range.value);
+    }));
   }
 
   // 文字：1文字ごとにプレビューへ反映する
@@ -183,16 +186,29 @@ export function initEditScreen() {
     area.image = null;
   }));
 
-  // 看板のアイコンは外せる（店名だけの看板にしたいとき）
-  screen.querySelector('[data-icon-remove]').addEventListener('click', () => {
-    editArea((area) => {
-      area.icon = null;
+  // アイコンの「×」：アイコンを外す（看板は店名だけ、ボタンは文字だけになる。ボタンは自分の画像も外す。ログ #105）。
+  // 押した「×」は消えるので、アイコンの欄に戻す
+  for (const remove of screen.querySelectorAll('[data-icon-remove]')) {
+    remove.addEventListener('click', () => {
+      editArea((area) => {
+        area.icon = null;
+        if (area.kind === 'button') area.image = null;
+      });
+      remove.closest('.p-icon-tile').querySelector('[data-icon-current]').focus();
     });
-    screen.querySelector('[data-part-panel="head"] a[href="#s3"]').focus(); // 押したボタンは消えるため
-  });
+  }
 
   // ---------- 描画 ----------
   let renderedChipsFor = null;
+  // チップと見出しの名前は、メインテキストを打ち終わって欄を離れたとき（change）だけ変える。
+  // 1文字ごとに変えると、チップの幅が伸び縮みして並びが動くため（ログ #105）。プレビューは1文字ごとに変える
+  let isNamesStale = true;
+  for (const input of screen.querySelectorAll('input[data-text="label"]')) {
+    input.addEventListener('change', () => {
+      isNamesStale = true;
+      update(() => {});
+    });
+  }
 
   subscribe(({ menu, selectedPart }) => {
     if (!menu || selectedPart === null) return;
@@ -209,12 +225,14 @@ export function initEditScreen() {
         return chip;
       }));
       renderedChipsFor = menu;
+      isNamesStale = true;
     }
     for (const chip of chipsRoot.children) {
       const { part } = chip.dataset;
-      chip.textContent = partName(menu, GROUP_PARTS.has(part) ? part : Number(part)); // 文言を変えたら、チップの名前も変わる
+      if (isNamesStale) chip.textContent = partName(menu, GROUP_PARTS.has(part) ? part : Number(part));
       chip.setAttribute('aria-pressed', String(String(selectedPart) === chip.dataset.part));
     }
+    isNamesStale = false;
 
     // 選んだ部品のパネルだけを出し、今の値を入れる
     const area = GROUP_PARTS.has(selectedPart) ? null : menu.areas[selectedPart];
@@ -235,7 +253,8 @@ export function initEditScreen() {
       panel.hidden = panel.dataset.partPanel !== kind;
     }
     const panel = screen.querySelector(`[data-part-panel="${kind}"]`);
-    fillPanel(panel, menu, area, selectedPart);
+    const chip = chipsRoot.querySelector(`[data-part="${selectedPart}"]`);
+    fillPanel(panel, menu, area, chip.textContent); // 見出しはチップと同じ名前（打ち終わったときに変わる）
   });
 }
 
@@ -251,16 +270,19 @@ function colorOf(field, menu, selectedPart) {
     return { colors: [...counts].sort((a, b) => b[1] - a[1]).map(([color]) => color) };
   }
   if (field === 'menu-bg') return { colors: [menu.bg] };
-  return { colors: [menu.areas[selectedPart].colors[field]] };
+  const { colors } = menu.areas[selectedPart];
+  return { colors: [colors[field] ?? colors.fg] }; // アイコンと枠線の色が無ければ、文字と同じ色
 }
 
-// このメニューで使っている色（下段の地、看板とボタンの地・文字・アイコン）。出てきた順に、重ねずに
+// このメニューで使っている色（下段の地、看板とボタンの地・文字・アイコン・引いている枠線）。出てきた順に、重ねずに
 function usedColors(menu) {
-  return [...new Set([menu.bg, ...menu.areas.flatMap((area) => [area.colors.bg, area.colors.fg, area.colors.icon ?? area.colors.fg])])];
+  return [...new Set([menu.bg, ...menu.areas.flatMap((area) => [
+    area.colors.bg, area.colors.fg, area.colors.icon ?? area.colors.fg, ...(area.border ? [area.colors.border ?? area.colors.fg] : []),
+  ])])];
 }
 
-function fillPanel(panel, menu, area, selectedPart) {
-  if (selectedPart === 'buttons') return; // 色の欄だけ（上の描画で入れる）
+function fillPanel(panel, menu, area, title) {
+  if (panel.dataset.partPanel === 'buttons') return; // 色の欄だけ（上の描画で入れる）
   if (!area) {
     panel.querySelector('[data-bg-title]').textContent = partName(menu, 'bg');
     return;
@@ -275,11 +297,16 @@ function fillPanel(panel, menu, area, selectedPart) {
     count.textContent = String((area[count.dataset.count] ?? '').length);
   }
 
-  for (const group of panel.querySelectorAll('.c-segment[data-field]')) {
-    const value = group.dataset.field === 'border' ? (area.border ? 'on' : 'off') : area.radius;
-    for (const item of group.children) {
-      item.setAttribute('aria-pressed', String(item.dataset.value === value));
-    }
+  // 枠線と角丸
+  for (const item of panel.querySelectorAll('.c-segment[data-field="border"] [data-value]')) {
+    item.setAttribute('aria-pressed', String(item.dataset.value === (area.border ? 'on' : 'off')));
+  }
+  const detail = panel.querySelector('[data-border-detail]');
+  if (detail) detail.hidden = !area.border;
+  for (const range of panel.querySelectorAll('input[data-range]')) {
+    const value = String(area[range.dataset.range] ?? range.min);
+    if (range.value !== value) range.value = value;
+    panel.querySelector(`[data-range-value="${range.dataset.range}"]`).textContent = value;
   }
 
   if (area.kind === 'head') {
@@ -289,27 +316,31 @@ function fillPanel(panel, menu, area, selectedPart) {
     panel.querySelector('[data-logo-empty]').hidden = Boolean(area.image);
     panel.querySelector('[data-logo-remove]').hidden = !area.image;
     panel.querySelector('[data-icon-row]').hidden = Boolean(area.image);
-    panel.querySelector('[data-icon-remove]').hidden = !area.icon;
+  } else {
+    panel.querySelector('[data-button-title]').textContent = title;
   }
   // アイコンの色は、アイコンを出しているときだけ（ロゴや自分の画像は色を変えられない）
   panel.querySelector('[data-icon-color-row]').hidden = Boolean(area.image) || !area.icon;
-  if (area.kind !== 'head') {
-    panel.querySelector('[data-button-title]').textContent = partName(menu, selectedPart);
-  }
 
-  // 今のアイコン（看板とボタンで共通）
+  // アイコンの欄：今のアイコン（看板とボタンで共通）。押すと S3、無いときは「＋」（ログ #105）
+  // 看板の画像はロゴなので、アイコンの欄には出さない（ロゴがあるときは欄ごと隠す）
+  const ownImage = area.kind === 'head' ? null : area.image;
+  const hasIcon = Boolean(ownImage) || Boolean(area.icon);
   const current = panel.querySelector('[data-icon-current]');
-  if (area.icon) current.querySelector('use').setAttribute('href', `${SPRITE}#${area.icon}`);
-  current.querySelector('svg').toggleAttribute('hidden', Boolean(area.image) || !area.icon);
+  const svg = current.querySelector('.p-icon-tile__icon');
+  if (area.icon) svg.querySelector('use').setAttribute('href', `${SPRITE}#${area.icon}`);
+  svg.toggleAttribute('hidden', Boolean(ownImage) || !area.icon);
   const img = current.querySelector('img');
-  img.hidden = !area.image;
-  if (area.image) img.src = area.image;
-  panel.querySelector('[data-icon-name]').textContent = iconLabel(area);
+  img.hidden = !ownImage;
+  if (ownImage) img.src = ownImage;
+  current.querySelector('.p-icon-tile__add').toggleAttribute('hidden', hasIcon);
+  current.dataset.empty = String(!hasIcon);
+  current.setAttribute('aria-label', hasIcon ? `アイコンを変える（今は${iconLabel(ownImage, area.icon)}）` : 'アイコンを選ぶ');
+  panel.querySelector('[data-icon-remove]').hidden = !hasIcon;
 }
 
-function iconLabel({ image, icon }) {
-  if (image) return '自分の画像';
-  return icon ? iconName(icon) : 'なし';
+function iconLabel(image, icon) {
+  return image ? '自分の画像' : iconName(icon);
 }
 
 const firstButtonIndex = () => getState().menu.areas.findIndex((area) => area.kind === 'button');

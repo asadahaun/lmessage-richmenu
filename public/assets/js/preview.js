@@ -33,7 +33,9 @@ export function renderMenu(root, menu, { selected = null, taps = false } = {}) {
     node.dataset.kind = area.kind;
     paintColor(node, area.colors.bg);
     node.dataset.border = area.border ? 'on' : 'off';
-    node.dataset.radius = area.radius;
+    node.dataset.borderWidth = String(area.borderWidth ?? 2); // 1〜5（ログ #105）
+    node.dataset.radius = String(area.radius ?? 0); // 0〜10（ログ #105）
+    paintColor(node.querySelector('.p-menu__border'), area.colors.border ?? area.colors.fg);
     node.toggleAttribute('data-selected', selected === index || (selected === 'buttons' && area.kind === 'button'));
     if (taps) {
       node.dataset.number = String(index + 1);

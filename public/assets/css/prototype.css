@@ -185,19 +185,39 @@
       --menu-font-label: var(--menu-font-name);
     }
 
-    /* 枠線・角丸（S2 のボタンの設定） */
-    &[data-border="on"] {
-      box-shadow: inset 0 0 0 calc(var(--menu-gap-sm) * 0.6) currentColor;
-      color: var(--menu-color);
-    }
+    /* 角丸（S2 のボタンの設定）：0〜10 の段階。1段でメニューのすき間の 0.3 倍ずつ丸くなる（ログ #105） */
+    border-radius: calc(var(--menu-gap) * 0.3 * var(--radius-step, 0));
 
-    &[data-radius="sm"] {
-      border-radius: var(--menu-gap);
-    }
+    &[data-radius="1"] { --radius-step: 1; }
+    &[data-radius="2"] { --radius-step: 2; }
+    &[data-radius="3"] { --radius-step: 3; }
+    &[data-radius="4"] { --radius-step: 4; }
+    &[data-radius="5"] { --radius-step: 5; }
+    &[data-radius="6"] { --radius-step: 6; }
+    &[data-radius="7"] { --radius-step: 7; }
+    &[data-radius="8"] { --radius-step: 8; }
+    &[data-radius="9"] { --radius-step: 9; }
+    &[data-radius="10"] { --radius-step: 10; }
 
-    &[data-radius="lg"] {
-      border-radius: calc(var(--menu-gap) * 3);
-    }
+    /* 枠線の太さ：1〜5 の段階。1段でメニューの細いすき間の 0.3 倍（初めは2段＝これまでの太さ） */
+    &[data-border-width="1"] { --border-step: 1; }
+    &[data-border-width="2"] { --border-step: 2; }
+    &[data-border-width="3"] { --border-step: 3; }
+    &[data-border-width="4"] { --border-step: 4; }
+    &[data-border-width="5"] { --border-step: 5; }
+  }
+
+  /* 枠線：ボタンの内側のふちに引く。色は枠線の色（--menu-color。preview.js の paintColor）で、地とは別に決める */
+  .p-menu__border {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    color: var(--menu-color);
+    pointer-events: none;
+  }
+
+  .p-menu__area[data-border="on"] .p-menu__border {
+    box-shadow: inset 0 0 0 calc(var(--menu-gap-sm) * 0.3 * var(--border-step, 2)) currentColor;
   }
 
   .p-menu__fg {
@@ -832,25 +852,74 @@
     object-fit: contain;
   }
 
-  .p-icon-current {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
+  /* アイコンの欄：大きく出したアイコンそのものを押すと S3 が開く。右上の「×」で外す（ログ #105）。
+     「×」は、乗せたときとキーボードで選んだときに出す（タッチでも押せるよう、外す手段を乗せたときだけにしない） */
+  .p-icon-tile {
+    position: relative;
+    justify-self: start;
+    width: var(--icon-tile);
+    height: var(--icon-tile);
   }
 
-  .p-icon-current__box {
+  .p-icon-tile__button {
     display: grid;
     place-items: center;
-    width: var(--control-h-md);
-    height: var(--control-h-md);
+    width: 100%;
+    height: 100%;
     border: var(--border-w) solid var(--color-border);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    color: var(--color-text);
+
+    &:hover {
+      border-color: var(--color-main);
+      background: var(--color-bg-hover);
+    }
+
+    /* アイコンが無いとき：点線の枠に「＋」 */
+    &[data-empty="true"] {
+      border-style: dashed;
+      color: var(--color-text-sub);
+    }
   }
 
-  .p-icon-current__img {
+  .p-icon-tile__icon,
+  .p-icon-tile__img {
+    width: var(--icon-tile-inner);
+    height: var(--icon-tile-inner);
+  }
+
+  .p-icon-tile__icon {
+    stroke-width: var(--menu-stroke);
+  }
+
+  .p-icon-tile__img {
+    object-fit: contain;
+  }
+
+  .p-icon-tile__remove {
+    position: absolute;
+    inset: calc(var(--space-2) * -1) calc(var(--space-2) * -1) auto auto;
+    display: grid;
+    place-items: center;
     width: var(--icon-lg);
     height: var(--icon-lg);
-    object-fit: contain;
+    padding: 0;
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    color: var(--color-text);
+    box-shadow: var(--shadow-float);
+    opacity: 0;
+    transition: opacity var(--dur-fast);
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  .p-icon-tile:is(:hover, :focus-within) .p-icon-tile__remove {
+    opacity: 1;
   }
 
   /* ---------- S3 アイコンを選ぶ ---------- */

@@ -217,6 +217,31 @@
       color: var(--color-white);
       font-weight: var(--font-weight-semibold);
     }
+
+    /* フォーカスリングは内側に描く。外に描くと、枠の overflow で左右の縦線だけが残って見えていた（ログ #105） */
+    &:focus-visible {
+      outline-offset: calc(var(--border-w-strong) * -1);
+    }
+  }
+
+  /* ---------- スライダー（角丸、枠線の太さ。ログ #105） ----------
+     つまんで動かし、右に今の段階の数字を出す */
+  .c-range {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--control-h-md);
+  }
+
+  .c-range__input {
+    width: var(--range-w);
+    accent-color: var(--color-main);
+  }
+
+  .c-range__value {
+    min-width: var(--space-6);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
   }
 
   /* ---------- タブ（既存のUI。選択中は文字 main-strong、下線 main。ログ #26） ---------- */

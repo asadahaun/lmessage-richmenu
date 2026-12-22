@@ -221,14 +221,13 @@
                 <!-- 看板 -->
                 <section class="p-part-panel" data-part-panel="head" aria-labelledby="s2-head-title" hidden>
                   <h3 class="p-part-panel__title" id="s2-head-title">看板</h3>
-                  <!-- ロゴがあるときは、看板にはロゴだけが出るので隠す（s2-edit.js） -->
+                  <!-- ロゴがあるときは、看板にはロゴだけが出るので隠す（s2-edit.js）。
+                       アイコンを押すとアイコンを選ぶモーダル（S3）、乗せるかフォーカスすると右上に「×」が出て外せる（ログ #105） -->
                   <div class="p-part-panel__row" data-icon-row>
-                    <p class="p-part-panel__label">アイコン</p>
-                    <div class="p-icon-current">
-                      <span class="p-icon-current__box" data-icon-current><svg class="c-icon c-icon--lg" aria-hidden="true"><use href=""></use></svg><img class="p-icon-current__img" alt="" hidden></span>
-                      <span data-icon-name></span>
-                      <a class="c-button c-button--small" href="#s3">アイコンを選ぶ</a>
-                      <button type="button" class="c-button c-button--small" data-icon-remove>アイコンを外す</button>
+                    <p class="p-part-panel__label" id="s2-head-icon-label">アイコン</p>
+                    <div class="p-icon-tile">
+                      <a class="p-icon-tile__button" href="#s3" aria-describedby="s2-head-icon-label" data-icon-current><svg class="p-icon-tile__icon" aria-hidden="true"><use href=""></use></svg><img class="p-icon-tile__img" alt="" hidden><svg class="c-icon p-icon-tile__add" aria-hidden="true" hidden><use href="../assets/icons/sprite.svg#plus"></use></svg></a>
+                      <button type="button" class="p-icon-tile__remove" aria-label="アイコンを外す" data-icon-remove><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg></button>
                     </div>
                   </div>
                   <div class="p-part-panel__row">
@@ -274,11 +273,10 @@
                 <section class="p-part-panel" data-part-panel="button" aria-labelledby="s2-button-title" hidden>
                   <h3 class="p-part-panel__title" id="s2-button-title" data-button-title>ボタン</h3>
                   <div class="p-part-panel__row">
-                    <p class="p-part-panel__label">アイコン</p>
-                    <div class="p-icon-current">
-                      <span class="p-icon-current__box" data-icon-current><svg class="c-icon c-icon--lg" aria-hidden="true"><use href=""></use></svg><img class="p-icon-current__img" alt="" hidden></span>
-                      <span data-icon-name></span>
-                      <a class="c-button c-button--small" href="#s3">アイコンを選ぶ</a>
+                    <p class="p-part-panel__label" id="s2-button-icon-label">アイコン</p>
+                    <div class="p-icon-tile">
+                      <a class="p-icon-tile__button" href="#s3" aria-describedby="s2-button-icon-label" data-icon-current><svg class="p-icon-tile__icon" aria-hidden="true"><use href=""></use></svg><img class="p-icon-tile__img" alt="" hidden><svg class="c-icon p-icon-tile__add" aria-hidden="true" hidden><use href="../assets/icons/sprite.svg#plus"></use></svg></a>
+                      <button type="button" class="p-icon-tile__remove" aria-label="アイコンを外す" data-icon-remove><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg></button>
                     </div>
                   </div>
                   <div class="c-field">
@@ -309,8 +307,19 @@
                       <div class="c-segment" role="group" aria-labelledby="s2-border" data-field="border"><button type="button" class="c-segment__item" data-value="off" aria-pressed="false">なし</button><button type="button" class="c-segment__item" data-value="on" aria-pressed="false">あり</button></div>
                     </div>
                     <div class="p-part-panel__row">
-                      <p class="p-part-panel__label" id="s2-radius">角丸</p>
-                      <div class="c-segment" role="group" aria-labelledby="s2-radius" data-field="radius"><button type="button" class="c-segment__item" data-value="none" aria-pressed="false">なし</button><button type="button" class="c-segment__item" data-value="sm" aria-pressed="false">小</button><button type="button" class="c-segment__item" data-value="lg" aria-pressed="false">大</button></div>
+                      <label class="p-part-panel__label" for="s2-radius">角丸</label>
+                      <div class="c-range"><input class="c-range__input" id="s2-radius" type="range" min="0" max="10" step="1" data-range="radius"><output class="c-range__value" for="s2-radius" data-range-value="radius">0</output></div>
+                    </div>
+                  </div>
+                  <!-- 枠線が「あり」のときだけ出す -->
+                  <div class="p-part-panel__pair" data-border-detail hidden>
+                    <div class="p-part-panel__row">
+                      <p class="p-part-panel__label" id="s2-border-color">線の色</p>
+                      <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-border-color s2-border-color-value" data-color-field="border"><span class="c-color-picker__dots" data-color-dots><span class="c-color-picker__swatch"></span><span class="c-color-picker__swatch" hidden></span><span class="c-color-picker__swatch" hidden></span></span><span class="c-color-picker__code" id="s2-border-color-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
+                    </div>
+                    <div class="p-part-panel__row">
+                      <label class="p-part-panel__label" for="s2-border-width">線の太さ</label>
+                      <div class="c-range"><input class="c-range__input" id="s2-border-width" type="range" min="1" max="5" step="1" data-range="borderWidth"><output class="c-range__value" for="s2-border-width" data-range-value="borderWidth">2</output></div>
                     </div>
                   </div>
                 </section>
@@ -917,6 +926,7 @@
 <!-- ===== 複製して使う部品（preview.js が属性と textContent だけを書き換える） ===== -->
 <template id="tpl-menu-area">
   <span class="p-menu__area">
+    <span class="p-menu__border"></span>
     <span class="p-menu__fg">
       <svg class="p-menu__icon" aria-hidden="true"><use href=""></use></svg>
       <img class="p-menu__img" alt="" hidden>

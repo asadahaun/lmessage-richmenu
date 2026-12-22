@@ -54,8 +54,8 @@ export function isChoiceOf(menu, { layout, palette }) {
   return menu.source.layout === layout && menu.source.palette === (palette ?? DEFAULT_PALETTE[layout]);
 }
 
-// 部品の色：地（bg）・文字（fg）・アイコン（icon）。アイコンは初めは文字と同じ色（ログ #99）
-const paint = (bg, fg) => ({ bg, fg, icon: fg });
+// 部品の色：地（bg）・文字（fg）・アイコン（icon）・枠線（border）。アイコンと枠線は初めは文字と同じ色（ログ #99・#105）
+const paint = (bg, fg) => ({ bg, fg, icon: fg, border: fg });
 const RESERVE_COLORS = { bg: 'charcoal', button: { bg: 'white', fg: 'ink' }, primary: { bg: 'gold', fg: 'charcoal' } };
 
 // 業種ごとの中身。ボタンは [メインテキスト, サブテキスト, アイコン, 役割]。
@@ -102,14 +102,15 @@ export function buildTemplate(industryId, layoutId) {
     icon,
     image: null, // 自分の画像（S3 でアップロード）
     colors: paint('white', 'ink'),
-    border: false,
-    radius: 'none',
+    border: false, // 枠線を引くか
+    borderWidth: 2, // 枠線の太さ 1〜5（ログ #105）
+    radius: 0, // 角丸 0〜10（ログ #105）
     initial: layoutId !== 'natural' && index === 0 ? 'url' : 'suggest',
     action: null,
   }));
 
   const areas = layoutId === 'natural'
-    ? [{ kind: 'head', role: 'head', label: content.shopName, sub: '', icon: content.headIcon, image: null, colors: paint('white', 'ink'), border: false, radius: 'none', initial: 'url', action: null }, ...buttons]
+    ? [{ kind: 'head', role: 'head', label: content.shopName, sub: '', icon: content.headIcon, image: null, colors: paint('white', 'ink'), border: false, borderWidth: 2, radius: 0, initial: 'url', action: null }, ...buttons]
     : buttons;
 
   const menu = {
