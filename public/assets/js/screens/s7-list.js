@@ -1,6 +1,6 @@
 // S7 リッチメニュー一覧（docs/04）。項目と並びは今の管理画面のとおり（ログ #73）。
 // 公開や下書き保存のあとにここへ戻り、下部のトーストで結果を伝える。トーストは5秒で消え、「元に戻す」で戻せる。
-import { duplicateMenu, findMenu, FRIEND_COUNT, hasUnsavedChanges, openMenu, saveDraft, stopMenu } from '../library.js';
+import { duplicateMenu, FRIEND_COUNT, hasUnsavedChanges, openMenu, saveDraft } from '../library.js';
 import { renderMenu, SPRITE } from '../preview.js';
 import { getState, setState, subscribe } from '../state.js';
 import { unsetAreas } from '../templates.js';
@@ -224,16 +224,9 @@ function initRows(screen, { openShow, openActions, openMove, openDelete }, onDon
   // ---------- 行の操作 ----------
   // リンク（#s2）で画面が切り替わる前に、編集する中身を用意する（「新規作成」は s1-new.js）
   const rowActions = {
-    // 「…」の一番上：表示中なら、その場で止める（トーストで元に戻せる）。停止中なら、表示の設定のポップアップで確かめてから表示する（ログ #114・#118）
-    toggle: (id) => {
-      const { publishedId } = getState();
-      if (id === publishedId && !findMenu(id).isDraft) {
-        stopMenu(id);
-        onDone();
-      } else {
-        openShow(id);
-      }
-    },
+    // 「…」の一番上（表示を停止する／表示する）：どちらも、表示の設定のポップアップで確かめてから行う。
+    // 表示中なら「停止する」、停止中なら「表示する」を選んだ状態で開く（ログ #114・#118・#120）
+    toggle: openShow,
     actions: openActions,
     delete: (id) => openDelete([id]),
     duplicate: (id) => {
@@ -246,7 +239,13 @@ function initRows(screen, { openShow, openActions, openMove, openDelete }, onDon
     if (event.target.closest('[data-open]')) openMenu(id);
     const button = event.target.closest('[data-row]');
     if (!button) return;
-    button.closest('[popover]')?.hidePopover(); // 「…」のメニューから選んだとき
+    // 「…」のメニューから選んだとき：閉じて、フォーカスを「…」に移しておく（開いたポップアップを
+    // キャンセルや Esc で閉じたとき、ブラウザがそこへ戻す。メニューの項目は隠れているので戻れない）
+    const menu = button.closest('[popover]');
+    if (menu) {
+      menu.hidePopover();
+      button.closest('tr').querySelector('[data-more]').focus();
+    }
     rowActions[button.dataset.row](id);
   });
 
