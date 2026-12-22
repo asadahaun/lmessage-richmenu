@@ -35,9 +35,10 @@ export function initSettingsScreen() {
 
   // ---------- 描画 ----------
   subscribe(({ menu, settings }) => {
-    // メニューバーのテキストは、どの画面のスマホプレビューにも反映する
+    // メニューバーのテキストは、どの画面のスマホプレビューにも反映する。
+    // 「◀ ▲」は付け足さない。今の管理画面と同じく、初めの文に入っていて、利用者が書き換える（ログ #113）
     for (const bar of document.querySelectorAll('.c-phone__bar')) {
-      bar.textContent = `◀ ${settings.barText} ▲`;
+      bar.textContent = settings.barText;
     }
     if (barInput.value !== settings.barText) barInput.value = settings.barText;
     for (const radio of openRadios) {
@@ -51,10 +52,9 @@ export function initSettingsScreen() {
     if (!menu) return;
     renderMenu(preview, menu);
 
-    const { unset, unsetLabel, templates } = publishChecks();
+    const { unset, templates } = publishChecks();
     unsetNotice.hidden = unset.length === 0;
     screen.querySelector('[data-check-unset-title]').textContent = `アクションが未設定のエリアが${unset.length}件あります`;
-    screen.querySelector('[data-check-unset-text]').textContent = `${unsetLabel}：タップしても何も起きません`;
 
     // 問題のないことは1つの通知にまとめる（ログ #63）。未設定が残っているときは、確かめられた送信先のことだけを書く
     const allSet = unset.length === 0;
