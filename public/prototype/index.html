@@ -126,33 +126,33 @@
       </div>
 
       <div class="l-editor">
-        <!-- ステップ表示。見た目は components.css（セッション02）で付ける。
-             data-target は完了済みのときだけ main.js が href にする -->
+        <!-- ステップ表示。今どこにいるかを見せるだけで、押しても移らない（行き来はフッターの「次へ」「戻る」。ログ #102）。
+             見た目は components.css、現在地と完了の印は stepper.js が付ける -->
         <nav class="l-editor__steps" aria-label="編集のステップ">
           <ol class="c-stepper__list" role="list">
             <li class="c-stepper__item" data-step="1">
-              <a class="c-stepper__link" data-target="#s2" data-s2-view="pick">
+              <span class="c-stepper__step">
                 <span class="c-stepper__num"><span class="c-stepper__digit">1</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
                 <span class="c-stepper__label" data-upload-label="画像をアップロード">テンプレートを選ぶ</span>
-              </a>
+              </span>
             </li>
             <li class="c-stepper__item" data-step="2">
-              <a class="c-stepper__link" data-target="#s2" data-s2-view="edit">
+              <span class="c-stepper__step">
                 <span class="c-stepper__num"><span class="c-stepper__digit">2</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
                 <span class="c-stepper__label">文字・色・アイコンの編集</span>
-              </a>
+              </span>
             </li>
             <li class="c-stepper__item" data-step="3">
-              <a class="c-stepper__link" data-target="#s4">
+              <span class="c-stepper__step">
                 <span class="c-stepper__num"><span class="c-stepper__digit">3</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
                 <span class="c-stepper__label">タップエリアとアクション</span>
-              </a>
+              </span>
             </li>
             <li class="c-stepper__item" data-step="4">
-              <a class="c-stepper__link" data-target="#s5">
+              <span class="c-stepper__step">
                 <span class="c-stepper__num"><span class="c-stepper__digit">4</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
                 <span class="c-stepper__label">詳細設定</span>
-              </a>
+              </span>
             </li>
           </ol>
         </nav>

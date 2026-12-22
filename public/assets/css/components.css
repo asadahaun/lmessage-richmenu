@@ -487,9 +487,9 @@
       background: var(--color-fill-disabled);
     }
 
-    /* 現在地：色に加えて太さでも示す */
+    /* 現在地：色に加えて太さでも示す。文字は今の管理画面と同じく、丸と同じ main（ログ #102） */
     &[data-status="current"] {
-      color: var(--color-main-strong);
+      color: var(--color-main);
       font-weight: var(--font-weight-semibold);
 
       & .c-stepper__num {
@@ -507,17 +507,12 @@
     }
   }
 
-  .c-stepper__link {
+  /* ステップ1つ分：丸と名前。押せない（ログ #102） */
+  .c-stepper__step {
     display: grid;
     grid-template-columns: var(--icon-lg) minmax(0, 1fr);
     align-items: start;
     gap: var(--space-3);
-    color: inherit;
-    text-decoration: none;
-
-    &[href]:hover .c-stepper__label {
-      text-decoration: underline;
-    }
   }
 
   .c-stepper__num {
