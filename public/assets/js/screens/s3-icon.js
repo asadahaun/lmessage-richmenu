@@ -102,7 +102,11 @@ export function initIconDialog() {
     draft.choice = event.target.value;
   });
 
-  query.addEventListener('input', render);
+  // 検索：日本語の変換中（「こ」→「クーポン」の途中）は探さない。決まったとき（compositionend）に探す（ログ #106）
+  query.addEventListener('input', (event) => {
+    if (!event.isComposing) render();
+  });
+  query.addEventListener('compositionend', render);
 
   // タブ：クリックと左右の矢印キーで切り替える（WAI-ARIA のタブの作法）
   const selectTab = (tab) => {
