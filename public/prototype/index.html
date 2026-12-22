@@ -585,7 +585,7 @@
         <!-- E0 画像をアップロード（空状態）と E1 画像サイズが合わない（エラー）。
              E1 は E0 と同じ画面にエラーの通知を出した状態なので、1つの section を #e0・#e1 の両方で使う（ログ #46） -->
         <section class="l-editor__card" id="screen-e0" data-screen="画像をアップロード" hidden aria-labelledby="e0-title">
-          <h2 class="l-editor__head" id="e0-title" tabindex="-1">STEP① リッチメニュー画像</h2>
+          <h2 class="l-editor__head" id="e0-title" tabindex="-1">STEP① リッチメニュー画像の登録・変更</h2>
           <div class="l-editor__body">
             <div class="p-workspace">
               <div class="p-workspace__preview">
@@ -622,24 +622,22 @@
                   </div>
                 </div>
 
-                <p class="p-upload__lead">リッチメニューとして表示する画像を設定します</p>
+                <!-- 今の管理画面と同じ点線の枠。「クリック」に色や下線は付けない。乗せると薄い青（ログ #123） -->
                 <label class="c-file-button p-upload__drop" data-upload-drop>
-                  <svg class="c-icon c-icon--lg p-upload__drop-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#upload"></use></svg>
-                  <span><span class="p-upload__drop-link">クリック</span>またはファイルをドラッグ＆ドロップ</span>
-                  <span class="p-upload__drop-note">ファイル形式：.jpg .png ／ サイズ：2500×1686px または 2500×843px</span>
+                  <svg class="c-icon p-upload__drop-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#cloud-upload"></use></svg>
+                  <span>クリックまたはファイルをドラッグ＆ドロップ</span>
+                  <span class="p-upload__drop-note">ファイル形式：.jpg .png</span>
                   <input class="c-file-button__input" type="file" accept="image/png,image/jpeg" aria-label="リッチメニューの画像を選ぶ（クリックまたはドラッグ＆ドロップ）" data-upload-input>
                 </label>
 
-                <!-- ヒント：Canva の案内ではなく「エルメで作る」へ誘導する（docs/04 の E0） -->
+                <!-- ヒント：今の管理画面と同じ形（緑の枠の箱、上に緑のタブ。ログ #123）。「エルメで作る」の行は置かない（案A） -->
                 <section class="p-upload__hint" aria-labelledby="e0-hint-title" data-upload-hint>
-                  <h3 class="p-upload__hint-title" id="e0-hint-title"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg>ヒント</h3>
-                  <p>アップロードできる画像のサイズは、次の2つだけです。</p>
+                  <h3 class="p-upload__hint-title" id="e0-hint-title"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#lightbulb"></use></svg>ヒント</h3>
+                  <p>アップロードできる画像のサイズは<strong class="p-upload__hint-em">以下の2パターンのみ</strong>です。<br>画像は <a class="p-upload__hint-link" href="https://www.canva.com/" target="_blank" rel="noopener">Canva©</a> などのサービスで簡単に作成ができます。</p>
                   <div class="p-upload__sizes">
-                    <figure class="p-upload__size"><span class="p-upload__size-box"></span><figcaption>大：横 2,500px × 縦 1,686px</figcaption></figure>
-                    <figure class="p-upload__size"><span class="p-upload__size-box" data-size="small"></span><figcaption>小：横 2,500px × 縦 843px</figcaption></figure>
+                    <figure class="p-upload__size"><img class="p-upload__size-img" src="../assets/img/hint/size-large.png" width="500" height="337" alt="大きいサイズの見本（6つのボタンのメニュー）"><figcaption class="p-upload__size-label">横) 2,500px　縦)1,686px</figcaption></figure>
+                    <figure class="p-upload__size"><img class="p-upload__size-img" src="../assets/img/hint/size-small.png" width="500" height="168" alt="小さいサイズの見本（3つのボタンのメニュー）"><figcaption class="p-upload__size-label">横) 2,500px　縦)843px</figcaption></figure>
                   </div>
-                  <p>画像がまだなければ、業種別のテンプレートからこの画面の中で作れます。サイズは自動で合います。</p>
-                  <a class="c-button c-button--small p-upload__hint-action" href="#s2">エルメで作る（テンプレートを選ぶ）</a>
                 </section>
               </div>
             </div>
@@ -840,8 +838,8 @@
       <p class="p-icon-panel__status" role="status" data-icon-status></p>
       <!-- アップロードのタブで、まだ画像が無いとき。一覧の場所いっぱいに出す（ログ #108） -->
       <label class="c-file-button p-upload__drop p-icon-drop" data-icon-drop hidden>
-        <svg class="c-icon c-icon--lg p-upload__drop-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#upload"></use></svg>
-        <span><span class="p-upload__drop-link">クリック</span>またはファイルをドラッグ＆ドロップ</span>
+        <svg class="c-icon p-upload__drop-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#cloud-upload"></use></svg>
+        <span>クリックまたはファイルをドラッグ＆ドロップ</span>
         <span class="p-upload__drop-note">ファイル形式：.png .jpg .svg（背景透過可）。看板のロゴにも使えます</span>
         <input class="c-file-button__input" type="file" accept="image/png,image/jpeg,image/svg+xml" aria-label="アイコンやロゴの画像を選ぶ（クリックまたはドラッグ＆ドロップ）" data-icon-upload>
       </label>
