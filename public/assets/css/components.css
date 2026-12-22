@@ -847,11 +847,11 @@
     position: absolute;
     inset: 0 auto auto 50%;
     translate: -50% 0;
-    padding: 0 var(--space-3);
+    padding: 0 var(--space-2);
     border-radius: 0 0 var(--radius-md) var(--radius-md);
     background: var(--color-text);
     color: var(--color-white);
-    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    font: var(--font-weight-regular) var(--text-phone-label-size) / var(--text-phone-label-lh) var(--font-family); /* 12px未満の例外（ログ #129） */
     white-space: nowrap; /* 左端が中央にあり、使える幅が半分になるため、折り返さないようにする */
   }
 

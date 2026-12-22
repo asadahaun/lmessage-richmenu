@@ -112,6 +112,7 @@
   --text-heading-size: 16px;  --text-heading-lh: 24px;  /* 見出し・ヘッダー W5 */
   --text-body-size: 14px;     --text-body-lh: 22px;     /* 本文 W4／本文-強調 W6／補足 W4 #888 */
   --text-optional-size: 12px; --text-optional-lh: 16px; /* optional W4。これより小さくしない */
+  --text-phone-label-size: 10px; --text-phone-label-lh: 14px; /* スマホの枠の「プレビュー」の札だけ（12px未満の例外。ログ #129） */
 
   /* ---------- Spacing（4pxグリッド。課題指定外） ---------- */
   --space-1: 4px;
