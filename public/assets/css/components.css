@@ -233,9 +233,46 @@
     min-height: var(--control-h-md);
   }
 
+  /* バーは灰色の細い線、つまみは main の丸（ブラウザの見た目は太く、進んだ側が緑と黒で目立ちすぎた。ログ #107） */
   .c-range__input {
     width: var(--range-w);
-    accent-color: var(--color-main);
+    height: var(--range-thumb);
+    margin: 0;
+    appearance: none;
+    background: none;
+    cursor: pointer;
+
+    &::-webkit-slider-runnable-track {
+      height: var(--range-track-h);
+      border-radius: var(--radius-pill);
+      background: var(--color-fill-disabled);
+    }
+
+    &::-webkit-slider-thumb {
+      width: var(--range-thumb);
+      height: var(--range-thumb);
+      margin-top: calc((var(--range-track-h) - var(--range-thumb)) / 2);
+      border: var(--border-w-strong) solid var(--color-white);
+      border-radius: var(--radius-pill);
+      background: var(--color-main);
+      box-shadow: var(--shadow-float);
+      appearance: none;
+    }
+
+    &::-moz-range-track {
+      height: var(--range-track-h);
+      border-radius: var(--radius-pill);
+      background: var(--color-fill-disabled);
+    }
+
+    &::-moz-range-thumb {
+      width: var(--range-thumb);
+      height: var(--range-thumb);
+      border: var(--border-w-strong) solid var(--color-white);
+      border-radius: var(--radius-pill);
+      background: var(--color-main);
+      box-shadow: var(--shadow-float);
+    }
   }
 
   .c-range__value {
