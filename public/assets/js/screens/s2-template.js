@@ -5,7 +5,7 @@
 // 編集の欄そのものは s2-edit.js が描く
 import { renderMenu } from '../preview.js';
 import { chooseTemplate, getState, setState, subscribe } from '../state.js';
-import { buildChoice, HAS_OWN_CONTENT, isChoiceOf, LAYOUT_NAMES, LAYOUT_NOTES, TEMPLATE_CHOICES } from '../templates.js';
+import { buildChoice, isChoiceOf, LAYOUT_NAMES, LAYOUT_NOTES, TEMPLATE_CHOICES } from '../templates.js';
 
 const FIRST_COUNT = 3; // 「もっと見る」を押す前に見せる数
 const STAY_ROUTES = new Set(['s2', 's3']); // アイコンを選ぶモーダル（S3）は S2 の上に開くので、閉じて戻っても今の欄のまま
@@ -118,7 +118,6 @@ export function initTemplatePicker() {
     const isPicking = !menu || view.isPicking;
     picker.hidden = !isPicking;
     editBody.hidden = isPicking;
-    screen.querySelector('[data-template-wait]').hidden = Boolean(menu);
 
     // まだ選んでいないときは、プレビューに案内を出し、先に進めないようにする
     preview.hidden = !menu;
@@ -133,7 +132,6 @@ export function initTemplatePicker() {
     }
     if (industry !== renderedIndustry) {
       cards.forEach((card, index) => renderMenu(card.querySelector('.p-menu'), buildChoice(industry, TEMPLATE_CHOICES[index])));
-      screen.querySelector('[data-sample-note]').hidden = HAS_OWN_CONTENT.has(industry);
       renderedIndustry = industry;
     }
 

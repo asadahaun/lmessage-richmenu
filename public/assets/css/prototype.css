@@ -692,23 +692,11 @@
     }
   }
 
-  /* まだ選んでいないとき、下に編集の欄が出ることを伝える */
-  .p-template__wait {
-    max-width: var(--panel-max-w);
-    padding: var(--space-4);
-    border: var(--border-w) dashed var(--color-border);
-    border-radius: var(--radius-lg);
-    color: var(--color-text-sub);
-    text-align: center;
-  }
-
-  /* まだテンプレートを選んでいないスマホ */
+  /* まだテンプレートを選んでいないスマホ：メニュー画像が入る所を、画面の幅いっぱいに細いメインの緑の点線で示す（ログ #100） */
   .p-preview-empty {
     display: grid;
     place-items: center;
-    margin: 0 var(--space-2);
-    border: var(--border-w-strong) dashed var(--color-text-sub);
-    border-radius: var(--radius-sm);
+    border: var(--border-w) dashed var(--color-main);
     background: var(--color-white);
     color: var(--color-text-sub);
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
