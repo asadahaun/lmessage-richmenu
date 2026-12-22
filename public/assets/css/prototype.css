@@ -131,38 +131,72 @@
     white-space: normal;
   }
 
-  /* ---------- メニュー画像（プレビューとサムネイルで共通）。中の大きさはこの箱の幅に対する割合 ---------- */
+  /* ---------- メニュー画像（プレビューとサムネイルで共通）。中の大きさはこの箱の幅に対する割合 ----------
+     テンプレートの見た目は templates.js の TEMPLATES から preview.js が data-* で付ける（ログ #126）。
+     写真のテンプレートは、背景の絵の上にボタンを並べる。絵は 2500×1686 と同じ形（3:2）なので、切れずに全体が入る */
   .p-menu {
     display: block;
     container-type: inline-size;
     aspect-ratio: 2500 / 1686;
     overflow: hidden;
-    background: var(--menu-color);
+    background: var(--menu-photo, none) center / cover no-repeat, var(--menu-color);
 
+    /* 看板＋ボタン3つ。看板は横幅いっぱい */
     &[data-layout="natural"] .p-menu__grid {
       grid-template: 52fr 45fr / repeat(3, minmax(0, 1fr));
       padding: 0 var(--menu-gap) var(--menu-gap);
 
-      /* 看板は横幅いっぱい */
       & > :first-child {
         grid-column: 1 / -1;
         margin: 0 calc(var(--menu-gap) * -1);
       }
     }
 
+    /* ボタン6つ */
     &[data-layout="basic"] .p-menu__grid {
       grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
     }
 
-    &[data-layout="reserve"] .p-menu__grid {
-      grid-template: repeat(2, minmax(0, 1fr)) / 1.4fr 1fr;
+    /* 左上に大きな看板、右上にボタン1つ、下にボタン3つ。下の3つが同じ幅になるように4列で割る。
+       看板は左上の角まで広げる（写真の右下の角と、看板の右下の角をそろえる。ヘアサロンの写真は幅の約56%・高さの約50%） */
+    &[data-layout="feature"] .p-menu__grid {
+      grid-template: 31fr 28.94fr / 30fr 20.7fr 6.8fr 30fr;
 
-      /* 予約のボタンを左に大きく */
       & > :first-child {
-        grid-row: span 2;
-        --menu-font-label: var(--menu-font-name);
+        grid-column: span 2;
+        margin: calc(var(--menu-gap) * -1) 0 0 calc(var(--menu-gap) * -1);
+      }
+
+      & > :nth-child(2),
+      & > :nth-child(4) {
+        grid-column: span 2;
       }
     }
+
+    /* 真ん中に縦長の看板、左右に2つずつ。すき間は無く、ボタンの地が写真の左右の地と同じ色になる */
+    &[data-layout="arch"] .p-menu__grid {
+      grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+      gap: 0;
+      padding: 0;
+
+      & > :first-child {
+        grid-area: 1 / 2 / 3 / 3;
+      }
+    }
+  }
+
+  /* 背景の絵（public/assets/img/templates/。ログ #124） */
+  .p-menu[data-photo="hair-salon"] { --menu-photo: url("../img/templates/hair-salon.webp"); }
+  .p-menu[data-photo="nail-salon"] { --menu-photo: url("../img/templates/nail-salon.webp"); }
+  .p-menu[data-photo="arch"] { --menu-photo: url("../img/templates/arch.webp"); }
+  .p-menu[data-photo="dessert-cafe"] { --menu-photo: url("../img/templates/dessert-cafe.webp"); }
+  .p-menu[data-photo="curry-cafe"] { --menu-photo: url("../img/templates/curry-cafe.webp"); }
+  .p-menu[data-photo="bakery"] { --menu-photo: url("../img/templates/bakery.webp"); }
+  .p-menu[data-photo="autumn"] { --menu-photo: url("../img/templates/autumn.webp"); }
+
+  /* カレーの写真は高さの約56%まであるので、看板を高くしてボタンを写真の下に収める */
+  .p-menu[data-photo="curry-cafe"] .p-menu__grid {
+    grid-template-rows: 60fr 40fr;
   }
 
   .p-menu__grid {
@@ -179,6 +213,7 @@
     min-width: 0;
     overflow: hidden;
     background: var(--menu-color);
+    --menu-area-bg: var(--menu-color); /* 写真の上の看板の札の色に使う（中の文字の要素は --menu-color を文字色で上書きするため） */
 
     &[data-kind="head"] {
       --menu-icon: var(--menu-icon-head);
@@ -250,6 +285,90 @@
 
   .p-menu__sub {
     font: var(--font-weight-regular) var(--menu-font-sub) / var(--menu-lh) var(--font-family);
+  }
+
+  /* ---------- 写真の上の看板（ログ #128） ----------
+     plate：文字の下に札を敷き、札の色を看板の背景色にする。bare：札を敷かず、写真の上にじかに置く（背景色は無い） */
+  /* 看板の地には、背景と同じ写真を同じ位置に重ねる。STEP② で看板を選んだとき、まわりを沈めても看板の写真は明るいままにするため。
+     看板はメニューの左上の角から始まる（アーチだけは真ん中の列から）ので、写真をメニューの幅（100cqi）で置けば下の写真とぴったり重なる */
+  .p-menu[data-head-style] .p-menu__area[data-kind="head"] {
+    background: var(--menu-photo, none) 0 0 / 100cqi auto no-repeat;
+  }
+
+  .p-menu[data-layout="arch"][data-head-style] .p-menu__area[data-kind="head"] {
+    background-position: calc(100cqi / -3) 0;
+  }
+
+  .p-menu[data-head-style="plate"] .p-menu__area[data-kind="head"] {
+    --menu-font-label: var(--menu-font-plate);
+
+    & .p-menu__fg {
+      padding: var(--menu-photo-pad) calc(var(--menu-photo-pad) * 2);
+      border-radius: calc(var(--menu-gap) * 0.3);
+      background: var(--menu-area-bg);
+    }
+  }
+
+  /* 看板の文字の位置。start：左の真ん中、bottom-start：左下、bottom：下の真ん中 */
+  .p-menu[data-head-place="start"] .p-menu__area[data-kind="head"] {
+    justify-items: start;
+    padding-inline: calc(var(--menu-gap) * 2.5);
+
+    & .p-menu__fg {
+      justify-items: start;
+      text-align: start;
+    }
+  }
+
+  .p-menu[data-head-place="bottom-start"] .p-menu__area[data-kind="head"] {
+    place-items: end start;
+    padding: calc(var(--menu-gap) * 1.5);
+  }
+
+  .p-menu[data-head-place="bottom"] .p-menu__area[data-kind="head"] {
+    align-items: end;
+    padding-block-end: calc(var(--menu-gap) * 1.5); /* 左右は空けない（アーチの真ん中は幅が狭く、店名が折れるため） */
+  }
+
+  /* ---------- 文字の形（ログ #125・#127）。serif＝明朝、script＝英字の飾り文字。飾り文字は太さが1つだけなので 400 ---------- */
+  .p-menu[data-font-head="serif"] .p-menu__area[data-kind="head"],
+  .p-menu[data-font-head="script"] .p-menu__area[data-kind="head"],
+  .p-menu[data-font-label="serif"] .p-menu__area[data-kind="button"] {
+    & .p-menu__label {
+      font-family: var(--font-family-serif);
+      font-weight: var(--font-weight-medium);
+    }
+
+    & .p-menu__sub {
+      font-family: var(--font-family-serif);
+    }
+  }
+
+  .p-menu[data-font-head="script"] .p-menu__area[data-kind="head"],
+  .p-menu[data-font-label="script"] .p-menu__area[data-kind="button"] {
+    & .p-menu__label {
+      font-family: var(--font-family-script);
+      font-weight: var(--font-weight-regular);
+      font-size: calc(var(--menu-font-label) * var(--menu-script-scale));
+      line-height: 1;
+    }
+  }
+
+  /* ---------- テンプレートだけの飾り。利用者は変えない ---------- */
+  /* inset：枠線をボタンのふちから少し内側に引く */
+  .p-menu[data-deco="inset"] .p-menu__border {
+    inset: var(--menu-gap-sm);
+  }
+
+  /* shadow：ボタンの右下に、ずらした影を付ける */
+  .p-menu[data-deco="shadow"] .p-menu__area {
+    box-shadow: var(--menu-shadow) var(--menu-shadow) 0 var(--menu-color-gold);
+  }
+
+  /* hairline：すき間を細い線にし、ボタンを端まで広げる。線の色は背景の色 */
+  .p-menu[data-deco="hairline"] .p-menu__grid {
+    gap: var(--menu-hairline);
+    padding: 0;
   }
 
   /* ---------- S1 新規作成（モーダル）。作り方を選ぶだけにする（ログ #83） ---------- */
@@ -748,7 +867,7 @@
 
   /* 地（ボタンのすき間）も、「背景」を選んでいないときは同じ膜で沈める（ログ #104） */
   .p-menu--spotlight[data-has-selection]:not([data-selected]) {
-    background: linear-gradient(var(--color-preview-dim), var(--color-preview-dim)), var(--menu-color);
+    background: linear-gradient(var(--color-preview-dim), var(--color-preview-dim)), var(--menu-photo, none) center / cover no-repeat, var(--menu-color);
   }
 
   /* ---------- S4 エリアの絵：今の管理画面と同じく、エリアに膜を重ね、大きな番号を出す（ログ #109） ----------
@@ -838,6 +957,11 @@
 
   .p-part-panel__label {
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  /* 写真のテンプレートで、色を選べない理由（ログ #128） */
+  .p-part-panel__note {
+    color: var(--color-text-sub);
   }
 
   /* アイコンの欄：大きく出したアイコンそのものを押すと S3 が開く。右上の「×」で外す（ログ #105）。

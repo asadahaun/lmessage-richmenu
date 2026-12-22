@@ -6,7 +6,7 @@
 import { renderMenu } from '../preview.js';
 import { chooseTemplate, getState, setState, subscribe } from '../state.js';
 import { setTemplateView } from '../stepper.js';
-import { buildChoice, isChoiceOf, LAYOUT_NAMES, LAYOUT_NOTES, TEMPLATE_CHOICES } from '../templates.js';
+import { buildTemplate, isChoiceOf, TEMPLATES } from '../templates.js';
 
 const FIRST_COUNT = 3; // 「もっと見る」を押す前に見せる数
 const STAY_ROUTES = new Set(['s2', 's3']); // アイコンを選ぶモーダル（S3）は S2 の上に開くので、閉じて戻っても今の欄のまま
@@ -28,31 +28,34 @@ export function initTemplatePicker() {
   const saveDraft = screen.querySelector('[data-save-draft]');
   const heads = screen.querySelectorAll('[data-s2-head]');
 
-  // 画面の上だけの状態：一覧を出しているか（まだ選んでいないときは、いつも一覧）、「もっと見る」で12種類を出しているか
+  // 画面の上だけの状態：一覧を出しているか（まだ選んでいないときは、いつも一覧）、「もっと見る」でその業種の6種類を出しているか
   const view = { isPicking: false, isExpanded: false };
   let lastRoute = null; // 前に開いていた画面。新規作成のポップアップから来たときは一覧から始める
 
-  // 12枚のカード（<template> を複製し、文言だけを入れる）
+  // 12枚のカード（<template> を複製し、文言だけを入れる）。業種ごとに6枚ずつ出す（ログ #126）。絵は一度だけ描く
   const cardTemplate = document.getElementById('tpl-template-card');
-  const cards = TEMPLATE_CHOICES.map((choice) => {
+  const cards = TEMPLATES.map((template) => {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
-    card.querySelector('.c-option-card__title').textContent = LAYOUT_NAMES[choice.layout];
-    const note = LAYOUT_NOTES[choice.layout];
-    card.querySelector('.c-option-card__note').textContent = choice.colorName ? `${choice.colorName}・${note}` : note;
-    card.addEventListener('click', () => pick(choice));
+    card.querySelector('.c-option-card__title').textContent = template.name;
+    card.querySelector('.c-option-card__note').textContent = template.note;
+    renderMenu(card.querySelector('.p-menu'), buildTemplate(template.id));
+    card.addEventListener('click', () => pick(template.id));
     return card;
   });
   list.replaceChildren(...cards);
+  // その業種のカードの中で何番目か（「もっと見る」の前に見せるのは、初めの3つ）
+  const orderOf = (index) => TEMPLATES.slice(0, index).filter((template) => template.industry === TEMPLATES[index].industry).length;
+  const countOf = (industry) => TEMPLATES.filter((template) => template.industry === industry).length;
 
   // ---------- 操作 ----------
-  const isSelected = (menu, industry, choice) => Boolean(menu) && menu.source.industry === industry && isChoiceOf(menu, choice);
-  const selectedIndex = (menu) => TEMPLATE_CHOICES.findIndex((choice) => isChoiceOf(menu, choice));
+  const isSelected = (menu, templateId) => Boolean(menu) && isChoiceOf(menu, templateId);
+  const selectedIndex = (menu) => TEMPLATES.findIndex((template) => isChoiceOf(menu, template.id));
 
   // 今のテンプレートをもう一度押しても、選び直さない。選び直すと、変えた色がテンプレートのものに戻ってしまうため
-  function pick(choice) {
-    const { menu, industry } = getState();
-    if (isSelected(menu, industry, choice)) return;
-    chooseTemplate(choice);
+  function pick(templateId) {
+    const { menu } = getState();
+    if (isSelected(menu, templateId)) return;
+    chooseTemplate(templateId);
   }
 
   // 編集の欄へ。一覧で業種だけ切り替えていたら、編集中のメニューの業種に戻す
@@ -67,7 +70,7 @@ export function initTemplatePicker() {
   function openPicking() {
     view.isPicking = true;
     const { menu } = getState();
-    view.isExpanded = Boolean(menu) && selectedIndex(menu) >= FIRST_COUNT;
+    view.isExpanded = Boolean(menu) && orderOf(selectedIndex(menu)) >= FIRST_COUNT;
   }
 
   toEdit.addEventListener('click', () => {
@@ -114,8 +117,6 @@ export function initTemplatePicker() {
   });
 
   // ---------- 描画 ----------
-  let renderedIndustry = null;
-
   function render({ menu, industry }) {
     const isPicking = !menu || view.isPicking;
     picker.hidden = !isPicking;
@@ -136,17 +137,12 @@ export function initTemplatePicker() {
     for (const chip of chips) {
       chip.setAttribute('aria-pressed', String(chip.dataset.industry === industry));
     }
-    if (industry !== renderedIndustry) {
-      cards.forEach((card, index) => renderMenu(card.querySelector('.p-menu'), buildChoice(industry, TEMPLATE_CHOICES[index])));
-      renderedIndustry = industry;
-    }
-
     cards.forEach((card, index) => {
-      card.hidden = index >= FIRST_COUNT && !view.isExpanded;
-      card.setAttribute('aria-pressed', String(isSelected(menu, industry, TEMPLATE_CHOICES[index])));
+      card.hidden = TEMPLATES[index].industry !== industry || (orderOf(index) >= FIRST_COUNT && !view.isExpanded);
+      card.setAttribute('aria-pressed', String(isSelected(menu, TEMPLATES[index].id)));
     });
     more.setAttribute('aria-expanded', String(view.isExpanded));
-    moreLabel.textContent = view.isExpanded ? '閉じる' : `もっと見る（全${TEMPLATE_CHOICES.length}種類）`;
+    moreLabel.textContent = view.isExpanded ? '閉じる' : `もっと見る（全${countOf(industry)}種類）`;
   }
 
   subscribe(render);

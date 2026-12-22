@@ -2,7 +2,7 @@
 // 部品（看板・背景・ボタン）をチップで選び、右のパネルで編集する。左のプレビューは見るためのもので、押しても何も起きない。
 // 選んでいる部品のほかは、プレビューで薄く暗くして示す（ログ #99）。変更はその場でプレビューに反映する（1文字ごと）。
 // 色は「色を選ぶボタン」から一覧を開き、使っている色・おすすめの12色・自由に選んだ色にする（ログ #102・#103）。一覧は1つだけで、押したボタンの色を変える
-import { partName } from '../templates.js';
+import { isBareHead, partName, TEMPLATE_COLOR_NAMES } from '../templates.js';
 import { iconName } from '../icons.js';
 import { isCustomColor, paintColor, renderMenu, setAttr, setText, SPRITE } from '../preview.js';
 import { ensureMenu, getState, setState, subscribe, update } from '../state.js';
@@ -53,9 +53,9 @@ export function initEditScreen() {
   const rootStyle = getComputedStyle(document.documentElement);
   // 色コード：12色は tokens.css の --menu-color-* から読む（12色の値はそこにしか書かない）。自由な色はそのまま
   const hex = (color) => (isCustomColor(color) ? color : rootStyle.getPropertyValue(`--menu-color-${color}`).trim());
-  // 色の名前（読み上げとホバー）：12色はおすすめの丸の名前、自由な色は色コード
+  // 色の名前（読み上げとホバー）：12色はおすすめの丸の名前、テンプレートだけの色はその名前、自由な色は色コード
   const presetNames = new Map([...presets].map((preset) => [preset.dataset.value, preset.getAttribute('aria-label')]));
-  const colorName = (color) => presetNames.get(color) ?? color;
+  const colorName = (color) => presetNames.get(color) ?? TEMPLATE_COLOR_NAMES[color] ?? color;
 
   let activePicker = null; // 一覧を開いたボタン
   for (const picker of pickers) {
@@ -204,7 +204,7 @@ export function initEditScreen() {
     // 部品のチップ（テンプレートが変わったときだけ作り直す）
     if (renderedChipsFor !== menu) {
       const parts = [...menu.areas.keys()];
-      parts.splice(menu.layout === 'natural' ? 1 : 0, 0, 'bg'); // 看板の次（ナチュラル）か先頭に「背景」
+      parts.splice(menu.areas[0].kind === 'head' ? 1 : 0, 0, 'bg'); // 看板の次（看板があるとき）か先頭に「背景」
       parts.unshift('buttons'); // いちばん先頭に「すべてのボタン」（ログ #104）
       chipsRoot.replaceChildren(...parts.map((part) => {
         const chip = chipTemplate.content.firstElementChild.cloneNode(true);
@@ -261,17 +261,21 @@ function colorOf(field, menu, selectedPart) {
   return { colors: [colors[field] ?? colors.fg] }; // アイコンと枠線の色が無ければ、文字と同じ色
 }
 
-// このメニューで使っている色（下段の地、看板とボタンの地・文字・アイコン・引いている枠線）。出てきた順に、重ねずに
+// このメニューで使っている色（下段の地、看板とボタンの地・文字・アイコン・引いている枠線）。出てきた順に、重ねずに。
+// 写真の背景と、写真の上にじかに置いた看板の透明は、見えている色ではないので出さない
 function usedColors(menu) {
-  return [...new Set([menu.bg, ...menu.areas.flatMap((area) => [
+  return [...new Set([...(menu.photo ? [] : [menu.bg]), ...menu.areas.flatMap((area) => [
     area.colors.bg, area.colors.fg, area.colors.icon ?? area.colors.fg, ...(area.border ? [area.colors.border ?? area.colors.fg] : []),
-  ])])];
+  ])])].filter((color) => color !== 'clear');
 }
 
 function fillPanel(panel, menu, area, title) {
   if (panel.dataset.partPanel === 'buttons') return; // 色の欄だけ（上の描画で入れる）
   if (!area) {
     panel.querySelector('[data-bg-title]').textContent = partName(menu, 'bg');
+    // 写真のテンプレートは、背景の写真を変えられない（ログ #128）
+    panel.querySelector('[data-bg-color-row]').hidden = Boolean(menu.photo);
+    panel.querySelector('[data-bg-photo-note]').hidden = !menu.photo;
     return;
   }
 
@@ -297,6 +301,11 @@ function fillPanel(panel, menu, area, title) {
   }
 
   if (area.kind !== 'head') setText(panel.querySelector('[data-button-title]'), title);
+  // 写真の上にじかに置いた看板は、背景色が無い（ログ #128）
+  if (area.kind === 'head') {
+    panel.querySelector('[data-head-bg-row]').hidden = isBareHead(menu, area);
+    panel.querySelector('[data-head-photo-note]').hidden = !isBareHead(menu, area);
+  }
   // アイコンの色は、アイコンを出しているときだけ（ロゴや自分の画像は色を変えられない）
   panel.querySelector('[data-icon-color-row]').hidden = Boolean(area.image) || !area.icon;
 
