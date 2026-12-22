@@ -16,7 +16,7 @@ export const newDraft = () => ({
   selectedPart: null, // S2 で編集中の部品：'bg' か areas の番号
   selectedArea: null, // S4 でアクションを設定中のエリア：areas の番号
   // S5 の詳細設定（既存の STEP④ の項目）
-  settings: { barText: 'お問合せ／メニュー', openByDefault: true },
+  settings: { barText: '◀ お問合せ／メニュー ▲', openByDefault: true }, // 「◀ ▲」も文の一部（今の管理画面と同じ。ログ #113）
   savedSnapshot: null, // 最後に保存したとき（か、作り始めたとき）の中身。変えたかどうかを比べる
 });
 

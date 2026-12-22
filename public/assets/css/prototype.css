@@ -1960,11 +1960,16 @@
     border: 0;
   }
 
+  .p-settings__desc {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
   .p-settings__radios {
     display: flex;
     gap: var(--space-6);
   }
 
+  /* STEP③と同じ、今の管理画面の青いラジオ。選んでいるほうの灰色の地は付けない（ログ #115） */
   .p-settings__radio {
     display: flex;
     align-items: center;
@@ -1973,7 +1978,7 @@
     cursor: pointer;
 
     & input {
-      accent-color: var(--color-main-strong);
+      accent-color: var(--color-link);
     }
   }
 

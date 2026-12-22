@@ -531,7 +531,7 @@
             <div class="p-workspace">
               <div class="p-workspace__preview">
                 <figure class="c-phone">
-                  <figcaption class="c-phone__label">公開後の見え方</figcaption>
+                  <figcaption class="c-phone__label">プレビュー</figcaption>
                   <div></div>
                   <div class="c-phone__menu p-menu" data-publish-menu><div class="p-menu__grid"></div></div>
                   <div class="c-phone__bar">◀ お問合せ／メニュー ▲</div>
@@ -540,20 +540,18 @@
               <div class="p-workspace__panel">
                 <div class="c-field p-settings__field">
                   <div class="c-field__label-row"><label class="p-settings__label" for="s5-bar-text">メニューバーのテキスト</label><span class="c-field__count" aria-hidden="true"><span data-bar-count></span> / 14</span></div>
-                  <input class="c-input" id="s5-bar-text" type="text" maxlength="14" data-bar-text>
+                  <p class="p-settings__desc" id="s5-bar-desc">メニューバーに表示するテキストを設定します。</p>
+                  <input class="c-input" id="s5-bar-text" type="text" maxlength="14" aria-describedby="s5-bar-desc" data-bar-text>
                 </div>
-                <fieldset class="p-settings__group">
+                <fieldset class="p-settings__group" aria-describedby="s5-open-desc">
                   <legend class="p-settings__label">トーク画面の初期表示</legend>
+                  <p class="p-settings__desc" id="s5-open-desc">友だちがトーク画面を開いた時のリッチメニュー表示状態を設定します。</p>
                   <div class="p-settings__radios">
                     <label class="p-settings__radio"><input type="radio" name="s5-open" value="show" checked data-open-default>表示する</label>
                     <label class="p-settings__radio"><input type="radio" name="s5-open" value="hide">表示しない</label>
                   </div>
                   <p class="p-panel-section__note" data-closed-note hidden>メニューは閉じた状態で始まり、友だちがメニューバーをタップすると開きます</p>
                 </fieldset>
-                <div class="p-settings__group">
-                  <p class="p-settings__label">表示する友だち</p>
-                  <p>すべての友だち</p>
-                </div>
 
                 <!-- ルールによるチェック（AIは使わない。ログ #6） -->
                 <section class="p-check" aria-label="保存前のチェック">
@@ -561,7 +559,6 @@
                     <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>
                     <div>
                       <p class="c-notice__title" data-check-unset-title></p>
-                      <p class="c-notice__text" data-check-unset-text></p>
                     </div>
                     <a class="c-button c-button--small" href="#s4" data-go-unset>STEP③で設定する</a>
                   </div>
@@ -577,7 +574,6 @@
             </div>
           </div>
           <footer class="l-editor__footer">
-            <p class="l-editor__timing">編集内容の友だちへの反映タイミング<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg><span class="l-editor__timing-value">表示するとすぐ</span></p>
             <div class="l-editor__actions">
               <button type="button" class="c-button" data-save-draft>下書き保存</button>
               <a class="c-button" href="#s4"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-left"></use></svg>戻る</a>
@@ -871,10 +867,14 @@
   </div>
   <div class="c-modal__body p-confirm">
     <p class="p-confirm__lead">保存すると、すぐにトーク画面のメニューが切り替わります。</p>
-    <ul class="p-confirm__list" role="list">
-      <li data-confirm="replace">今表示中の「<span data-confirm-current></span>」と<strong>入れ替わります</strong>（表示先：すべての友だち）</li>
-      <li class="p-confirm__error" data-confirm="unset"></li>
-    </ul>
+    <p>「<span data-confirm-name></span>」を、すべての友だちに表示します</p>
+    <!-- 未設定のエリア：STEP④と同じ赤枠のお知らせ。どのエリアかは書かない（STEP③で見て分かる。ログ #113・#115） -->
+    <div class="c-notice c-notice--error" data-confirm="unset" hidden>
+      <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>
+      <div>
+        <p class="c-notice__title" data-confirm-unset-title></p>
+      </div>
+    </div>
   </div>
   <div class="c-modal__footer">
     <a class="c-button" href="#s4" data-go-unset>STEP③に戻って設定する</a>

@@ -416,7 +416,7 @@
     padding: var(--space-4) var(--space-6);
   }
 
-  /* 反映タイミングと「戻る／次へ」。長い画面でもボタンが常に見えるよう、画面の下端に貼りつける */
+  /* 「戻る／次へ」。長い画面でもボタンが常に見えるよう、画面の下端に貼りつける */
   .l-editor__footer {
     position: sticky;
     bottom: 0;
@@ -429,20 +429,6 @@
     border-top: var(--border-w) solid var(--color-border);
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
     background: var(--color-white);
-  }
-
-  .l-editor__timing {
-    display: flex;
-    align-items: center;
-    gap: var(--space-1);
-    font-weight: var(--font-weight-medium);
-    white-space: nowrap;
-
-    & .l-editor__timing-value {
-      margin: 0 0 0 var(--space-2);
-      font-weight: var(--font-weight-regular);
-      color: var(--color-text-sub);
-    }
   }
 
   .l-editor__actions {

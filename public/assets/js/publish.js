@@ -20,12 +20,6 @@ export function publishChecks() {
   };
 }
 
-// S6 を出すか：未設定のエリアがあるか、いま表示中のメニューと入れ替わるとき（docs/04）
-export function needsConfirm() {
-  const { unset, replaces } = publishChecks();
-  return unset.length > 0 || replaces !== null;
-}
-
 export function publish() {
   const previousId = getState().publishedId;
   const id = saveMenu({ isDraft: false });

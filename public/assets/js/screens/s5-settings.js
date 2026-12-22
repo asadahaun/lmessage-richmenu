@@ -1,7 +1,8 @@
 // S5 詳細設定（docs/04）。
-// 既存の STEP④ の項目（メニューバーのテキスト、トーク画面の初期表示、表示する友だち）はそのまま残し、
+// 既存の STEP④ の項目（メニューバーのテキスト、トーク画面の初期表示）はそのまま残し、
 // 下にルールによるチェック結果を出す。「保存して友だちに表示する」で、ここで公開まで終える（課題3）。
-import { needsConfirm, publish, publishChecks } from '../publish.js';
+// 表示する前には、必ず確認のポップアップ（S6）を出す。いきなり友だちに見えないように（ログ #114）
+import { publishChecks } from '../publish.js';
 import { renderMenu } from '../preview.js';
 import { subscribe, update } from '../state.js';
 
@@ -25,36 +26,29 @@ export function initSettingsScreen() {
     }));
   }
 
-  // 確認することが何もなければ、S6 を出さずにそのまま表示して S7 へ（docs/04）
-  screen.querySelector('[data-publish]').addEventListener('click', (event) => {
-    if (needsConfirm()) return; // リンクのとおり #s6 を開く
-    event.preventDefault();
-    publish();
-    location.hash = '#s7';
-  });
 
   // ---------- 描画 ----------
   subscribe(({ menu, settings }) => {
-    // メニューバーのテキストは、どの画面のスマホプレビューにも反映する
+    // メニューバーのテキストは、どの画面のスマホプレビューにも反映する。
+    // 「◀ ▲」は付け足さない。今の管理画面と同じく、初めの文に入っていて、利用者が書き換える（ログ #113）
     for (const bar of document.querySelectorAll('.c-phone__bar')) {
-      bar.textContent = `◀ ${settings.barText} ▲`;
+      bar.textContent = settings.barText;
     }
     if (barInput.value !== settings.barText) barInput.value = settings.barText;
     for (const radio of openRadios) {
       radio.checked = (radio.value === 'show') === settings.openByDefault;
     }
-    // 「表示しない」なら、トーク画面を開いたときと同じく、メニューバーだけを見せる
-    preview.hidden = !settings.openByDefault;
+    // 「表示しない」でも、プレビューのメニューは出したままにする（何を作ったかを見ながら決められるように。ログ #115）。
+    // 閉じた状態で始まることは、下の一文で伝える
     closedNote.hidden = settings.openByDefault;
     screen.querySelector('[data-bar-count]').textContent = String(settings.barText.length);
 
     if (!menu) return;
     renderMenu(preview, menu);
 
-    const { unset, unsetLabel, templates } = publishChecks();
+    const { unset, templates } = publishChecks();
     unsetNotice.hidden = unset.length === 0;
     screen.querySelector('[data-check-unset-title]').textContent = `アクションが未設定のエリアが${unset.length}件あります`;
-    screen.querySelector('[data-check-unset-text]').textContent = `${unsetLabel}：タップしても何も起きません`;
 
     // 問題のないことは1つの通知にまとめる（ログ #63）。未設定が残っているときは、確かめられた送信先のことだけを書く
     const allSet = unset.length === 0;
