@@ -1,6 +1,6 @@
 // S1 新規作成（docs/04）。一覧の上に開くモーダルで、管理名・フォルダと、画像の作り方を選ぶ。
 // テンプレートは S2 で選ぶ（ログ #83）。開け閉めとフォーカスの戻しは main.js が行う。
-// カードの絵の動きは CSS だけで付ける（prototype.css）。ここでは絵の中のメニュー画像を描く
+// カードの絵は動かさない（ログ #132）。ここでは「テンプレートから作成する」の絵に置くメニュー画像を描く
 import { startNew } from '../library.js';
 import { renderMenu } from '../preview.js';
 import { setState, subscribe } from '../state.js';
@@ -9,18 +9,8 @@ import { buildTemplate, templatesOf } from '../templates.js';
 // ここから戻ってきたときは、入れた中身を残す（ブラウザの「戻る」で作成ページから戻ったとき）
 const BACK_FROM = new Set(['s2', 'e0', 'e1']);
 
-// 絵の中のメニュー画像。data-new-thumb が数字なら、その業種の何番目のテンプレート、ほかはテンプレートの id（アップロードの絵は業種によらない）。
-// data-demo-recolor があれば、ボタンをその色にする（「色が変わる」の絵）
-function demoMenu(industry, { newThumb, demoRecolor }) {
-  const id = /^\d$/.test(newThumb) ? templatesOf(industry)[Number(newThumb)].id : newThumb;
-  const menu = buildTemplate(id);
-  if (demoRecolor) {
-    for (const area of menu.areas) {
-      if (area.kind === 'button') area.colors = { bg: demoRecolor, fg: 'white', icon: 'white', border: 'white' };
-    }
-  }
-  return menu;
-}
+// 絵の中のメニュー画像。data-new-thumb は、選んでいる業種の何番目のテンプレートか
+const demoMenu = (industry, { newThumb }) => buildTemplate(templatesOf(industry)[Number(newThumb)].id);
 
 export function initNewDialog() {
   const dialog = document.getElementById('screen-s1');

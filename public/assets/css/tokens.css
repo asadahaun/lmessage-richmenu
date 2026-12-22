@@ -210,9 +210,6 @@
   --modal-w-sm: 560px;   /* 確認ダイアログ */
   --modal-w-lg: 760px;   /* アイコン選択、新規作成 */
   --new-folder-w: 240px; /* 新規作成（S1）のフォルダの欄。管理名の欄は残りの幅 */
-  --demo-phone-w: 128px; /* 新規作成のカードの絵の中のスマホ。下のほうだけを見せる */
-  --demo-thumb-w: 64px;  /* 絵の中で選ぶテンプレート */
-  --demo-file-w: 104px;  /* 絵の中の画像ファイル */
   --shadow-float: 0 2px 8px rgba(0, 0, 0, 0.14); /* 絵の中で浮かせた画像ファイル、サイドメニューを閉じる丸いボタン */
   --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.12); /* カードに乗せたときの、軽く浮かせる影（枠線の色は変えない。ログ #130） */
   --shadow-focus-field: 0 0 0 var(--space-1) var(--color-main-weak); /* 入力欄にフォーカスしたときの外の影（今の管理画面と同じ4pxのやわらかい緑） */
@@ -221,7 +218,6 @@
   --dur-fast: 120ms;
   --dur-base: 200ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
-  --dur-demo: 4.5s;      /* 新規作成のカードの絵の動き。1回り（S1） */
   --load-notice-wait: 3s; /* 画面を読み込めないときのお知らせを出すまでの時間（ログ #72） */
 }
 
@@ -237,6 +233,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-demo: 0ms; } /* 絵は動かさず、最後の絵を見せる */
+  :root { --dur-fast: 0ms; --dur-base: 0ms; }
 }
 }

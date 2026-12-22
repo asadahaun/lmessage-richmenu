@@ -777,27 +777,12 @@
 
     <h3 class="p-new__heading">画像の作り方を選ぶ</h3>
     <div class="p-new__cards">
-      <section class="p-new-card" aria-labelledby="s1-elme-title" data-demo="elme">
+      <!-- 絵は止まった1枚だけ（動きはやめた。ログ #132）。テンプレートを1つ置いた絵と、アップロードの点線の枠 -->
+      <section class="p-new-card" aria-labelledby="s1-template-title" data-new-kind="template">
         <div class="p-new-card__illust" aria-hidden="true">
-          <span class="p-new-card__picks">
-            <span class="p-menu" data-new-thumb="0" data-picked><span class="p-menu__grid"></span></span>
-            <span class="p-menu" data-new-thumb="1"><span class="p-menu__grid"></span></span>
-            <span class="p-menu" data-new-thumb="2"><span class="p-menu__grid"></span></span>
-          </span>
-          <svg class="c-icon c-icon--sm p-new-card__arrow" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg>
-          <span class="p-new-card__phone">
-            <span class="p-new-card__screen">
-              <span class="p-menu" data-new-thumb="0" data-demo-part="before"><span class="p-menu__grid"></span></span>
-              <span class="p-menu" data-new-thumb="0" data-demo-recolor="green" data-demo-part="after"><span class="p-menu__grid"></span></span>
-            </span>
-            <span class="p-new-card__bar">メニュー ▲</span>
-          </span>
-          <span class="p-new-card__badge"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg>タップエリアも設定済み</span>
+          <span class="p-menu p-new-card__sample" data-new-thumb="0"><span class="p-menu__grid"></span></span>
         </div>
-        <div class="p-new-card__text">
-          <h4 class="p-new-card__title" id="s1-elme-title">エルメで作る</h4>
-          <p>業種に合うテンプレートを選んで、文字・色・アイコンを変えるだけです。</p>
-        </div>
+        <h4 class="p-new-card__title" id="s1-template-title">テンプレートから作成する</h4>
         <ul class="p-new-card__points" role="list">
           <li><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg>画像を作るアプリは要りません</li>
           <li><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg>タップエリアは自動で設定されます</li>
@@ -805,25 +790,14 @@
         <a class="c-button c-button--primary p-new-card__action" href="#s2">テンプレートを選ぶ<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></a>
       </section>
 
-      <section class="p-new-card" aria-labelledby="s1-upload-title" data-demo="upload">
+      <section class="p-new-card" aria-labelledby="s1-upload-title" data-new-kind="upload">
         <div class="p-new-card__illust" aria-hidden="true">
-          <span class="p-new-card__file">
-            <span class="p-menu" data-new-thumb="pop"><span class="p-menu__grid"></span></span>
-            <span class="p-new-card__file-name"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#image"></use></svg>menu.png</span>
-          </span>
-          <svg class="c-icon c-icon--sm p-new-card__arrow" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg>
-          <span class="p-new-card__phone">
-            <span class="p-new-card__screen">
-              <span class="p-new-card__slot"></span>
-              <span class="p-menu" data-new-thumb="pop" data-demo-part="image"><span class="p-menu__grid"></span></span>
-            </span>
-            <span class="p-new-card__bar">メニュー ▲</span>
+          <span class="p-new-card__drop">
+            <svg class="p-new-card__drop-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#cloud-upload"></use></svg>
+            <span>クリックまたはファイルをドラッグ＆ドロップ</span>
           </span>
         </div>
-        <div class="p-new-card__text">
-          <h4 class="p-new-card__title" id="s1-upload-title">画像をアップロード</h4>
-          <p>Canvaなどで作った画像を、そのまま使います。</p>
-        </div>
+        <h4 class="p-new-card__title" id="s1-upload-title">画像をアップロード</h4>
         <ul class="p-new-card__points" role="list">
           <li><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg>2500×1686px または 2500×843px の画像</li>
           <li><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#info"></use></svg>タップエリアは、このあと自分で設定します</li>
