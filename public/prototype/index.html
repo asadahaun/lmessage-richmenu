@@ -867,11 +867,14 @@
   </div>
   <div class="c-modal__body p-confirm">
     <p class="p-confirm__lead">保存すると、すぐにトーク画面のメニューが切り替わります。</p>
-    <ul class="p-confirm__list" role="list">
-      <li>「<span data-confirm-name></span>」を、すべての友だちに表示します</li>
-      <li data-confirm="replace">今表示中の「<span data-confirm-current></span>」と<strong>入れ替わります</strong></li>
-      <li class="p-confirm__error" data-confirm="unset"></li>
-    </ul>
+    <p>「<span data-confirm-name></span>」を、すべての友だちに表示します</p>
+    <!-- 未設定のエリア：STEP④と同じ赤枠のお知らせ。どのエリアかは書かない（STEP③で見て分かる。ログ #113・#115） -->
+    <div class="c-notice c-notice--error" data-confirm="unset" hidden>
+      <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>
+      <div>
+        <p class="c-notice__title" data-confirm-unset-title></p>
+      </div>
+    </div>
   </div>
   <div class="c-modal__footer">
     <a class="c-button" href="#s4" data-go-unset>STEP③に戻って設定する</a>

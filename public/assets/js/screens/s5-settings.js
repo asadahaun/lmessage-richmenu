@@ -38,8 +38,8 @@ export function initSettingsScreen() {
     for (const radio of openRadios) {
       radio.checked = (radio.value === 'show') === settings.openByDefault;
     }
-    // 「表示しない」なら、トーク画面を開いたときと同じく、メニューバーだけを見せる
-    preview.hidden = !settings.openByDefault;
+    // 「表示しない」でも、プレビューのメニューは出したままにする（何を作ったかを見ながら決められるように。ログ #115）。
+    // 閉じた状態で始まることは、下の一文で伝える
     closedNote.hidden = settings.openByDefault;
     screen.querySelector('[data-bar-count]').textContent = String(settings.barText.length);
 
