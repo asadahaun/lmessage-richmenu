@@ -1,7 +1,7 @@
 // S2 文字・色・ロゴを編集（docs/04）。
 // 部品（看板・背景・ボタン）をチップで選び、右のパネルで編集する。左のプレビューは見るためのもので、押しても何も起きない。
 // 選んでいる部品のほかは、プレビューで薄く暗くして示す（ログ #99）。変更はその場でプレビューに反映する（1文字ごと）。
-// 色は「色を選ぶボタン」から一覧を開き、メニュー用の12色か、自由に選んだ色にする（ログ #102）。一覧は1つだけで、押したボタンの色を変える
+// 色は「色を選ぶボタン」から一覧を開き、使っている色・おすすめの12色・自由に選んだ色にする（ログ #102・#103）。一覧は1つだけで、押したボタンの色を変える
 import { partName } from '../templates.js';
 import { iconName } from '../icons.js';
 import { isCustomColor, paintColor, renderMenu, SPRITE } from '../preview.js';
@@ -19,7 +19,7 @@ export function initEditScreen() {
   const panels = screen.querySelectorAll('[data-part-panel]');
   const pickers = screen.querySelectorAll('[data-color-field]');
   const popover = screen.querySelector('[data-color-popover]');
-  const options = popover.querySelectorAll('[data-value]');
+  const presets = popover.querySelectorAll('.c-color-swatch[data-value]'); // おすすめの12色
 
   // S2 以降を直接開いたときは、編集中のメニューを用意する（state.js）。
   // 「新規作成」から来たときは、S2 でテンプレートを選んだときに用意される（s2-template.js）
@@ -42,13 +42,18 @@ export function initEditScreen() {
   });
 
   // ---------- 色を選ぶ ----------
-  // 一覧の12色から選ぶか、「自由に選ぶ」でブラウザの色の選択画面か色コードの入力から選ぶ（ログ #102）
+  // 一覧は上から、このメニューで使っている色、おすすめの12色（先頭の虹色の＋でブラウザの色の選択画面）、カラーコード（ログ #103）
+  const usedRoot = popover.querySelector('[data-color-used]');
+  const swatchTemplate = document.getElementById('tpl-color-swatch');
   const nativeInput = popover.querySelector('[data-color-native]');
   const codeInput = popover.querySelector('[data-color-code-input]');
   const codeError = popover.querySelector('[data-color-error]');
   const rootStyle = getComputedStyle(document.documentElement);
   // 色コード：12色は tokens.css の --menu-color-* から読む（12色の値はそこにしか書かない）。自由な色はそのまま
   const hex = (color) => (isCustomColor(color) ? color : rootStyle.getPropertyValue(`--menu-color-${color}`).trim());
+  // 色の名前（読み上げとホバー）：12色はおすすめの丸の名前、自由な色は色コード
+  const presetNames = new Map([...presets].map((preset) => [preset.dataset.value, preset.getAttribute('aria-label')]));
+  const colorName = (color) => presetNames.get(color) ?? color;
 
   let activePicker = null; // 一覧を開いたボタン
   for (const picker of pickers) {
@@ -73,7 +78,19 @@ export function initEditScreen() {
     codeError.hidden = !isError;
   }
 
-  // 開くとき：見出しを押したボタンの項目名にし、今の色に印を付け、自由に選ぶ欄に今の色を入れ、ボタンの下に出す（anchor-name）
+  // このメニューで使っている色の丸を作る（開くたび。色を足したり変えたりしているため）
+  function renderUsed(menu) {
+    usedRoot.replaceChildren(...usedColors(menu).map((color) => {
+      const swatch = swatchTemplate.content.firstElementChild.cloneNode(true);
+      swatch.dataset.value = color;
+      paintColor(swatch, color);
+      swatch.setAttribute('aria-label', colorName(color));
+      swatch.title = colorName(color);
+      return swatch;
+    }));
+  }
+
+  // 開くとき：見出しを押したボタンの項目名にし、使っている色を並べ、今の色に印を付け、カラーコードに今の色を入れる
   popover.addEventListener('beforetoggle', (event) => {
     const isOpen = event.newState === 'open';
     for (const picker of pickers) {
@@ -83,39 +100,40 @@ export function initEditScreen() {
     const { menu, selectedPart } = getState();
     const labelId = activePicker.getAttribute('aria-labelledby').split(' ')[0];
     popover.querySelector('[data-color-popover-title]').textContent = document.getElementById(labelId).textContent;
-    const { value, others } = colorOf(activePicker.dataset.colorField, menu, selectedPart);
-    for (const option of options) {
-      option.setAttribute('aria-pressed', String(others === 0 && option.dataset.value === value)); // 色が混ざっているときは印を付けない
+    renderUsed(menu);
+    const { colors } = colorOf(activePicker.dataset.colorField, menu, selectedPart);
+    for (const swatch of popover.querySelectorAll('.c-color-swatch')) {
+      swatch.setAttribute('aria-pressed', String(colors.length === 1 && swatch.dataset.value === colors[0])); // 色が混ざっているときは印を付けない
     }
-    nativeInput.value = hex(value);
-    codeInput.value = hex(value);
+    nativeInput.value = hex(colors[0]);
+    codeInput.value = hex(colors[0]);
     showCodeError(false);
   });
-  // 開いたら今の色（12色に無ければ先頭）にフォーカス。Esc や外のクリックで閉じたら、行き場の無いフォーカスをボタンに戻す
+  // 開いたら今の色（なければ使っている色の先頭）にフォーカス。Esc や外のクリックで閉じたら、行き場の無いフォーカスをボタンに戻す
   popover.addEventListener('toggle', (event) => {
     if (event.newState === 'open') {
-      (popover.querySelector('[aria-pressed="true"]') ?? options[0]).focus();
+      (popover.querySelector('.c-color-swatch[aria-pressed="true"]') ?? popover.querySelector('.c-color-swatch')).focus();
     } else if (document.activeElement === document.body || popover.contains(document.activeElement)) {
       activePicker.focus();
     }
   });
 
-  // 12色：選ぶと閉じて、ボタンに戻る
-  for (const option of options) {
-    option.addEventListener('click', () => {
-      setColor(option.dataset.value);
-      popover.hidePopover();
-      activePicker.focus();
-    });
-  }
+  // 色の丸（使っている色・おすすめの色）：選ぶと閉じて、ボタンに戻る
+  popover.addEventListener('click', (event) => {
+    const swatch = event.target.closest('.c-color-swatch');
+    if (!swatch) return;
+    setColor(swatch.dataset.value);
+    popover.hidePopover();
+    activePicker.focus();
+  });
 
-  // 自由に選ぶ：動かしている間もプレビューに映す。一覧は開いたまま
+  // 虹色の＋（ブラウザの色の選択画面）：動かしている間もプレビューに映す。一覧は開いたまま
   nativeInput.addEventListener('input', () => {
     codeInput.value = nativeInput.value;
     showCodeError(false);
     setColor(nativeInput.value);
   });
-  // 色コード：6桁の色コードになったら映す（「#」は省いてもよい）。決めたとき（Enter・フォーカスを外したとき）に正しくなければ知らせる
+  // カラーコード：6桁の色コードになったら映す（「#」は省いてもよい）。決めたとき（Enter・フォーカスを外したとき）に正しくなければ知らせる
   const parseCode = (text) => {
     const match = /^#?([0-9a-f]{6})$/i.exec(text.trim());
     return match ? `#${match[1].toLowerCase()}` : null;
@@ -198,13 +216,16 @@ export function initEditScreen() {
     // 選んだ部品のパネルだけを出し、今の値を入れる
     const area = selectedPart === 'bg' ? null : menu.areas[selectedPart];
 
-    // 色を選ぶボタン：今の色の見本と色コード。「全体の見た目」で部分ごとに色が違うときは、いちばん多い色に「ほかN色」と添える
+    // 色を選ぶボタン：今の色の丸と色コード。「全体の見た目」で部分ごとに色が違うときは、使っている色の丸を重ねて「N色」と書く（ログ #103）
     for (const picker of pickers) {
       const { colorField } = picker.dataset;
       if (!area && !(colorField in ALL_FIELDS) && colorField !== 'menu-bg') continue; // 隠れている部品の欄
-      const { value, others } = colorOf(colorField, menu, selectedPart);
-      paintColor(picker.querySelector('[data-color-swatch]'), value);
-      picker.querySelector('[data-color-code]').textContent = others ? `${hex(value)} ほか${others}色` : hex(value);
+      const { colors } = colorOf(colorField, menu, selectedPart);
+      picker.querySelectorAll('[data-color-dots] > *').forEach((dot, index) => {
+        dot.hidden = index >= colors.length;
+        if (!dot.hidden) paintColor(dot, colors[index]);
+      });
+      picker.querySelector('[data-color-code]').textContent = colors.length === 1 ? hex(colors[0]) : `${colors.length}色`;
     }
     const kind = area ? area.kind : 'bg';
     for (const panel of panels) {
@@ -215,7 +236,8 @@ export function initEditScreen() {
   });
 }
 
-// 色を選ぶボタンの今の色。value：色（「全体の見た目」は、いちばん多くの部分が使っている色）、others：ほかに使っている色の数
+// 色を選ぶボタンの今の色。colors：使っている色を、多くの部分が使っている順に（「全体の見た目」以外は1つ）。
+// ボタンに重ねる丸は3つまでなので、4色以上のときは多い順の3つを出し、数は全部を数える
 function colorOf(field, menu, selectedPart) {
   if (field in ALL_FIELDS) {
     const counts = new Map();
@@ -223,11 +245,15 @@ function colorOf(field, menu, selectedPart) {
       const color = area.colors[ALL_FIELDS[field]];
       counts.set(color, (counts.get(color) ?? 0) + 1);
     }
-    const [value] = [...counts].sort((a, b) => b[1] - a[1])[0];
-    return { value, others: counts.size - 1 };
+    return { colors: [...counts].sort((a, b) => b[1] - a[1]).map(([color]) => color) };
   }
-  if (field === 'menu-bg') return { value: menu.bg, others: 0 };
-  return { value: menu.areas[selectedPart].colors[field], others: 0 };
+  if (field === 'menu-bg') return { colors: [menu.bg] };
+  return { colors: [menu.areas[selectedPart].colors[field]] };
+}
+
+// このメニューで使っている色（下段の地、看板とボタンの地・文字・アイコン）。出てきた順に、重ねずに
+function usedColors(menu) {
+  return [...new Set([menu.bg, ...menu.areas.flatMap((area) => [area.colors.bg, area.colors.fg, area.colors.icon ?? area.colors.fg])])];
 }
 
 function fillPanel(panel, menu, area, selectedPart) {

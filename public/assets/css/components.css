@@ -358,12 +358,23 @@
     }
   }
 
+  /* 今の色の丸。「全体の見た目」で色が混ざっているときは、3つまで重ねて並べる（ログ #103） */
+  .c-color-picker__dots {
+    display: flex;
+  }
+
   .c-color-picker__swatch {
     width: var(--swatch-size);
     height: var(--swatch-size);
     border: var(--border-w) solid var(--color-border);
     border-radius: var(--radius-pill);
     background: var(--menu-color);
+
+    /* 重ねた丸は、白い縁で前の丸と分ける */
+    & + .c-color-picker__swatch {
+      margin-inline: calc(var(--swatch-size) / -3) 0;
+      box-shadow: 0 0 0 var(--border-w-strong) var(--color-white);
+    }
   }
 
   .c-color-picker__code {
@@ -399,10 +410,15 @@
     font-weight: var(--font-weight-medium);
   }
 
-  /* 12色の見本：6つずつ2行 */
+  /* 「このメニューで使っている色」「おすすめの色」：見出しの下に丸を並べる */
+  .c-color-popover__group {
+    display: grid;
+    gap: var(--space-2);
+  }
+
   .c-color-popover__swatches {
     display: grid;
-    grid-template-columns: repeat(6, var(--swatch-size));
+    grid-template-columns: repeat(7, var(--swatch-size));
     gap: var(--space-3);
   }
 
@@ -432,36 +448,60 @@
     }
   }
 
-  /* 自由に選ぶ：見本の下に区切り線を引いて置く */
-  .c-color-popover__custom {
+  .c-color-popover__label {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    color: var(--color-text-sub);
+  }
+
+  /* 虹色の＋：好きな色を選ぶ入り口（Canva の「新しい色」と同じ形）。押すとブラウザの色の選択画面が開く。
+     色の入力欄は丸の上に透明に重ね、押したときとフォーカスはそれが受ける */
+  .c-color-add {
+    position: relative;
     display: grid;
-    gap: var(--space-2);
+    place-items: center;
+    width: var(--swatch-size);
+    height: var(--swatch-size);
+    border-radius: var(--radius-pill);
+    background: var(--gradient-rainbow);
+    cursor: pointer;
+
+    &:has(:focus-visible) {
+      outline: var(--border-w-strong) solid var(--color-main-strong);
+      outline-offset: var(--border-w-strong);
+    }
+  }
+
+  .c-color-add__plus {
+    display: grid;
+    place-items: center;
+    width: calc(var(--swatch-size) - var(--space-2));
+    height: calc(var(--swatch-size) - var(--space-2));
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    color: var(--color-text);
+  }
+
+  .c-color-add__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  /* カラーコード：区切り線の下に、見出しと入力欄を横に並べる */
+  .c-color-popover__code-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
     padding-top: var(--space-3);
     border-top: var(--border-w) solid var(--color-border);
   }
 
-  .c-color-popover__label {
-    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
-  }
-
-  .c-color-popover__row {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  /* ブラウザの色の選択画面を開くボタン。入力欄と同じ高さの四角にする */
-  .c-color-popover__native {
-    width: var(--input-h);
-    height: var(--input-h);
-    padding: var(--space-1);
-    border: var(--border-w) solid var(--color-border);
-    border-radius: var(--radius-sm);
-    background: var(--color-white);
-  }
-
   .c-color-popover__code {
-    width: 120px;
+    flex: 1;
+    width: auto;
     font-variant-numeric: tabular-nums;
   }
 
