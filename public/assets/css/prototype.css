@@ -1994,8 +1994,46 @@
     gap: var(--space-3);
   }
 
-  .p-confirm__lead {
+  /* これから表示するもの：左にメニューの絵、右に管理名・表示先・すぐ切り替わること（ログ #117） */
+  .p-confirm__target {
+    display: grid;
+    grid-template-columns: var(--confirm-menu-w) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-section);
+  }
+
+  .p-confirm__menu {
+    border-radius: var(--radius-sm);
+  }
+
+  .p-confirm__facts {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-1) var(--space-3);
+    margin: 0;
+    word-break: auto-phrase;
+
+    & dt {
+      color: var(--color-text-sub);
+    }
+
+    & dd {
+      margin: 0;
+    }
+  }
+
+  /* 管理名は2列ぶんを使い、太く出す */
+  .p-confirm__name {
+    grid-column: 1 / -1;
+    font: var(--font-weight-semibold) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
+  }
+
+  .p-confirm__note {
     color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 
   .p-confirm__list {

@@ -866,8 +866,18 @@
     <form method="dialog"><button class="c-modal__close" aria-label="閉じる"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg></button></form>
   </div>
   <div class="c-modal__body p-confirm">
-    <p class="p-confirm__lead">保存すると、すぐにトーク画面のメニューが切り替わります。</p>
-    <p>「<span data-confirm-name></span>」を、すべての友だちに表示します</p>
+    <!-- これから表示するものを絵で見せる。違うメニューや画像のミスに、押す前に目で気づけるように（ログ #117） -->
+    <div class="p-confirm__target">
+      <span class="p-menu p-confirm__menu" aria-hidden="true" data-confirm-menu><span class="p-menu__grid"></span></span>
+      <dl class="p-confirm__facts">
+        <dt class="c-visually-hidden">管理名</dt>
+        <dd class="p-confirm__name" data-confirm-name></dd>
+        <dt>表示先</dt>
+        <dd>すべての友だち</dd>
+        <dt>反映</dt>
+        <dd>押すとすぐ、トーク画面のメニューが切り替わります</dd>
+      </dl>
+    </div>
     <!-- 未設定のエリア：STEP④と同じ赤枠のお知らせ。どのエリアかは書かない（STEP③で見て分かる。ログ #113・#115） -->
     <div class="c-notice c-notice--error" data-confirm="unset" hidden>
       <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>
@@ -875,11 +885,13 @@
         <p class="c-notice__title" data-confirm-unset-title></p>
       </div>
     </div>
+    <p class="p-confirm__note">表示したあとも、一覧の「表示・停止する」からすぐに止められます。</p>
   </div>
+  <!-- 未設定があるときは、直してから表示する流れに誘う：緑の主ボタンを「STEP③に戻って設定する」にし、表示するほうを白に下げる（ログ #117） -->
   <div class="c-modal__footer">
-    <a class="c-button" href="#s4" data-go-unset>STEP③に戻って設定する</a>
     <form method="dialog" data-confirm-cancel><button class="c-button">キャンセル</button></form>
-    <a class="c-button c-button--primary" href="#s7" data-publish-confirm>このまま表示する</a>
+    <a class="c-button c-button--primary" href="#s7" data-publish-confirm>表示する</a>
+    <a class="c-button c-button--primary" href="#s4" data-go-unset>STEP③に戻って設定する</a>
   </div>
 </dialog>
 
