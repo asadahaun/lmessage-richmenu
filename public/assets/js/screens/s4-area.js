@@ -2,7 +2,7 @@
 // タップエリアはテンプレートで決まっているので、ここでは「どのエリアに何を当てるか」だけを決める。
 // 今の管理画面の作りをできるだけそのまま使う：大きなエリアの絵で選び、タブ（エルメアクション／友だちアクション／
 // リッチメニュー切り替え）と「LINE URLスキーム」でアクションを決める（タブとタイルは既存のまま。ログ #11）。
-// 変えたのは、エリアの名前と「設定済み」を出すこと、アクションのポップアップの保存を下の端に置くこと、
+// 変えたのは、エリアの名前と「未設定」を出すこと、アクションのポップアップの保存を下の端に置くこと、
 // 畳んだ行に中身の要約（無ければ「未設定」）を出すこと。おすすめは出さない（何をおすすめにするかの根拠が無いため。ログ #109）
 // 友だちアクションの種類ごとの欄と、切り替え先を選ぶポップアップも、今の管理画面と同じ作りにする（ログ #111）
 import { FRIEND_TYPES, SAMPLES, SCHEME_TYPES, elmeTypeName, emptyAction, friendSamples, isActionSet, newElme, newFriend, summarizeElme } from '../actions.js';
@@ -241,7 +241,8 @@ export function initAreaScreen() {
       setAttr(node, 'tabindex', '0');
       setAttr(node, 'aria-pressed', String(index === selectedArea));
       setAttr(node, 'aria-label', `エリア${index + 1} ${areaName(menu, index)}（${state}）`);
-      setAttr(node, 'data-label', index === selectedArea ? '' : state); // 選んでいるエリアは番号だけ（今の管理画面と同じ）
+      // 文字を添えるのは未設定のときだけ。選んでいるエリアと設定済みのエリアは番号だけ（膜の色と「未設定」の文字の有無で分かる。ログ #130）
+      setAttr(node, 'data-label', index === selectedArea || set ? '' : state);
     });
 
     const area = menu.areas[selectedArea];

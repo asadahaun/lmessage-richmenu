@@ -871,7 +871,7 @@
   }
 
   /* ---------- S4 エリアの絵：今の管理画面と同じく、エリアに膜を重ね、大きな番号を出す（ログ #109） ----------
-     選んでいるエリアは緑の膜に番号だけ、ほかは灰色の膜に番号と「未設定」か「設定済み」（文字でも示す）。
+     選んでいるエリアは緑の膜に番号だけ。未設定のエリアは灰色の膜に番号と「未設定」、設定済みのエリアは濃い灰色の膜に番号だけ（ログ #130）。
      番号と文字の大きさはメニュー画像の幅から決める（cqi。メニュー画像の中は12px未満も可） */
   .p-menu--taps .p-menu__area {
     cursor: pointer;
@@ -887,6 +887,7 @@
       background: var(--color-tap-unset);
       color: var(--color-white);
       font: var(--font-weight-semibold) 9cqi / 1 var(--font-family);
+      transition: background-color var(--dur-base) var(--ease);
     }
 
     &::before {
@@ -900,6 +901,7 @@
     }
 
     &[data-status="set"]::after {
+      padding-block-end: 0; /* 文字が無いので、番号を真ん中に置く */
       background: var(--color-tap-set);
     }
 
