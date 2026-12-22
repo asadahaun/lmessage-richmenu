@@ -435,11 +435,22 @@
                           <button type="button" class="c-segment__item" data-value="single" aria-pressed="true">単品商品</button>
                           <button type="button" class="c-segment__item" data-value="subscription" aria-pressed="false">継続商品</button>
                         </div>
+                        <div class="p-action__radios" role="radiogroup" aria-label="ひらくページ" data-friend-shop-pages hidden>
+                          <label class="p-action__radio"><input type="radio" name="s4-friend-shop-page" value="sale" data-friend-page>販売ページ</label>
+                          <label class="p-action__radio"><input type="radio" name="s4-friend-shop-page" value="card" data-friend-page>決済カード変更ページ</label>
+                          <label class="p-action__radio"><input type="radio" name="s4-friend-shop-page" value="cancel" data-friend-page>解約ページ</label>
+                        </div>
                         <div class="c-field p-action__field">
                           <div class="c-field__label-row"><label for="s4-friend-value" data-friend-label></label><span class="p-action__count" data-friend-count hidden><span data-friend-count-value>0</span> / 900</span></div>
                           <input class="c-input" id="s4-friend-value" type="text" autocomplete="off" aria-describedby="s4-friend-error" data-friend-input>
                           <textarea class="c-input p-action__textarea" id="s4-friend-text" rows="4" maxlength="900" data-friend-text hidden></textarea>
-                          <select class="c-input p-action__select" id="s4-friend-select" data-friend-select hidden></select>
+                          <button type="button" class="c-input p-picker" id="s4-friend-select" popovertarget="s4-friend-picker" aria-expanded="false" data-friend-select hidden><span class="p-picker__value" data-picker-value></span><svg class="c-icon c-icon--sm p-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
+                          <div class="p-picker__panel" id="s4-friend-picker" popover aria-labelledby="s4-friend-select" data-friend-picker>
+                            <ul class="p-picker__folders" role="list" aria-label="フォルダ">
+                              <li><button type="button" class="p-picker__folder" aria-pressed="true">未分類</button></li>
+                            </ul>
+                            <ul class="p-picker__items" role="list" data-picker-items></ul>
+                          </div>
                           <p class="c-field__error" id="s4-friend-error" data-friend-error hidden><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg><span data-friend-error-text></span></p>
                         </div>
                         <div class="p-action__radios" role="radiogroup" aria-label="ひらくページ" data-friend-pages hidden>
@@ -1217,6 +1228,7 @@
 
 <!-- S4 のひな形（s4-area.js。ログ #109） -->
 <template id="tpl-elme-choice"><label class="p-elme-radio"><input type="radio"><span></span></label></template>
+<template id="tpl-picker-item"><li><button type="button" class="p-picker__item" aria-pressed="false"></button></li></template>
 <template id="tpl-pick-folder"><li><button type="button" class="p-menu-pick__folder" aria-pressed="false"></button></li></template>
 <template id="tpl-pick-menu"><label class="p-menu-pick__item"><input type="radio" name="s4-menu-pick"><span></span></label></template>
 <template id="tpl-elme-row"><li><button type="button" class="p-action__row"><span class="p-action__row-name"></span><span class="p-action__row-summary"></span><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></button></li></template>
