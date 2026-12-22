@@ -79,6 +79,18 @@
     <path d="m7 15 5 5 5-5"/>
     <path d="m7 9 5-5 5 5"/>
   </symbol>
+  <!-- chevrons-up-down と同じ形で、中を塗ったもの。一覧の並べ替え（今の管理画面と同じ、塗った上下の三角。ログ #118） -->
+  <symbol id="chevrons-up-down-filled" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m7 15 5 5 5-5z"/>
+    <path d="m7 9 5-5 5 5z"/>
+  </symbol>
+  <!-- 並べ替えたあと：上だけ（昇順）、下だけ（降順）の塗った三角。chevrons-up-down-filled の片方 -->
+  <symbol id="chevrons-up-filled" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m7 9 5-5 5 5z"/>
+  </symbol>
+  <symbol id="chevrons-down-filled" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m7 15 5 5 5-5z"/>
+  </symbol>
   <symbol id="circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="10"/>
     <path d="m16 9-5.5 5.5L8 12"/>

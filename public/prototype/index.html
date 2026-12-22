@@ -696,11 +696,11 @@
               <thead>
                 <tr>
                   <th class="p-list__check" scope="col"><label class="p-list__check-label"><input type="checkbox" class="p-list__checkbox" aria-label="表示しているメニューをすべて選ぶ" data-select-all></label></th>
-                  <th class="p-list__name" scope="col" aria-sort="none"><button type="button" class="p-list__sort" data-sort="name">管理名<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevrons-up-down"></use></svg></button></th>
+                  <th class="p-list__name" scope="col" aria-sort="none"><button type="button" class="p-list__sort" data-sort="name">管理名<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevrons-up-down-filled"></use></svg></button></th>
                   <th class="p-list__actions" scope="col">設定済みアクション</th>
-                  <th class="p-list__date" scope="col" aria-sort="none"><button type="button" class="p-list__sort" data-sort="created">作成日<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevrons-up-down"></use></svg></button></th>
-                  <th class="p-list__date" scope="col" aria-sort="none"><button type="button" class="p-list__sort" data-sort="updated">最終編集日<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevrons-up-down"></use></svg></button></th>
-                  <th class="p-list__operation" scope="col">操作</th>
+                  <th class="p-list__date" scope="col" aria-sort="none"><button type="button" class="p-list__sort" data-sort="created">作成日<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevrons-up-down-filled"></use></svg></button></th>
+                  <th class="p-list__date" scope="col" aria-sort="none"><button type="button" class="p-list__sort" data-sort="updated">最終編集日<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevrons-up-down-filled"></use></svg></button></th>
+                  <th class="p-list__status" scope="col">ステータス</th>
                   <th class="p-list__shown" scope="col">表示中</th>
                 </tr>
               </thead>
@@ -885,7 +885,7 @@
         <p class="c-notice__title" data-confirm-unset-title></p>
       </div>
     </div>
-    <p class="p-confirm__note">表示したあとも、一覧の「表示・停止する」からすぐに止められます。</p>
+    <p class="p-confirm__note">表示したあとも、一覧の「…」の「表示を停止する」からすぐに止められます。</p>
   </div>
   <!-- 未設定があるときは、直してから表示する流れに誘う：緑の主ボタンを「STEP③に戻って設定する」にし、表示するほうを白に下げる（ログ #117） -->
   <div class="c-modal__footer">
@@ -1257,13 +1257,15 @@
     <td class="p-list__actions"><button type="button" class="c-button c-button--small" data-row="actions"></button></td>
     <td class="p-list__date" data-created></td>
     <td class="p-list__date" data-updated></td>
-    <td class="p-list__operation"><button type="button" class="c-button p-list__operate" data-row="show"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#smartphone"></use></svg>表示・停止する</button></td>
+    <!-- 表示中か停止中か（ログ #118）。表示・停止は「…」のメニューから -->
+    <td class="p-list__status"><span class="p-list__badge" data-status-badge></span></td>
     <td class="p-list__shown">
       <div class="p-list__shown-body">
-        <p class="p-list__people"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#user-round"></use></svg><span class="p-list__people-count" data-people></span>人</p>
+        <p class="p-list__people"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#user-round"></use></svg><button type="button" class="p-list__people-count" data-not-ready="表示中の友だちの一覧" data-people><span data-people-count></span><span class="p-list__tip" aria-hidden="true">表示中の友だちを一覧で表示</span></button>人</p>
         <button type="button" class="c-button c-button--small" data-not-ready="データ表示">データ表示</button>
         <button type="button" class="p-list__more" data-more><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#ellipsis"></use></svg></button>
         <div class="c-menu" popover data-more-menu>
+          <button type="button" class="c-menu__item" data-row="toggle"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#smartphone"></use></svg><span data-toggle-label></span></button>
           <button type="button" class="c-menu__item" data-row="duplicate"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#copy"></use></svg>複製</button>
           <button type="button" class="c-menu__item c-menu__item--danger" data-row="delete"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#trash-2"></use></svg>削除</button>
         </div>

@@ -2302,16 +2302,6 @@
     border-right: var(--border-w) solid var(--color-border);
   }
 
-  .p-list__table .p-list__operation {
-    position: sticky;
-    right: var(--list-shown-w);
-    z-index: 1;
-    width: 160px;
-    border-left: var(--border-w) solid var(--color-border);
-    /* 右に列が隠れている間だけ影を出し、端まで動かすと消す。はみ出していなければ、はじめから出ない */
-    animation: p-list-edge linear both;
-    animation-timeline: scroll(x);
-  }
 
   @keyframes p-list-edge {
     0%,
@@ -2324,20 +2314,31 @@
     }
   }
 
+  /* 列の幅：今の管理画面と同じく、表の幅に対する割合で伸び縮みさせる（チェックの列だけ固定。ログ #118）。
+     管理名の列は幅を決めず、残り（約26%）を受け持つ。割合の合計が100%に届かないと、余りがチェックの列に回るため。
+     狭い画面では表の最小幅（--list-min-w）で止め、横にスクロールする */
+  .p-list__table .p-list__actions {
+    width: 16%;
+  }
+
+  .p-list__table .p-list__date {
+    width: 13%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .p-list__table .p-list__status {
+    width: 12%;
+  }
+
+  /* 表示中の列は、横にスクロールしても右に残す。右に列が隠れている間だけ影を出し、端まで動かすと消す */
   .p-list__table .p-list__shown {
     position: sticky;
     right: 0;
     z-index: 1;
-    width: var(--list-shown-w);
-  }
-
-  .p-list__table .p-list__actions {
-    width: 140px;
-  }
-
-  .p-list__table .p-list__date {
-    width: 112px;
-    font-variant-numeric: tabular-nums;
+    width: 20%;
+    border-left: var(--border-w) solid var(--color-border);
+    animation: p-list-edge linear both;
+    animation-timeline: scroll(x);
   }
 
   .p-list__check-label {
@@ -2363,6 +2364,7 @@
     border: 0;
     background: none;
     font-weight: inherit;
+
   }
 
   .p-list__link {
@@ -2370,12 +2372,17 @@
     justify-items: start;
     gap: var(--space-1);
     overflow-wrap: anywhere;
-    font-weight: var(--font-weight-medium);
-    text-decoration: none; /* 下線は管理名だけに付ける。画像の中の文字にまで付くため */
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
   }
 
+  /* 管理名：今の管理画面と同じく、下線なしの青い太字。乗せたときだけ下線（ログ #118） */
   .p-list__link-name {
-    text-decoration: underline;
+    color: var(--color-link);
+
+    .p-list__link:hover & {
+      text-decoration: underline;
+    }
   }
 
   .p-list__thumb {
@@ -2392,15 +2399,30 @@
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 
-  .p-list__operate {
-    padding: 0 var(--space-3);
-    font-weight: var(--font-weight-semibold);
+  /* ステータス：表示中は緑の地と文字、停止中は灰色。色だけでなく文字でも示す（ログ #118） */
+  .p-list__badge {
+    display: inline-block;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-pill);
+    font: var(--font-weight-semibold) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    white-space: nowrap;
+
+    &[data-status="shown"] {
+      background: var(--color-main-weak);
+      color: var(--color-main);
+    }
+
+    &[data-status="stopped"] {
+      background: var(--color-bg-section);
+      color: var(--color-text-sub);
+    }
   }
 
   /* 人数とデータ表示を縦に並べ、右に「…」 */
   .p-list__shown-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: max-content auto; /* 人数の行は「データ表示」の幅にそろえ、列が広くても横に伸ばさない（今の管理画面と同じ） */
+    justify-content: start;
     align-items: center;
     gap: var(--space-1);
   }
@@ -2412,8 +2434,35 @@
   }
 
   .p-list__people-count {
+    position: relative;
     margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-link);
     font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+  }
+
+  /* 今の管理画面と同じ黒い吹き出し（ログ #118） */
+  .p-list__tip {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    translate: -50% 0;
+    margin: 0 0 var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-text);
+    color: var(--color-white);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    white-space: nowrap;
+    pointer-events: none;
+
+    .p-list__people-count:is(:hover, :focus-visible) & {
+      display: block;
+    }
   }
 
   .p-list__more {
