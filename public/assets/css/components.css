@@ -637,7 +637,7 @@
       }
     }
 
-    /* 完了：色に加えて、番号をチェックに置き換えて示す。open は、一度開いたが終えていないステップ（番号のまま） */
+    /* 一度開いたステップ（done＝現在地より前、open＝開いたが終えていない）：番号のまま、文字を濃く、丸を灰色に。チェックには置き換えない（ログ #134） */
     &:is([data-status="done"], [data-status="open"]) {
       color: var(--color-text);
 
@@ -712,21 +712,6 @@
     background: var(--color-fill-disabled);
     color: var(--color-white);
     font: var(--font-weight-medium) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
-  }
-
-  .c-stepper__check {
-    display: none;
-    stroke-width: var(--icon-stroke-bold); /* 小さな丸の中でもはっきり見える太さ（ログ #116） */
-  }
-
-  .c-stepper__item[data-status="done"] {
-    & .c-stepper__digit {
-      display: none;
-    }
-
-    & .c-stepper__check {
-      display: block;
-    }
   }
 
   /* 「タップエリアとアク／ション」のような単語の途中での折り返しを防ぎ、文節で折り返す（対応していないブラウザは従来どおり） */

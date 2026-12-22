@@ -31,7 +31,7 @@ function currentStep() {
   return route.step;
 }
 
-// 一度開いたステップは押して移れる。現在地より前のものはチェックで「済み」と見せる。いちばん先のステップは、開いただけで終えていないので番号のまま
+// 一度開いたステップは押して移れる。済んだステップもチェックにせず、番号のまま見せる（ログ #134）
 function render() {
   const current = currentStep();
   if (current > getState().reachedStep) setState({ reachedStep: current });
