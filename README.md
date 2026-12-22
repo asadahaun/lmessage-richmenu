@@ -28,7 +28,8 @@ AIとの会話は全文ではなく、判断に関わる部分を `docs/process/
 
 ## 使ったツール
 - Claude（claude.ai）：調査、課題の整理、ワイヤー、レビュー
-- Claude Code：実装
+- Claude Code：実装（プロトタイプと提案ページ）
+- ChatGPT：テンプレートの背景画像の生成
 - GitHub、Cloudflare Pages：管理と公開
 
 ## ライセンスと出典
