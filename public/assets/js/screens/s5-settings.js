@@ -1,7 +1,8 @@
 // S5 詳細設定（docs/04）。
-// 既存の STEP④ の項目（メニューバーのテキスト、トーク画面の初期表示、表示する友だち）はそのまま残し、
+// 既存の STEP④ の項目（メニューバーのテキスト、トーク画面の初期表示）はそのまま残し、
 // 下にルールによるチェック結果を出す。「保存して友だちに表示する」で、ここで公開まで終える（課題3）。
-import { needsConfirm, publish, publishChecks } from '../publish.js';
+// 表示する前には、必ず確認のポップアップ（S6）を出す。いきなり友だちに見えないように（ログ #114）
+import { publishChecks } from '../publish.js';
 import { renderMenu } from '../preview.js';
 import { subscribe, update } from '../state.js';
 
@@ -25,13 +26,6 @@ export function initSettingsScreen() {
     }));
   }
 
-  // 確認することが何もなければ、S6 を出さずにそのまま表示して S7 へ（docs/04）
-  screen.querySelector('[data-publish]').addEventListener('click', (event) => {
-    if (needsConfirm()) return; // リンクのとおり #s6 を開く
-    event.preventDefault();
-    publish();
-    location.hash = '#s7';
-  });
 
   // ---------- 描画 ----------
   subscribe(({ menu, settings }) => {

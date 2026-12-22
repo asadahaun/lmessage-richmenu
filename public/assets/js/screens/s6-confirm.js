@@ -1,6 +1,7 @@
-// S6 表示前の確認（docs/04。モーダル、S5 の上に開く）。
-// 当てはまるものだけを出す：いま表示中のメニューとの入れ替わり、アクションが未設定のエリア。
+// S6 表示前の確認（docs/04。モーダル、S5 の上に開く）。表示する前に毎回出す（ログ #114）。
+// 何を・誰に表示するかはいつも書き、当てはまるものだけを足す：いま表示中のメニューとの入れ替わり、アクションが未設定のエリア。
 // 中身は開く前（routechange）に入れるので、showModal() の時点でそろっている。
+import { menuName } from '../library.js';
 import { publish, publishChecks } from '../publish.js';
 
 export function initConfirmDialog() {
@@ -13,6 +14,7 @@ export function initConfirmDialog() {
   window.addEventListener('routechange', (event) => {
     if (event.detail.id !== 's6') return;
     const { unset, unsetLabel, replaces } = publishChecks();
+    dialog.querySelector('[data-confirm-name]').textContent = menuName();
 
     replaceItem.hidden = replaces === null;
     dialog.querySelector('[data-confirm-current]').textContent = replaces ?? '';
