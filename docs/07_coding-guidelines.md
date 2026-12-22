@@ -89,7 +89,8 @@ public/
 
 - HTML に `style="…"` を書きません。
 - JS で `element.style.〜` や `style.setProperty()` を使いません。**見た目を変えたいときは、クラスか属性を付け替えます。**
-- プレビューで利用者が選ぶ色も、自由入力ではなく色見本から選ぶ形なので、`data-color="black"` のような属性で切り替えます。色の値は `tokens.css` に置きます（6章の1）。
+- プレビューで利用者が選ぶ色のうち、メニュー用の12色は `data-color="black"` のような属性で切り替えます。色の値は `tokens.css` に置きます（6章の1）。
+- **例外は1つだけです**（意思決定ログ #102）：利用者が自由に選んだメニュー画像の色（`#rrggbb`）は前もって CSS に書いておけないので、`preview.js` の `paintColor()` の中でだけ、CSS の変数 `--menu-color` を `style.setProperty()` で入れます（外すときは `removeProperty()`）。その行には `// 4-1 の例外（ログ #102）` と書き、8章の grep はこの印の行を除いて数えます。管理画面の見た目には使いません。
 - `docs/wireframe/index.html` には `style="…"` が67か所、13px の文字、太さ700 があります。ワイヤーは見た目と文言の参考にだけ使い、**コードは写しません。**
 
 ### 4-2. 入れ子は3階層まで
@@ -238,7 +239,7 @@ public/
 各セッションの最後に、インラインスタイルと、JS の古い書き方が無いことを確かめます。
 
 ```bash
-grep -rnE '(^|[[:space:]])style="|\.style\.|setProperty|!important' public/   # style 属性（data-icon-style などは拾わない）
+grep -rnE '(^|[[:space:]])style="|\.style\.|setProperty|!important' public/ | grep -v '4-1 の例外（ログ #102）'   # style 属性（data-icon-style などは拾わない）。4-1 の例外の行は除く
 grep -rnE '(^|[^[:alnum:]_$])var[[:space:]]+[[:alpha:]_$]' public/assets/js/   # var 宣言（CSS の var(--…) は拾わない）
 grep -rnE '[^=!]==[^=]|!=[^=]|innerHTML|insertAdjacentHTML|document\.write|eval\(| on[a-z]+="' public/
 ```

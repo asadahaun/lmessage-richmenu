@@ -4,12 +4,26 @@
 export const SPRITE = '../assets/icons/sprite.svg';
 const areaTemplate = document.getElementById('tpl-menu-area');
 
+// 色を要素に当てる（ログ #102）。color はメニュー用の12色の名前（tokens.css の --menu-color-*）か、自由に選んだ '#rrggbb'。
+// 12色は data-color で CSS から当てる。自由な色は前もって CSS に書いておけないので、ここだけは CSS の変数 --menu-color を
+// JS で入れる。docs/07 の4-1 の例外で、使ってよいのはこの関数だけ（利用者が作るメニュー画像の色に限る）
+export const isCustomColor = (color) => color.startsWith('#');
+export function paintColor(el, color) {
+  if (isCustomColor(color)) {
+    delete el.dataset.color;
+    el.style.setProperty('--menu-color', color); // 4-1 の例外（ログ #102）
+  } else {
+    el.style.removeProperty('--menu-color'); // 4-1 の例外（ログ #102）
+    el.dataset.color = color;
+  }
+}
+
 // root は <span class="p-menu"><span class="p-menu__grid"></span></span>
 // selected：選んでいる部品（S2 は 'bg' か areas の番号、S4 は areas の番号）。S2 はほかを薄く暗くし、S4 は枠で示す
 // taps：S4 のタップエリアの表示。エリアに番号と設定状況（data-number、data-status）を付ける
 export function renderMenu(root, menu, { selected = null, taps = false } = {}) {
   root.dataset.layout = menu.layout;
-  root.dataset.color = menu.bg;
+  paintColor(root, menu.bg);
   root.toggleAttribute('data-selected', selected === 'bg');
   root.toggleAttribute('data-has-selection', selected !== null); // S2 は、選んでいる部品のほかを薄く暗くする（ログ #99）
 
@@ -17,7 +31,7 @@ export function renderMenu(root, menu, { selected = null, taps = false } = {}) {
     const node = areaTemplate.content.firstElementChild.cloneNode(true);
     node.dataset.index = index;
     node.dataset.kind = area.kind;
-    node.dataset.color = area.colors.bg;
+    paintColor(node, area.colors.bg);
     node.dataset.border = area.border ? 'on' : 'off';
     node.dataset.radius = area.radius;
     node.toggleAttribute('data-selected', selected === index);
@@ -25,8 +39,8 @@ export function renderMenu(root, menu, { selected = null, taps = false } = {}) {
       node.dataset.number = String(index + 1);
       node.dataset.status = area.action ? 'set' : 'unset';
     }
-    node.querySelector('.p-menu__fg').dataset.color = area.colors.fg;
-    node.querySelector('.p-menu__icon').dataset.color = area.colors.icon ?? area.colors.fg; // アイコンだけ別の色にできる（ログ #99）
+    paintColor(node.querySelector('.p-menu__fg'), area.colors.fg);
+    paintColor(node.querySelector('.p-menu__icon'), area.colors.icon ?? area.colors.fg); // アイコンだけ別の色にできる（ログ #99）
 
     // 自分の画像（看板のロゴ、ボタンのアイコン）があれば、アイコンの代わりに出す
     const icon = node.querySelector('.p-menu__icon');

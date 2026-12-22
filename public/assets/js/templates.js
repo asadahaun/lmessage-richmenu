@@ -1,5 +1,5 @@
 // 業種別テンプレートのデータ（docs/04 の S1・S2）。
-// 色は tokens.css の --menu-color-* の名前（data-color の値）で持つ。インラインスタイルは使わない。
+// テンプレートの色は tokens.css の --menu-color-* の名前（data-color の値）で持つ。利用者が自由に選んだ色は '#rrggbb'（preview.js の paintColor。ログ #102）。
 // initial：そのエリアのおすすめ。'url' は「予約ページを開く（STEP③でURLを入れる）」、'suggest' は「STEP③でおすすめを表示」。
 // 送信先のテンプレートは決めない（新しいアカウントには送るものがまだないため。意思決定ログ #13）。
 // 業種と型の並びとラベルは index.html の S1 に書いてある。

@@ -27,7 +27,7 @@
 
 ## 書き方のルール
 詳しくは `docs/07_coding-guidelines.md`。特に次は必ず守ります。
-- **インラインスタイルは禁止です。** HTMLに `style="…"` を書かず、JSでも `element.style` や `style.setProperty()` を使いません。見た目はクラスか属性の付け替えで変えます。
+- **インラインスタイルは禁止です。** HTMLに `style="…"` を書かず、JSでも `element.style` や `style.setProperty()` を使いません。見た目はクラスか属性の付け替えで変えます。例外は、利用者が自由に選んだメニュー画像の色を `preview.js` の `paintColor()` で CSS の変数に入れるときだけです（`docs/07_coding-guidelines.md` の4-1、意思決定ログ #102）。
 - **`!important` は禁止です。** 上書きの順番は `@layer tokens, base, layout, components, page` で決まります。CSSはすべてどれかのレイヤーの中に書きます。
 - 入れ子は3階層までです（ファイルを囲む `@layer` は数えない）。
 - `margin` / `padding` は短縮形で書きます。ほかの辺を変えたくないときは `padding-inline` / `padding-block`。兄弟の間隔は親の `gap` で取り、いらないプロパティは書きません。
