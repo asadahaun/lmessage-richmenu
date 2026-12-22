@@ -1960,20 +1960,30 @@
     border: 0;
   }
 
-  .p-settings__radios {
-    display: flex;
-    gap: var(--space-6);
+  .p-settings__desc {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 
+  .p-settings__radios {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  /* STEP③と同じ、今の管理画面の青いラジオ。選んでいるほうに灰色の地（ログ #114） */
   .p-settings__radio {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: var(--tap-min);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
     cursor: pointer;
 
     & input {
-      accent-color: var(--color-main-strong);
+      accent-color: var(--color-link);
+    }
+
+    &:has(:checked) {
+      background: var(--color-bg-section);
     }
   }
 
