@@ -607,8 +607,8 @@
       content: "";
       display: block;
       width: var(--border-w-strong);
-      height: var(--space-5);
-      margin: var(--space-1) 0 var(--space-1) calc((var(--icon-lg) - var(--border-w-strong)) / 2);
+      height: var(--space-3);
+      margin: 0 0 0 calc((var(--icon-lg) - var(--border-w-strong)) / 2);
       background: var(--color-fill-disabled);
     }
 
@@ -632,11 +632,14 @@
     }
   }
 
-  /* ステップ1つ分：丸と名前。押せない（ログ #102） */
+  /* ステップ1つ分：丸と名前。押せない（ログ #102）。
+     名前が2行になっても丸は縦の中央にそろえる。どのステップも2行分の高さにし、
+     丸と上下の縦線の間を、1行のステップでも2行のステップでも同じにする（ログ #116） */
   .c-stepper__step {
     display: grid;
     grid-template-columns: var(--icon-lg) minmax(0, 1fr);
-    align-items: start;
+    align-items: center;
+    min-height: calc(var(--text-body-lh) * 2);
     gap: var(--space-3);
   }
 
@@ -653,6 +656,7 @@
 
   .c-stepper__check {
     display: none;
+    stroke-width: var(--icon-stroke-bold); /* 小さな丸の中でもはっきり見える太さ（ログ #116） */
   }
 
   .c-stepper__item[data-status="done"] {
