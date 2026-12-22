@@ -1,7 +1,7 @@
 // S2 のテンプレートを選ぶ部分（docs/04、ログ #83・#99）。
 // カードを押すと選ぶだけ：チェックが付いて左のプレビューに映り、一覧は開いたまま。見比べてから決められる。
 // 選ぶまでフッターの「次へ」は押せず、「次へ」で一覧をたたんで編集の欄を出す。
-// 編集中にフッターの「戻る」を押すと一覧をまた開き、一覧で押すと新規作成のポップアップ（#s1）に戻る（ログ #98）。
+// 編集中に左のステップの 1 を押すと一覧をまた開く。フッターの「戻る」は置かない（ステップ表示から行き来できるため。ログ #132）。
 // 一覧はステップの 1、編集の欄はステップの 2（見出しも STEP①・STEP②。ログ #101）。編集の欄そのものは s2-edit.js が描く
 import { renderMenu } from '../preview.js';
 import { chooseTemplate, getState, setState, subscribe } from '../state.js';
@@ -19,7 +19,6 @@ export function initTemplatePicker() {
   const list = screen.querySelector('[data-template-list]');
   const more = screen.querySelector('[data-template-more]');
   const moreLabel = screen.querySelector('[data-template-more-label]');
-  const back = screen.querySelector('[data-s2-back]');
   const chips = screen.querySelectorAll('[data-industry]');
   const preview = screen.querySelector('[data-preview-menu]');
   const previewEmpty = screen.querySelector('[data-preview-empty]');
@@ -105,18 +104,6 @@ export function initTemplatePicker() {
   more.addEventListener('click', () => {
     view.isExpanded = !view.isExpanded;
     render(getState());
-  });
-
-  // フッターの「戻る」：編集中ならテンプレートの一覧を開き直す。一覧を出しているときは、作り方を選ぶポップアップに戻る
-  back.addEventListener('click', () => {
-    const { menu } = getState();
-    if (!menu || view.isPicking) {
-      location.hash = '#s1';
-      return;
-    }
-    openPicking();
-    render(getState());
-    (cards[selectedIndex(menu)] ?? cards[0]).focus();
   });
 
   // S2 に入ったとき：新規作成のポップアップから来たなら一覧、ほかの画面（STEP③ や、#s2 を直接開いたとき）からなら編集の欄
