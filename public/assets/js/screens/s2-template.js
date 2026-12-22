@@ -83,6 +83,25 @@ export function initTemplatePicker() {
     chip.addEventListener('click', () => setState({ industry: chip.dataset.industry }));
   }
 
+  // 左のステップの 1（一覧）・2（編集の欄）：どちらも #s2 なので、S2 にいるときはハッシュを変えずに切り替える（ログ #130）
+  function showView(name) {
+    if (name === 'edit' && getState().menu) closePicking();
+    else openPicking();
+  }
+  for (const link of document.querySelectorAll('.c-stepper__step[data-s2-view]')) {
+    link.addEventListener('click', (event) => {
+      if (!link.hasAttribute('href')) return; // まだ開いていないステップ
+      if (location.hash !== '#s2') {
+        pendingView = link.dataset.s2View;
+        return;
+      }
+      event.preventDefault();
+      showView(link.dataset.s2View);
+      render(getState());
+      screen.querySelector('#s2-title').focus(); // 画面を切り替えたときと同じく、見出しに移す
+    });
+  }
+
   more.addEventListener('click', () => {
     view.isExpanded = !view.isExpanded;
     render(getState());
@@ -106,7 +125,10 @@ export function initTemplatePicker() {
     const from = lastRoute;
     lastRoute = id;
     if (id !== 's2' || STAY_ROUTES.has(from)) return;
-    if (from === 's1') {
+    if (pendingView) {
+      showView(pendingView);
+      pendingView = null;
+    } else if (from === 's1') {
       openPicking();
     } else {
       view.isPicking = false;
