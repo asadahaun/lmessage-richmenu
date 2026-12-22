@@ -6,6 +6,7 @@
 - 一覧画面（S7）用の13個（`arrow-down-up`、`ban`、`chevron-up`、`chevrons-up-down`、`circle-chevron-left`、`circle-chevron-right`、`circle-plus`、`copy`、`folder`、`folder-plus`、`list`、`smartphone`、`trash-2`）は、同じ Lucide の `1.24.0` から取った（2026-12-16）
 - 上部バーの▼に使う `triangle` は、`1.91.0` から取った（2026-12-22）。塗りつぶして使うので、ほかと違い `fill="none"` を外し、CSS で下向きに回している
 - 色の一覧の虹色の＋に使う `plus` は、`1.91.0` から取った（2026-12-22）
+- STEP③のタイルに使う6個（`calendar-heart`、`clipboard-list`、`flag`、`monitor`、`share-2`、`waypoints`）は、`1.91.0` から取った（2026-12-22）
 - ライセンス：ISC。Feather 由来の一部のアイコン（check、chevron-*、database、info、search、upload、x など）は MIT。どちらも商用利用でき、著作権表示と許諾表示を残せばよい（全文は下）
 - 使い方：`sprite.svg` に必要な分だけをまとめ、`<svg><use href="…/sprite.svg#bell"></use></svg>` で呼び出す。線の太さはファイルから外し、CSS（`stroke-width`）で決めている。UIは 1.75（docs/05 の7章）、メニュー画像は 1.75 の1段階（太さは選べない。ログ #99）
 - 収録しているアイコン：
@@ -16,6 +17,7 @@
   - `book-open`
   - `calendar`
   - `calendar-check`
+  - `calendar-heart`
   - `camera`
   - `car`
   - `chart-column`
@@ -32,6 +34,7 @@
   - `circle-plus`
   - `circle-question-mark`
   - `circle-x`
+  - `clipboard-list`
   - `clock`
   - `clock-arrow-up`
   - `coffee`
@@ -41,6 +44,7 @@
   - `ellipsis`
   - `face-slightly-smiling`
   - `file-text`
+  - `flag`
   - `flower-2`
   - `folder`
   - `folder-plus`
@@ -57,6 +61,7 @@
   - `message-circle`
   - `message-circle-more`
   - `messages-square`
+  - `monitor`
   - `network`
   - `newspaper`
   - `notepad-text`
@@ -67,6 +72,7 @@
   - `scissors`
   - `search`
   - `send`
+  - `share-2`
   - `shopping-bag`
   - `smartphone`
   - `sparkles`
@@ -87,6 +93,7 @@
   - `utensils`
   - `volume-1`
   - `wallet`
+  - `waypoints`
   - `wrench`
   - `x`
 
