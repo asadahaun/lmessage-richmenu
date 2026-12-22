@@ -125,6 +125,9 @@ export function initTemplatePicker() {
     // まだ選んでいないときは、プレビューに案内を出し、先に進めないようにする
     preview.hidden = !menu;
     previewEmpty.hidden = Boolean(menu);
+    // 一覧を出している間は、選んだ部品のほかを沈めずに、テンプレートそのままの見え方で映す。
+    // プレビューは s2-edit.js が編集中の部品を沈めて描くが、それは編集の欄を出しているときだけのもの（こちらが後に呼ばれるので描き直す）
+    if (menu && isPicking) renderMenu(preview, menu);
     saveDraft.hidden = !menu; // 保存するものがまだ無い（ログ #59）
     toEdit.hidden = !isPicking;
     toEdit.disabled = !menu; // 選ぶまでは押せない
