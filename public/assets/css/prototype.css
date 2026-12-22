@@ -69,7 +69,10 @@
   /* ---------- 編集画面の作業領域：左にスマホプレビュー、右に設定パネル ---------- */
   .p-workspace {
     display: grid;
-    grid-template-columns: min(33%, var(--phone-max-w), var(--phone-fit-w)) minmax(0, 1fr); /* 左はスマホの幅（.c-phone と同じ式）。残りはすべて設定パネル */
+    /* 左はスマホの幅（.c-phone と同じ式）。残りはすべて設定パネル。
+       幅は画面の高さだけから決め、列の割合（%）は使わない。割合にすると、右の欄の高さが変わるたびにスマホの中まで組み直し、
+       STEP①の切り替えが0.2秒を超えていた（ログ #99） */
+    grid-template-columns: min(var(--phone-max-w), var(--phone-fit-w)) minmax(0, 1fr);
     align-items: start;
     gap: var(--space-8); /* プレビューを独立した列に見せる（docs/05 の4章） */
   }
