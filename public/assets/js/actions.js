@@ -3,7 +3,7 @@
 // {
 //   mode: 'normal' | 'scheme',  // LINE URLスキームにしているか（スキームはほかと同時に使えない）
 //   elme: [{ type, ... }],      // エルメアクション（複数を重ねられる。アクションのポップアップで決める）
-//   friend: { type, value, raw, page?, kind? } | null, // 友だちアクション（1つ）。page：予約のどのページか、kind：単品か継続か
+//   friend: { type, value, raw, page?, kind? } | null, // 友だちアクション（1つ）。page：予約・継続商品のどのページか、kind：単品か継続か
 //   switch: { mode: 'show' | 'stop', menuId } | null, // リッチメニュー切り替え
 //   scheme: { type, value } | null,          // LINE URLスキーム（1つ）
 // }
@@ -97,10 +97,11 @@ export const friendSamples = (friend) => (friend.type === 'shop'
   ? SAMPLES[friend.kind === 'subscription' ? 'shopSubscription' : 'shopSingle']
   : SAMPLES[FRIEND_TYPES.find((item) => item.id === friend.type).input]);
 
-// 初めの形。見本から選ぶものも、今の管理画面と同じく「選択してください」から始める（選ぶまで未設定）
+// 初めの形。見本から選ぶものも、今の管理画面と同じく「選択してください」から始める（選ぶまで未設定）。
+// 商品販売ページの page は、継続商品のときだけ使う（販売ページ／決済カード変更ページ／解約ページ）
 export function newFriend(type) {
   const { pages } = FRIEND_TYPES.find((item) => item.id === type);
-  return { type, value: '', raw: '', ...(pages && { page: 'reserve' }), ...(type === 'shop' && { kind: 'single' }) };
+  return { type, value: '', raw: '', ...(pages && { page: 'reserve' }), ...(type === 'shop' && { kind: 'single', page: 'sale' }) };
 }
 
 // LINE URLスキーム（タイルの順）。input が null のものは、選ぶだけで決まる
@@ -126,9 +127,12 @@ export function isActionSet(action) {
     || (action.switch?.mode === 'stop' || Boolean(action.switch?.menuId));
 }
 
-// 友だちアクションの説明。予約は履歴のページを選んだときだけ添え、商品は継続商品のときだけ添える
+// 友だちアクションの説明。予約は履歴のページを選んだときだけ添え、商品は継続商品のときだけ、どのページかを添える
+const FRIEND_PAGE_NAMES = { history: '予約履歴・キャンセルページ', card: '決済カード変更ページ', cancel: '解約ページ' };
 function describeFriend(friend) {
-  const extra = { history: '・予約履歴・キャンセルページ', subscription: '・継続商品' }[friend.page ?? friend.kind] ?? '';
+  const extras = friend.kind === 'subscription' ? ['継続商品'] : [];
+  if (friend.type !== 'shop' || friend.kind === 'subscription') extras.push(FRIEND_PAGE_NAMES[friend.page]);
+  const extra = extras.filter(Boolean).map((text) => `・${text}`).join('');
   return `${findType(FRIEND_TYPES, friend.type).name}（${friend.value}${extra}）`;
 }
 

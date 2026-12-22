@@ -121,8 +121,39 @@ export function initAreaScreen() {
     action.friend.raw = friendText.value;
     action.friend.value = friendText.value.trim() ? friendText.value : '';
   }));
-  friendSelect.addEventListener('change', () => editAction((action) => { action.friend.value = friendSelect.value; }));
-  // 予約：予約ページか、予約履歴・キャンセルページか
+  // 作成済みのものを選ぶ欄：押すと下にポップアップ（左にフォルダ、右に中身）が開き、1つ押すと決まって閉じる（今の管理画面と同じ）
+  const picker = screen.querySelector('[data-friend-picker]');
+  const pickerItems = picker.querySelector('[data-picker-items]');
+  const pickerItemTemplate = document.getElementById('tpl-picker-item');
+  picker.addEventListener('beforetoggle', (event) => {
+    const isOpen = event.newState === 'open';
+    friendSelect.setAttribute('aria-expanded', String(isOpen));
+    if (!isOpen) return;
+    const { friend } = currentAction();
+    pickerItems.replaceChildren(...friendSamples(friend).map((name) => {
+      const item = pickerItemTemplate.content.firstElementChild.cloneNode(true);
+      const button = item.querySelector('button');
+      button.textContent = name;
+      button.dataset.value = name;
+      button.setAttribute('aria-pressed', String(name === friend.value));
+      return item;
+    }));
+  });
+  // 開いたら選んであるもの（なければ先頭）にフォーカス。Esc や外のクリックで閉じたら、行き場の無いフォーカスを欄に戻す
+  picker.addEventListener('toggle', (event) => {
+    if (event.newState === 'open') {
+      (pickerItems.querySelector('[aria-pressed="true"]') ?? pickerItems.querySelector('button')).focus();
+    } else if (document.activeElement === document.body || picker.contains(document.activeElement)) {
+      friendSelect.focus();
+    }
+  });
+  pickerItems.addEventListener('click', (event) => {
+    const item = event.target.closest('[data-value]');
+    if (!item) return;
+    editAction((action) => { action.friend.value = item.dataset.value; });
+    picker.hidePopover();
+  });
+  // 予約：予約ページか、予約履歴・キャンセルページか。継続商品：販売ページ／決済カード変更ページ／解約ページ
   for (const radio of screen.querySelectorAll('[data-friend-page]')) {
     radio.addEventListener('change', () => editAction((action) => { action.friend.page = radio.value; }));
   }
@@ -134,6 +165,7 @@ export function initAreaScreen() {
       if (action.friend.kind === item.dataset.value) return;
       action.friend.kind = item.dataset.value;
       action.friend.value = '';
+      action.friend.page = 'sale';
     });
   });
   screen.querySelector('[data-friend-clear]').addEventListener('click', () => {
@@ -216,7 +248,6 @@ export function initAreaScreen() {
     const action = area.action ?? emptyAction();
     setText(screen.querySelector('[data-area-number]'), String(selectedArea + 1));
     setText(screen.querySelector('[data-area-name]'), areaName(menu, selectedArea));
-    copyButton.hidden = !isActionSet(area.action);
     for (const mode of modes) {
       mode.hidden = mode.dataset.actionMode !== action.mode;
     }
@@ -259,6 +290,7 @@ export function initAreaScreen() {
       screen.querySelector('[data-friend-count]').hidden = control !== friendText;
       setText(screen.querySelector('[data-friend-count-value]'), String(friendText.value.length));
       screen.querySelector('[data-friend-pages]').hidden = !friendType.pages;
+      screen.querySelector('[data-friend-shop-pages]').hidden = friend.kind !== 'subscription';
       for (const radio of screen.querySelectorAll('[data-friend-page]')) {
         radio.checked = radio.value === friend.page;
       }
@@ -267,17 +299,15 @@ export function initAreaScreen() {
         item.setAttribute('aria-pressed', String(item.dataset.value === friend.kind));
       }
       const key = `${selectedArea}:${friend.type}:${friend.kind ?? ''}`;
-      if (renderedFor?.friend !== key) {
-        if (control === friendSelect) {
-          friendSelect.replaceChildren(new Option(friendType.placeholder, ''), ...friendSamples(friend).map((name) => new Option(name, name)));
-        } else {
-          control.placeholder = friendType.placeholder;
-          if (control === friendInput) friendInput.type = { url: 'url', tel: 'tel', email: 'email' }[friendType.input];
-          control.value = friend.raw || friend.value;
-          setText(screen.querySelector('[data-friend-count-value]'), String(friendText.value.length));
-        }
+      if (renderedFor?.friend !== key && control !== friendSelect) {
+        control.placeholder = friendType.placeholder;
+        if (control === friendInput) friendInput.type = { url: 'url', tel: 'tel', email: 'email' }[friendType.input];
+        control.value = friend.raw || friend.value;
+        setText(screen.querySelector('[data-friend-count-value]'), String(friendText.value.length));
       }
-      friendSelect.value = control === friendSelect ? friend.value : '';
+      // 選ぶ欄：選んだものの名前。まだなら「〜を選択してください」を薄い色で
+      setText(screen.querySelector('[data-picker-value]'), friend.value || friendType.placeholder);
+      friendSelect.toggleAttribute('data-empty', !friend.value);
     }
 
     // リッチメニュー切り替え：行き先は一覧のほかのメニュー（ポップアップで選ぶ）

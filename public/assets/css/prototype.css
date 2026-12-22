@@ -1121,9 +1121,45 @@
     border-radius: var(--radius-pill);
     background: none;
     color: var(--color-text);
+    anchor-name: --action-copy;
 
     &:hover {
       background: var(--color-bg-hover);
+    }
+  }
+
+  /* 今の管理画面と同じ黒い吹き出し。箱の overflow で切れないように、ボタンに合わせた fixed で出す（ログ #112） */
+  .p-action__tip {
+    display: none;
+    position: fixed;
+    position-anchor: --action-copy;
+    position-area: top;
+    z-index: 10;
+    margin: 0 0 var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-text);
+    color: var(--color-white);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    white-space: nowrap;
+    pointer-events: none;
+
+    @supports (position-area: top) {
+      .p-action__copy:is(:hover, :focus-visible) & {
+        display: block;
+      }
+    }
+  }
+
+  /* 単品商品／継続商品、表示する／停止する：今の管理画面と同じ、幅を取った大きな切り替え。選んでいないほうは灰色の文字 */
+  .p-action__segment .c-segment__item {
+    justify-content: center;
+    min-width: var(--action-segment-w);
+    color: var(--color-text-sub);
+    font-size: var(--text-heading-size);
+
+    &[aria-pressed="true"] {
+      color: var(--color-white);
     }
   }
 
@@ -1175,7 +1211,7 @@
 
   .p-action__tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr)); /* 今の管理画面と同じく1行に5つ（ログ #112） */
     gap: var(--space-2);
     padding: 0;
     list-style: none;
@@ -1187,7 +1223,7 @@
     gap: var(--space-2);
     width: 100%;
     height: 100%;
-    padding: var(--space-3) var(--space-1);
+    padding: var(--space-3) 0; /* 「登録ページをひらく」が1行に入るように、左右の余白はとらない */
     border: var(--border-w) solid var(--color-border);
     border-radius: var(--radius-sm);
     background: var(--color-white);
@@ -1307,6 +1343,85 @@
     max-width: var(--tap-select-w);
   }
 
+  /* 作成済みのものを選ぶ欄（見た目は選ぶ欄。押すとポップアップ） */
+  .p-picker {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    max-width: var(--tap-select-w);
+    text-align: start;
+    cursor: pointer;
+    anchor-name: --friend-picker;
+
+    &[data-empty] .p-picker__value {
+      color: var(--color-text-sub);
+    }
+  }
+
+  .p-picker__value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .p-picker__caret {
+    flex-shrink: 0;
+    color: var(--color-text-sub);
+  }
+
+  /* 欄のすぐ下に開く。左にフォルダ、右にそのフォルダの中身（今の管理画面と同じ） */
+  .p-picker__panel {
+    position-anchor: --friend-picker;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-block;
+    width: min(var(--picker-w), 100vw - var(--space-6) * 2);
+    height: var(--picker-h);
+    margin: var(--space-1) 0;
+    padding: 0;
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-section);
+    box-shadow: var(--shadow-modal);
+    color: var(--color-text);
+
+    &:popover-open {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
+  .p-picker__items {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    list-style: none;
+    overflow-y: auto;
+  }
+
+  .p-picker__item {
+    width: 100%;
+    min-height: var(--control-h-md);
+    padding: 0 var(--space-4);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    font-weight: var(--font-weight-medium);
+    text-align: start;
+
+    &:hover {
+      border-color: var(--color-main);
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--color-main);
+      background: var(--color-main-weak);
+      color: var(--color-main);
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+
   .p-action__textarea {
     min-height: var(--elme-text-h);
     resize: vertical;
@@ -1328,7 +1443,7 @@
     cursor: pointer;
 
     & input {
-      accent-color: var(--color-main);
+      accent-color: var(--color-link); /* 今の管理画面と同じ青いラジオ（ログ #112） */
     }
 
     &:has(:checked) {
@@ -1733,7 +1848,8 @@
     overflow: hidden;
   }
 
-  .p-menu-pick__folders {
+  .p-menu-pick__folders,
+  .p-picker__folders {
     display: grid;
     align-content: start;
     gap: var(--space-1);
@@ -1744,7 +1860,8 @@
   }
 
   /* 選んでいるフォルダ：緑の地に白い文字 */
-  .p-menu-pick__folder {
+  .p-menu-pick__folder,
+  .p-picker__folder {
     width: 100%;
     min-height: var(--control-h-md);
     padding: 0 var(--space-4);
