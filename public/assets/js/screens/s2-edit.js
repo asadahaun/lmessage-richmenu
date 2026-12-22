@@ -4,7 +4,7 @@
 // 色は「色を選ぶボタン」から一覧を開き、使っている色・おすすめの12色・自由に選んだ色にする（ログ #102・#103）。一覧は1つだけで、押したボタンの色を変える
 import { partName } from '../templates.js';
 import { iconName } from '../icons.js';
-import { isCustomColor, paintColor, renderMenu, SPRITE } from '../preview.js';
+import { isCustomColor, paintColor, renderMenu, setAttr, setText, SPRITE } from '../preview.js';
 import { ensureMenu, getState, setState, subscribe, update } from '../state.js';
 
 const EDIT_ROUTES = new Set(['s2', 's3', 's4', 's5', 's6']);
@@ -246,7 +246,7 @@ export function initEditScreen() {
         dot.hidden = index >= colors.length;
         if (!dot.hidden) paintColor(dot, colors[index]);
       });
-      picker.querySelector('[data-color-code]').textContent = colors.length === 1 ? hex(colors[0]) : `${colors.length}色`;
+      setText(picker.querySelector('[data-color-code]'), colors.length === 1 ? hex(colors[0]) : `${colors.length}色`);
     }
     const kind = area ? area.kind : selectedPart; // 'buttons' か 'bg'
     for (const panel of panels) {
@@ -294,7 +294,7 @@ function fillPanel(panel, menu, area, title) {
     if (input.value !== value) input.value = value;
   }
   for (const count of panel.querySelectorAll('[data-count]')) {
-    count.textContent = String((area[count.dataset.count] ?? '').length);
+    setText(count, String((area[count.dataset.count] ?? '').length));
   }
 
   // 枠線と角丸
@@ -306,7 +306,7 @@ function fillPanel(panel, menu, area, title) {
   for (const range of panel.querySelectorAll('input[data-range]')) {
     const value = String(area[range.dataset.range] ?? range.min);
     if (range.value !== value) range.value = value;
-    panel.querySelector(`[data-range-value="${range.dataset.range}"]`).textContent = value;
+    setText(panel.querySelector(`[data-range-value="${range.dataset.range}"]`), value);
   }
 
   if (area.kind === 'head') {
@@ -317,7 +317,7 @@ function fillPanel(panel, menu, area, title) {
     panel.querySelector('[data-logo-remove]').hidden = !area.image;
     panel.querySelector('[data-icon-row]').hidden = Boolean(area.image);
   } else {
-    panel.querySelector('[data-button-title]').textContent = title;
+    setText(panel.querySelector('[data-button-title]'), title);
   }
   // アイコンの色は、アイコンを出しているときだけ（ロゴや自分の画像は色を変えられない）
   panel.querySelector('[data-icon-color-row]').hidden = Boolean(area.image) || !area.icon;
@@ -328,11 +328,11 @@ function fillPanel(panel, menu, area, title) {
   const hasIcon = Boolean(ownImage) || Boolean(area.icon);
   const current = panel.querySelector('[data-icon-current]');
   const svg = current.querySelector('.p-icon-tile__icon');
-  if (area.icon) svg.querySelector('use').setAttribute('href', `${SPRITE}#${area.icon}`);
+  if (area.icon) setAttr(svg.querySelector('use'), 'href', `${SPRITE}#${area.icon}`); // 同じ値なら書き直さない（チカチカするため）
   svg.toggleAttribute('hidden', Boolean(ownImage) || !area.icon);
   const img = current.querySelector('img');
   img.hidden = !ownImage;
-  if (ownImage) img.src = ownImage;
+  if (ownImage) setAttr(img, 'src', ownImage);
   current.querySelector('.p-icon-tile__add').toggleAttribute('hidden', hasIcon);
   current.dataset.empty = String(!hasIcon);
   current.setAttribute('aria-label', hasIcon ? `アイコンを変える（今は${iconLabel(ownImage, area.icon)}）` : 'アイコンを選ぶ');

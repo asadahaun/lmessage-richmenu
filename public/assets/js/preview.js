@@ -18,17 +18,36 @@ export function paintColor(el, color) {
   }
 }
 
+// 値が変わったときだけ属性を書き換える。<use href> や <img src> は、同じ値でも書き直すと絵を読み直し、
+// 一瞬消えてチカチカする（スライダーを動かしている間など。ログ #107）
+export function setAttr(el, name, value) {
+  if (el.getAttribute(name) !== value) el.setAttribute(name, value);
+}
+
+// 文字も、変わったときだけ書き換える
+export function setText(el, text) {
+  if (el.textContent !== text) el.textContent = text;
+}
+
 // root は <span class="p-menu"><span class="p-menu__grid"></span></span>
 // selected：選んでいる部品（S2 は 'buttons'（すべてのボタン）か 'bg' か areas の番号、S4 は areas の番号）。S2 はほかを薄く暗くし、S4 は枠で示す
 // taps：S4 のタップエリアの表示。エリアに番号と設定状況（data-number、data-status）を付ける
+// エリアの数が同じなら、前に作った要素をそのまま使い、属性と文字だけを書き換える（作り直すと絵がチカチカする。ログ #107）
 export function renderMenu(root, menu, { selected = null, taps = false } = {}) {
   root.dataset.layout = menu.layout;
   paintColor(root, menu.bg);
   root.toggleAttribute('data-selected', selected === 'bg');
   root.toggleAttribute('data-has-selection', selected !== null); // S2 は、選んでいる部品のほかを薄く暗くする（ログ #99）
 
-  const areas = menu.areas.map((area, index) => {
-    const node = areaTemplate.content.firstElementChild.cloneNode(true);
+  const grid = root.querySelector('.p-menu__grid');
+  let nodes = [...grid.children];
+  if (nodes.length !== menu.areas.length) {
+    nodes = menu.areas.map(() => areaTemplate.content.firstElementChild.cloneNode(true));
+    grid.replaceChildren(...nodes);
+  }
+
+  menu.areas.forEach((area, index) => {
+    const node = nodes[index];
     node.dataset.index = index;
     node.dataset.kind = area.kind;
     paintColor(node, area.colors.bg);
@@ -47,17 +66,14 @@ export function renderMenu(root, menu, { selected = null, taps = false } = {}) {
     // 自分の画像（看板のロゴ、ボタンのアイコン）があれば、アイコンの代わりに出す
     const icon = node.querySelector('.p-menu__icon');
     const image = node.querySelector('.p-menu__img');
-    if (area.icon) icon.querySelector('use').setAttribute('href', `${SPRITE}#${area.icon}`);
+    if (area.icon) setAttr(icon.querySelector('use'), 'href', `${SPRITE}#${area.icon}`);
     icon.toggleAttribute('hidden', Boolean(area.image) || !area.icon); // 看板のアイコンは外せる
     image.hidden = !area.image;
-    if (area.image) image.src = area.image;
+    if (area.image) setAttr(image, 'src', area.image);
 
-    node.querySelector('.p-menu__label').textContent = area.label;
+    setText(node.querySelector('.p-menu__label'), area.label);
     const sub = node.querySelector('.p-menu__sub');
-    sub.textContent = area.sub ?? '';
+    setText(sub, area.sub ?? '');
     sub.hidden = !area.sub;
-    return node;
   });
-
-  root.querySelector('.p-menu__grid').replaceChildren(...areas);
 }
