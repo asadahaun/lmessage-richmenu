@@ -2054,6 +2054,42 @@
     color: var(--color-error-strong);
   }
 
+  /* 表示・停止の設定：いまの状態と、気をつけること。枠で囲まない（ログ #121） */
+  .p-show__target {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .p-show__done {
+    flex-shrink: 0;
+    color: var(--color-main);
+  }
+
+  .p-show__notes {
+    display: grid;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+    word-break: auto-phrase;
+
+    & strong {
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+
+  /* 注意：赤い文字と、左に「！」。色だけでなく印でも示す */
+  .p-show__warn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-error-strong);
+
+    & .c-icon {
+      flex-shrink: 0;
+    }
+  }
+
   /* ---------- S7 リッチメニュー一覧。項目と並びは今の管理画面のとおり（ログ #73） ---------- */
   .p-list-header {
     display: flex;

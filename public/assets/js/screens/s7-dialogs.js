@@ -62,6 +62,8 @@ function initShow(setup, open) {
     for (const button of dialog.querySelectorAll('[data-show-mode]')) {
       button.setAttribute('aria-pressed', String(button.dataset.showMode === mode));
     }
+    // 「すでに友だち全員に表示しています」の左のチェック（ログ #121）。SVG には .hidden が無いので、属性を付け外しする
+    find('done').toggleAttribute('hidden', !(isDone && isShow));
     if (isDone) {
       find('target').textContent = isShow ? 'すでに友だち全員に表示しています' : 'このメニューは、どの友だちにも表示していません';
     } else {
@@ -73,7 +75,8 @@ function initShow(setup, open) {
     find('replace').hidden = isDone || !isShow || shown || !current;
     find('current').textContent = current?.name ?? '';
     find('unset').hidden = isDone || !isShow || unset.length === 0;
-    find('unset').textContent = `${unset.map((index) => `エリア${index + 1}「${areaName(menu, index)}」`).join('、')}はアクションが未設定です。タップしても何も起きません。`;
+    // どのエリアかは書かず、件数だけ（STEP④・表示前の確認と同じ。ログ #115・#121）
+    find('unset-text').textContent = `アクションが未設定のエリアが${unset.length}件あります`;
     find('stop').hidden = isDone || isShow;
     find('notes').hidden = [find('replace'), find('unset'), find('stop')].every((item) => item.hidden);
 

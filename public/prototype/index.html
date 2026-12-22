@@ -915,13 +915,14 @@
         <button type="button" class="c-segment__item" aria-pressed="true" data-show-mode="show"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#smartphone"></use></svg>表示する</button>
         <button type="button" class="c-segment__item" aria-pressed="false" data-show-mode="stop"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#ban"></use></svg>停止する</button>
       </div>
-      <p data-show-target></p>
-      <ul class="p-confirm__list" role="list" data-show-notes>
+      <!-- すでにその状態なら、左にチェックを添える（ログ #121） -->
+      <p class="p-show__target"><svg class="c-icon p-show__done" aria-hidden="true" data-show-done hidden><use href="../assets/icons/sprite.svg#circle-check"></use></svg><span data-show-target></span></p>
+      <!-- 気をつけること：枠で囲まず、注意は赤い文字と「！」で示す（ログ #121） -->
+      <ul class="p-show__notes" role="list" data-show-notes>
         <li data-show-replace hidden>今表示中の「<span data-show-current></span>」と<strong>入れ替わります</strong></li>
-        <li class="p-confirm__error" data-show-unset hidden></li>
-        <li data-show-stop hidden>友だちのトーク画面から、メニューが消えます</li>
+        <li class="p-show__warn" data-show-unset hidden><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg><span data-show-unset-text></span></li>
+        <li class="p-show__warn" data-show-stop hidden><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>友だちのトーク画面から、メニューが消えます</li>
       </ul>
-      <p class="p-panel-section__note">日時の予約と友だちの絞り込みは、このプロトタイプでは用意していません</p>
     </div>
     <div class="c-modal__footer">
       <button type="button" class="c-button" data-dialog-close>キャンセル</button>
