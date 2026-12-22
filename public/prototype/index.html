@@ -365,85 +365,125 @@
         <section class="l-editor__card" id="screen-s4" data-screen="タップエリアとアクション" hidden aria-labelledby="s4-title">
           <h2 class="l-editor__head" id="s4-title" tabindex="-1">STEP③ タップ時アクションの設定</h2>
           <div class="l-editor__body">
-            <div class="p-workspace">
-              <div class="p-workspace__preview">
-                <figure class="c-phone">
-                  <figcaption class="c-phone__label">プレビュー</figcaption>
-                  <div></div>
-                  <div class="c-phone__menu p-menu p-menu--taps" data-tap-menu><div class="p-menu__grid"></div></div>
-                  <div class="c-phone__bar">◀ お問合せ ／ メニュー ▲</div>
-                </figure>
-                <p class="p-workspace__caption">プレビューのエリアをクリックして選びます。</p>
-              </div>
-              <div class="p-workspace__panel">
-                <section class="p-panel-section" aria-labelledby="s4-status-title">
-                  <h3 class="p-panel-section__title" id="s4-status-title">エリアの設定状況</h3>
-                  <ul class="p-area-status" role="list" data-area-status></ul>
-                </section>
+            <!-- タップエリアはテンプレートで決まっているので、ここでは「どのエリアに何を当てるか」だけを決める。
+                 今の管理画面と同じく、エリアの絵を大きく出して選ぶ（スマホのプレビューは置かない。ログ #109） -->
+            <div class="p-taps">
+              <section class="p-taps__select" aria-labelledby="s4-select-title">
+                <h3 class="p-taps__title" id="s4-select-title">アクションを設定したいエリアを選択</h3>
+                <div class="p-taps__frame">
+                  <div class="p-menu p-menu--taps" data-tap-menu><div class="p-menu__grid"></div></div>
+                </div>
+              </section>
 
-                <section class="p-action" aria-labelledby="s4-action-title">
-                  <div>
-                    <h3 class="p-action__title" id="s4-action-title">エリアタップ時のアクション</h3>
-                    <p class="p-action__note">一度保存した後に変更した場合、タップ回数詳細がリセットされます</p>
+              <section class="p-action" aria-labelledby="s4-action-title">
+                <div>
+                  <h3 class="p-action__title" id="s4-action-title">エリアタップ時のアクション</h3>
+                  <p class="p-action__note">一度保存した後に変更した場合、タップ回数詳細がリセットされます</p>
+                </div>
+                <div class="p-action__box">
+                  <div class="p-action__head">
+                    <h4 class="p-action__area"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg>エリア <span data-area-number></span>（<span data-area-name></span>）</h4>
+                    <button type="button" class="p-action__copy" aria-label="アクションのコピー" title="アクションのコピー" data-action-copy><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#copy"></use></svg></button>
                   </div>
-                  <div class="p-action__box">
-                    <div class="p-action__head">
-                      <h4 class="p-action__area"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg>エリア <span data-area-number></span>（<span data-area-name></span>）</h4>
-                      <button type="button" class="c-button c-button--small p-action__scheme" data-unavailable><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#arrow-left-right"></use></svg>LINE URLスキーム</button>
-                    </div>
-                    <!-- 設定済み：今のアクション -->
-                    <div class="c-notice c-notice--success p-action__current" data-action-current hidden>
-                      <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-check"></use></svg>
-                      <div>
-                        <p class="c-notice__title">設定済み：<span data-action-title></span></p>
-                        <p class="c-notice__text" data-action-detail></p>
+
+                  <!-- エルメアクション／友だちアクション／リッチメニュー切り替え（タブとタイルは今の管理画面のまま。ログ #11） -->
+                  <div data-action-mode="normal">
+                    <div class="p-action__bar">
+                      <div class="c-tabs p-action__tabs" role="tablist" aria-label="アクションの種類" data-action-tabs>
+                        <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-elme" aria-controls="s4-panel-elme" aria-selected="true" data-tab="elme">エルメアクション<span class="p-action__dot" data-tab-dot hidden><span class="c-visually-hidden">（設定あり）</span></span></button>
+                        <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-friend" aria-controls="s4-panel-friend" aria-selected="false" tabindex="-1" data-tab="friend">友だちアクション<span class="p-action__dot" data-tab-dot hidden><span class="c-visually-hidden">（設定あり）</span></span></button>
+                        <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-switch" aria-controls="s4-panel-switch" aria-selected="false" tabindex="-1" data-tab="switch">リッチメニュー切り替え<span class="p-action__dot" data-tab-dot hidden><span class="c-visually-hidden">（設定あり）</span></span></button>
                       </div>
-                      <button type="button" class="c-button c-button--small" data-action-clear>設定を外す</button>
+                      <button type="button" class="c-button c-button--small p-action__mode" data-action-mode-to="scheme"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#arrow-left-right"></use></svg>LINE URLスキーム</button>
                     </div>
 
-                    <!-- 未設定：テンプレートのおすすめ。送るテンプレートはユーザーが選ぶ（ログ #13） -->
-                    <div class="p-suggest" data-action-suggest="template" hidden>
-                      <p class="p-suggest__title">おすすめ：テンプレートを送信（<span data-suggest-name></span>）</p>
-                      <p class="p-suggest__note">「<span data-template-name></span>」で <span data-suggest-label></span> によく使われる設定です。送るテンプレートを選ぶと設定されます。</p>
-                      <div class="p-suggest__actions">
-                        <button type="button" class="c-button c-button--small" data-suggest-apply>テンプレートを選ぶ</button>
-                      </div>
+                    <div class="p-action__panel" id="s4-panel-elme" role="tabpanel" aria-labelledby="s4-tab-elme" data-tab-panel="elme">
+                        <ul class="p-action__tiles" role="list">
+                          <li><button type="button" class="p-action__tile" data-elme-open="template"><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#file-text"></use></svg><span>テンプレートを<br>送信する</span></button></li>
+                          <li><button type="button" class="p-action__tile" data-elme-open="text"><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#send"></use></svg><span>テキストを<br>送信する</span></button></li>
+                          <li><button type="button" class="p-action__tile" data-elme-open="step"><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#clock-arrow-up"></use></svg><span>ステップ配信を<br>開始・停止する</span></button></li>
+                          <li><button type="button" class="p-action__tile" data-elme-open="tag"><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#tag"></use></svg><span>タグを<br>付け・外しする</span></button></li>
+                          <li><button type="button" class="p-action__tile" data-elme-open><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#ellipsis"></use></svg><span>全ての<br>アクションをみる</span></button></li>
+                        </ul>
+                      <ul class="p-action__list" role="list" data-elme-list></ul>
+                      <p class="p-action__empty" data-elme-empty>エルメアクションが登録されていません</p>
                     </div>
 
-                    <!-- 未設定：予約ページのおすすめ。URL は店ごとに違うので、入れてもらうまで未設定のままにする（ログ #56） -->
-                    <form class="p-suggest" data-action-suggest="url" novalidate hidden>
-                      <p class="p-suggest__title">おすすめ：予約ページを開く</p>
-                      <div class="c-field">
-                        <div class="c-field__label-row"><label for="s4-url">予約ページのURL</label></div>
-                        <div class="p-suggest__field">
-                          <input class="c-input" id="s4-url" type="url" placeholder="https://" autocomplete="off" aria-describedby="s4-url-error" data-url-input>
-                          <button class="c-button">設定する</button>
-                        </div>
-                        <div id="s4-url-error" role="alert">
-                          <p class="c-field__error" data-url-error hidden><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>「https://」から始まるURLを入れてください</p>
-                        </div>
+                    <div class="p-action__panel" id="s4-panel-friend" role="tabpanel" aria-labelledby="s4-tab-friend" data-tab-panel="friend" hidden>
+                      <div class="p-action__tools" data-friend-tools hidden>
+                        <button type="button" class="c-button c-button--small" data-friend-clear><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#trash-2"></use></svg>アクション設定を削除</button>
                       </div>
-                    </form>
-
-                    <div class="c-tabs p-action__tabs" role="tablist" aria-label="アクションの種類" data-action-tabs>
-                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-elme" aria-controls="s4-action-panel" aria-selected="true" data-tab="elme">エルメアクション</button>
-                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-friend" aria-controls="s4-action-panel" aria-selected="false" tabindex="-1" data-tab="friend">友だちアクション</button>
-                      <button type="button" class="c-tabs__tab" role="tab" id="s4-tab-switch" aria-controls="s4-action-panel" aria-selected="false" tabindex="-1" data-tab="switch">リッチメニュー切り替え</button>
+                        <ul class="p-action__tiles" role="list">
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-friend="page"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#monitor"></use></svg><span>指定ページを<br>ひらく</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-friend="form"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#clipboard-list"></use></svg><span>回答フォームを<br>ひらく</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-friend="salon"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#calendar-heart"></use></svg><span>サロン予約を<br>ひらく</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-friend="lesson"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#calendar-check"></use></svg><span>レッスン予約を<br>ひらく</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-friend="event"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#flag"></use></svg><span>イベント予約を<br>ひらく</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-friend="shop"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#store"></use></svg><span>商品販売ページを<br>ひらく</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-friend="conversion"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#waypoints"></use></svg><span>コンバージョン<br>登録ページをひらく</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-friend="tel"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#phone"></use></svg><span>電話を<br>かけさせる</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-friend="say"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#message-circle-more"></use></svg><span>テキストを<br>送らせる</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-friend="mail"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#mail"></use></svg><span>メールを<br>送らせる</span></button></li>
+                        </ul>
+                      <div class="c-field p-action__detail" data-friend-detail hidden>
+                        <div class="c-field__label-row"><label for="s4-friend-value" data-friend-label></label></div>
+                        <input class="c-input" id="s4-friend-value" type="text" autocomplete="off" aria-describedby="s4-friend-error" data-friend-input>
+                        <select class="c-input" id="s4-friend-select" data-friend-select hidden></select>
+                        <p class="c-field__error" id="s4-friend-error" data-friend-error hidden><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg><span data-friend-error-text></span></p>
+                      </div>
+                      <p class="p-action__warn" data-friend-warn hidden><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>エルメアクションを併用しない場合、このエリアのタップ回数はカウントされません</p>
+                      <p class="p-action__empty" data-friend-empty>友だちアクションが登録されていません</p>
                     </div>
-                    <div class="p-action__panel" id="s4-action-panel" role="tabpanel" aria-labelledby="s4-tab-elme" data-action-panel>
-                      <div role="status"><p class="p-action__empty p-action__empty--above" data-unavailable-note hidden>このプロトタイプでは、「おすすめ」の設定だけを用意しています</p></div>
-                      <ul class="p-action__tiles" role="list" data-tab-content="elme">
-                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#file-text"></use></svg><span>テンプレートを<br>送信する</span></button></li>
-                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#send"></use></svg><span>テキストを<br>送信する</span></button></li>
-                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#clock-arrow-up"></use></svg><span>ステップ配信を<br>開始・停止する</span></button></li>
-                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#tag"></use></svg><span>タグを<br>付け・外しする</span></button></li>
-                        <li><button type="button" class="p-action__tile" data-unavailable><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#ellipsis"></use></svg><span>全ての<br>アクションをみる</span></button></li>
-                      </ul>
-                      <p class="p-action__empty" data-tab-content="other" hidden>このプロトタイプでは、エルメアクションのタブだけを用意しています</p>
+
+                    <div class="p-action__panel" id="s4-panel-switch" role="tabpanel" aria-labelledby="s4-tab-switch" data-tab-panel="switch" hidden>
+                      <div class="c-segment" role="group" aria-label="リッチメニュー切り替え" data-switch-mode>
+                        <button type="button" class="c-segment__item" data-value="show" aria-pressed="true"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#smartphone"></use></svg>表示する</button>
+                        <button type="button" class="c-segment__item" data-value="stop" aria-pressed="false"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#ban"></use></svg>停止する</button>
+                      </div>
+                      <div class="c-field p-action__detail" data-switch-show>
+                        <div class="c-field__label-row"><label for="s4-switch-menu">表示するリッチメニューを選択</label></div>
+                        <select class="c-input" id="s4-switch-menu" data-switch-menu></select>
+                      </div>
+                      <div class="p-switch-stop" data-switch-stop hidden>
+                        <p class="p-switch-stop__title">リッチメニュー表示停止</p>
+                        <span class="p-switch-stop__image"><svg class="c-icon p-switch-stop__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#ban"></use></svg></span>
+                        <p class="p-switch-stop__note">表示停止は友だち全員が対象です</p>
+                      </div>
+                      <p class="p-action__empty" data-switch-empty>切り替え先のリッチメニューが選択されていません</p>
                     </div>
                   </div>
-                </section>
-              </div>
+
+                  <!-- LINE URLスキーム：エルメ・友だちアクションとは同時に使えないので、まるごと入れ替える -->
+                  <div data-action-mode="scheme" hidden>
+                    <div class="p-action__bar">
+                      <div class="c-tabs p-action__tabs">
+                        <span class="c-tabs__tab" aria-current="true">LINE URLスキーム<span class="p-action__dot" data-scheme-dot hidden><span class="c-visually-hidden">（設定あり）</span></span></span>
+                      </div>
+                      <button type="button" class="c-button c-button--small p-action__mode" data-action-mode-to="normal"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#arrow-left-right"></use></svg>エルメ・友だちアクションを設定する</button>
+                    </div>
+                    <div class="p-action__panel">
+                      <div class="p-action__tools" data-scheme-tools hidden>
+                        <p class="p-action__warn"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>このエリアのタップ回数はカウントされません</p>
+                        <button type="button" class="c-button c-button--small" data-scheme-clear><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#trash-2"></use></svg>LINE URLスキームを削除</button>
+                      </div>
+                        <ul class="p-action__tiles" role="list">
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-scheme="share"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#share-2"></use></svg><span>LINE公式アカウントを<br>シェアする</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-scheme="shareText"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#message-circle-more"></use></svg><span>友だちにテキストを<br>シェアする</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-scheme="camera"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#camera"></use></svg><span>カメラを<br>起動させる</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-scheme="cameraRoll"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#image"></use></svg><span>カメラロールを<br>開かせる</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-scheme="location"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#map-pin"></use></svg><span>位置情報を<br>送らせる</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-scheme="profile"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#smartphone"></use></svg><span>他LINE公式アカウントの<br>プロフィール画面を開く</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-scheme="custom"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#wrench"></use></svg><span>カスタム設定<br>（上級者向け）</span></button></li>
+                        </ul>
+                      <div class="c-field p-action__detail" data-scheme-detail hidden>
+                        <div class="c-field__label-row"><label for="s4-scheme-value" data-scheme-label></label></div>
+                        <input class="c-input" id="s4-scheme-value" type="text" autocomplete="off" data-scheme-input>
+                      </div>
+                      <p class="p-action__empty" data-scheme-empty>LINE URLスキームが登録されていません</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
             </div>
           </div>
           <footer class="l-editor__footer">
@@ -849,6 +889,192 @@
   </form>
 </dialog>
 
+<!-- S4 エルメアクションを決めるポップアップ（今の管理画面の「アクション」。ログ #109）。
+     左で種類を足し、右に足した種類を積み重ねる。開いている1つだけを広げ、ほかは要約の1行に畳む。保存はポップアップの下の端に置く -->
+<dialog class="c-modal c-modal--large p-elme" id="s4-elme-dialog" aria-labelledby="s4-elme-title">
+  <div class="c-modal__header">
+    <h2 class="c-modal__title" id="s4-elme-title">アクション</h2>
+    <form method="dialog"><button class="c-modal__close" aria-label="閉じる"><svg class="c-icon " aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg></button></form>
+  </div>
+  <div class="c-modal__body p-elme__body">
+    <div class="p-elme-menu">
+      <ul class="p-elme-menu__list" role="list">
+        <li><button type="button" class="p-elme-menu__item" aria-pressed="false" data-elme-add="step"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-plus"></use></svg>ステップ</button></li>
+        <li><button type="button" class="p-elme-menu__item" aria-pressed="false" data-elme-add="template"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-plus"></use></svg>テンプレート</button></li>
+        <li><button type="button" class="p-elme-menu__item" aria-pressed="false" data-elme-add="text"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-plus"></use></svg>テキスト</button></li>
+        <li><button type="button" class="p-elme-menu__item" aria-pressed="false" data-elme-add="remind"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-plus"></use></svg>リマインド</button></li>
+        <li><button type="button" class="p-elme-menu__item" aria-pressed="false" data-elme-add="tag"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-plus"></use></svg>タグ</button></li>
+        <li><button type="button" class="p-elme-menu__item" aria-pressed="false" data-elme-add="bookmark"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-plus"></use></svg>ブックマーク</button></li>
+        <li><button type="button" class="p-elme-menu__item" aria-pressed="false" data-elme-add="info"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-plus"></use></svg>友だち情報</button></li>
+        <li><button type="button" class="p-elme-menu__item" aria-pressed="false" data-elme-add="status"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-plus"></use></svg>対応ステータス</button></li>
+        <li><button type="button" class="p-elme-menu__item" aria-pressed="false" data-elme-add="block"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-plus"></use></svg>ブロック</button></li>
+        <li><button type="button" class="p-elme-menu__item" disabled aria-describedby="s4e-ad-note"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-plus"></use></svg>広告コンバージョン</button></li>
+      </ul>
+      <p class="p-elme-menu__note" id="s4e-ad-note">「リッチメニュー」では広告コンバージョンを追加できません。</p>
+    </div>
+    <div class="p-elme-cards" data-elme-cards>
+      <p class="p-elme-cards__empty" data-elme-cards-empty>左から、タップしたときに行うアクションを追加します</p>
+      <section class="p-elme-card" data-elme-card="step" hidden>
+        <div class="p-elme-card__head">
+          <button type="button" class="p-elme-card__toggle" aria-expanded="false" data-elme-toggle><span class="p-elme-card__name" data-open-name="ステップ" data-closed-name="ステップ">ステップ</span><span class="p-elme-card__summary" data-elme-summary></span></button>
+          <span class="p-elme-card__filter">絞込 未設定</span>
+          <button type="button" class="p-elme-card__remove" aria-label="ステップを外す" title="ステップを外す" data-elme-remove><svg class="c-icon c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#trash-2"></use></svg></button>
+        </div>
+        <div class="p-elme-card__body" data-elme-body hidden>
+          <div class="p-elme-field">
+            <p class="p-elme-field__label" id="s4e-step-op">配信設定</p>
+            <select class="c-input" id="s4e-step-op-select" data-elme-field="op" aria-labelledby="s4e-step-op"><option value="start">ステップ配信を開始</option><option value="stop">ステップ配信を停止</option></select>
+          </div>
+          <div class="p-elme-field">
+            <p class="p-elme-field__label" id="s4e-step-name">ステップ選択</p>
+            <select class="c-input" data-elme-field="step" data-elme-options="steps" aria-labelledby="s4e-step-name"></select>
+          </div>
+        </div>
+      </section>
+      <section class="p-elme-card" data-elme-card="template" hidden>
+        <div class="p-elme-card__head">
+          <button type="button" class="p-elme-card__toggle" aria-expanded="false" data-elme-toggle><span class="p-elme-card__name" data-open-name="送信するテンプレート" data-closed-name="テンプレート">テンプレート</span><span class="p-elme-card__summary" data-elme-summary></span></button>
+          <span class="p-elme-card__filter">絞込 未設定</span>
+          <button type="button" class="p-elme-card__remove" aria-label="テンプレートを外す" title="テンプレートを外す" data-elme-remove><svg class="c-icon c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#trash-2"></use></svg></button>
+        </div>
+        <div class="p-elme-card__body" data-elme-body hidden>
+          <div class="p-elme-picker">
+            <p class="p-elme-picker__category" aria-hidden="true" data-elme-category>未分類</p>
+            <div class="p-elme-picker__items" role="radiogroup" aria-label="送信するテンプレート" data-elme-choices="templates" data-elme-field-name="template"></div>
+          </div>
+        </div>
+      </section>
+      <section class="p-elme-card" data-elme-card="text" hidden>
+        <div class="p-elme-card__head">
+          <button type="button" class="p-elme-card__toggle" aria-expanded="false" data-elme-toggle><span class="p-elme-card__name" data-open-name="送信するテキスト" data-closed-name="テキスト">テキスト</span><span class="p-elme-card__summary" data-elme-summary></span></button>
+          <span class="p-elme-card__filter">絞込 未設定</span>
+          <button type="button" class="p-elme-card__remove" aria-label="テキストを外す" title="テキストを外す" data-elme-remove><svg class="c-icon c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#trash-2"></use></svg></button>
+        </div>
+        <div class="p-elme-card__body" data-elme-body hidden>
+          <div class="p-elme-insert">
+            <span class="p-elme-field__label">自動情報挿入</span>
+            <button type="button" class="c-button c-button--small" data-elme-insert="[LINE名]"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#plus"></use></svg>LINE名</button>
+            <button type="button" class="c-button c-button--small" data-elme-insert="[友だち情報]"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#plus"></use></svg>友だち情報</button>
+          </div>
+          <textarea class="c-input p-elme-text" maxlength="5000" rows="4" aria-label="送信するテキスト" data-elme-field="text"></textarea>
+          <p class="p-elme-count"><span data-elme-count>0</span>/5,000</p>
+        </div>
+      </section>
+      <section class="p-elme-card" data-elme-card="remind" hidden>
+        <div class="p-elme-card__head">
+          <button type="button" class="p-elme-card__toggle" aria-expanded="false" data-elme-toggle><span class="p-elme-card__name" data-open-name="リマインド" data-closed-name="リマインド">リマインド</span><span class="p-elme-card__summary" data-elme-summary></span></button>
+          <span class="p-elme-card__filter">絞込 未設定</span>
+          <button type="button" class="p-elme-card__remove" aria-label="リマインドを外す" title="リマインドを外す" data-elme-remove><svg class="c-icon c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#trash-2"></use></svg></button>
+        </div>
+        <div class="p-elme-card__body" data-elme-body hidden>
+          <div class="p-elme-field">
+            <p class="p-elme-field__label" id="s4e-remind-op">配信設定</p>
+            <select class="c-input" id="s4e-remind-op-select" data-elme-field="op" aria-labelledby="s4e-remind-op"><option value="start">リマインド配信を開始</option><option value="stop">リマインド配信を停止</option></select>
+          </div>
+          <div class="p-elme-field">
+            <p class="p-elme-field__label" id="s4e-remind-name">リマインド選択</p>
+            <select class="c-input" data-elme-field="remind" data-elme-options="reminds" aria-labelledby="s4e-remind-name"></select>
+          </div>
+          <div class="p-elme-field">
+            <p class="p-elme-field__label" id="s4e-remind-end">配信終了日時</p>
+            <div class="p-elme-datetime"><input class="c-input" type="date" aria-label="配信終了日" data-elme-field="endDate"><input class="c-input" type="time" aria-label="配信終了時刻" data-elme-field="endTime"><span>に配信終了</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="p-elme-card" data-elme-card="tag" hidden>
+        <div class="p-elme-card__head">
+          <button type="button" class="p-elme-card__toggle" aria-expanded="false" data-elme-toggle><span class="p-elme-card__name" data-open-name="タグ" data-closed-name="タグ">タグ</span><span class="p-elme-card__summary" data-elme-summary></span></button>
+          <span class="p-elme-card__filter">絞込 未設定</span>
+          <button type="button" class="p-elme-card__remove" aria-label="タグを外す" title="タグを外す" data-elme-remove><svg class="c-icon c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#trash-2"></use></svg></button>
+        </div>
+        <div class="p-elme-card__body" data-elme-body hidden>
+          <div class="p-elme-picker">
+            <p class="p-elme-picker__category" aria-hidden="true" data-elme-category>未分類</p>
+            <div class="p-elme-picker__items" role="radiogroup" aria-label="タグ" data-elme-choices="tags" data-elme-field-name="tag"></div>
+          </div>
+          <div class="p-elme-field">
+            <p class="p-elme-field__label" id="s4e-tag-op">タグ操作</p>
+            <select class="c-input" id="s4e-tag-op-select" data-elme-field="op" aria-labelledby="s4e-tag-op"><option value="add">つける</option><option value="remove">外す</option></select>
+          </div>
+        </div>
+      </section>
+      <section class="p-elme-card" data-elme-card="bookmark" hidden>
+        <div class="p-elme-card__head">
+          <button type="button" class="p-elme-card__toggle" aria-expanded="false" data-elme-toggle><span class="p-elme-card__name" data-open-name="ブックマーク" data-closed-name="ブックマーク">ブックマーク</span><span class="p-elme-card__summary" data-elme-summary></span></button>
+          <span class="p-elme-card__filter">絞込 未設定</span>
+          <button type="button" class="p-elme-card__remove" aria-label="ブックマークを外す" title="ブックマークを外す" data-elme-remove><svg class="c-icon c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#trash-2"></use></svg></button>
+        </div>
+        <div class="p-elme-card__body" data-elme-body hidden>
+          <div class="p-elme-radios" role="radiogroup"><label class="p-elme-radio"><input type="radio" name="s4e-bookmark" value="add" data-elme-field="op"><span>ブックマークする</span></label><label class="p-elme-radio"><input type="radio" name="s4e-bookmark" value="remove" data-elme-field="op"><span>ブックマークを外す</span></label></div>
+        </div>
+      </section>
+      <section class="p-elme-card" data-elme-card="info" hidden>
+        <div class="p-elme-card__head">
+          <button type="button" class="p-elme-card__toggle" aria-expanded="false" data-elme-toggle><span class="p-elme-card__name" data-open-name="友だち情報" data-closed-name="友だち情報">友だち情報</span><span class="p-elme-card__summary" data-elme-summary></span></button>
+          <span class="p-elme-card__filter">絞込 未設定</span>
+          <button type="button" class="p-elme-card__remove" aria-label="友だち情報を外す" title="友だち情報を外す" data-elme-remove><svg class="c-icon c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#trash-2"></use></svg></button>
+        </div>
+        <div class="p-elme-card__body" data-elme-body hidden>
+          <div class="p-elme-field">
+            <p class="p-elme-field__label" id="s4e-info">友だち情報選択</p>
+            <select class="c-input" data-elme-field="info" data-elme-options="infos" aria-labelledby="s4e-info"></select>
+          </div>
+        </div>
+      </section>
+      <section class="p-elme-card" data-elme-card="status" hidden>
+        <div class="p-elme-card__head">
+          <button type="button" class="p-elme-card__toggle" aria-expanded="false" data-elme-toggle><span class="p-elme-card__name" data-open-name="対応ステータス" data-closed-name="対応ステータス">対応ステータス</span><span class="p-elme-card__summary" data-elme-summary></span></button>
+          <span class="p-elme-card__filter">絞込 未設定</span>
+          <button type="button" class="p-elme-card__remove" aria-label="対応ステータスを外す" title="対応ステータスを外す" data-elme-remove><svg class="c-icon c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#trash-2"></use></svg></button>
+        </div>
+        <div class="p-elme-card__body" data-elme-body hidden>
+          <div class="p-elme-field">
+            <p class="p-elme-field__label" id="s4e-status-op">対応ステータス設定</p>
+            <select class="c-input" id="s4e-status-op-select" data-elme-field="op" aria-labelledby="s4e-status-op"><option value="add">ステータスをつける</option><option value="remove">ステータスを外す</option></select>
+          </div>
+          <div class="p-elme-field">
+            <p class="p-elme-field__label" id="s4e-status">対応ステータス選択</p>
+            <select class="c-input" data-elme-field="status" data-elme-options="statuses" aria-labelledby="s4e-status"></select>
+          </div>
+        </div>
+      </section>
+      <section class="p-elme-card" data-elme-card="block" hidden>
+        <div class="p-elme-card__head">
+          <button type="button" class="p-elme-card__toggle" aria-expanded="false" data-elme-toggle><span class="p-elme-card__name" data-open-name="ブロック・非表示" data-closed-name="ブロック">ブロック</span><span class="p-elme-card__summary" data-elme-summary></span></button>
+          <span class="p-elme-card__filter">絞込 未設定</span>
+          <button type="button" class="p-elme-card__remove" aria-label="ブロックを外す" title="ブロックを外す" data-elme-remove><svg class="c-icon c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#trash-2"></use></svg></button>
+        </div>
+        <div class="p-elme-card__body" data-elme-body hidden>
+          <div class="p-elme-radios" role="radiogroup"><label class="p-elme-radio"><input type="radio" name="s4e-block" value="block" data-elme-field="op"><span>ブロックする</span></label><label class="p-elme-radio"><input type="radio" name="s4e-block" value="unblock" data-elme-field="op"><span>ブロック解除</span></label><label class="p-elme-radio"><input type="radio" name="s4e-block" value="show" data-elme-field="op"><span>表示</span></label><label class="p-elme-radio"><input type="radio" name="s4e-block" value="hide" data-elme-field="op"><span>非表示</span></label></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="c-modal__footer">
+    <button type="button" class="c-button" data-elme-cancel>キャンセル</button>
+    <button type="button" class="c-button c-button--primary" data-elme-save>保存</button>
+  </div>
+</dialog>
+
+<!-- S4 アクションのコピー：このエリアのアクションを、ほかのエリアにも当てる -->
+<dialog class="c-modal" id="s4-copy-dialog" aria-labelledby="s4-copy-title">
+  <div class="c-modal__header">
+    <h2 class="c-modal__title" id="s4-copy-title">アクションのコピー</h2>
+    <form method="dialog"><button class="c-modal__close" aria-label="閉じる"><svg class="c-icon " aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg></button></form>
+  </div>
+  <div class="c-modal__body">
+    <p>エリア <span data-copy-from></span> のアクションを、選んだエリアにも設定します。すでに設定してあるアクションは置きかわります。</p>
+    <fieldset class="p-copy-list">
+      <legend class="c-visually-hidden">コピーするエリア</legend>
+      <div class="p-copy-list__items" data-copy-list></div>
+    </fieldset>
+  </div>
+  <div class="c-modal__footer">
+    <button type="button" class="c-button" data-copy-cancel>キャンセル</button>
+    <button type="button" class="c-button c-button--primary" data-copy-apply>コピーする</button>
+  </div>
+</dialog>
+
 <dialog class="c-modal" id="list-actions" aria-labelledby="list-actions-title">
   <div class="c-modal__header">
     <h2 class="c-modal__title" id="list-actions-title">設定済みアクション</h2>
@@ -946,14 +1172,10 @@
   </label>
 </template>
 
-<template id="tpl-area-status">
-  <li>
-    <button type="button" class="p-area-status__item" aria-pressed="false">
-      <span class="p-area-status__name"><span class="p-area-status__number"></span><span data-name></span></span>
-      <span class="p-area-status__state"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href=""></use></svg><span data-state></span></span>
-    </button>
-  </li>
-</template>
+<!-- S4 のひな形（s4-area.js。ログ #109） -->
+<template id="tpl-elme-choice"><label class="p-elme-radio"><input type="radio"><span></span></label></template>
+<template id="tpl-elme-row"><li><button type="button" class="p-action__row"><span class="p-action__row-name"></span><span class="p-action__row-summary"></span><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></button></li></template>
+<template id="tpl-copy-area"><label class="p-copy-list__item"><input type="checkbox"><span class="p-copy-list__name"></span><span class="p-copy-list__state"></span></label></template>
 
 <!-- S7 の一覧の1行 -->
 <template id="tpl-menu-row">
@@ -989,7 +1211,7 @@
 <!-- S7 の「設定済みアクション」の1行 -->
 <template id="tpl-set-action">
   <li class="p-set-actions__item">
-    <span class="p-area-status__number" data-number></span>
+    <span class="p-set-actions__number" data-number></span>
     <span class="p-set-actions__name" data-name></span>
     <span class="p-set-actions__text"><span data-title></span><small class="p-set-actions__detail" data-detail></small></span>
   </li>

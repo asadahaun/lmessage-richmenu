@@ -751,43 +751,55 @@
     background: linear-gradient(var(--color-preview-dim), var(--color-preview-dim)), var(--menu-color);
   }
 
-  /* S4 で選んでいるエリア：緑の枠。名前は右のパネルの見出しに文字で出す（色だけで示さない。ログ #55） */
-  :where(.p-menu--taps) .p-menu__area[data-selected] {
-    outline: var(--border-w-strong) solid var(--color-main);
-    outline-offset: calc(var(--border-w-strong) * -1);
-  }
-
-  /* ---------- S4 タップエリア：暗い膜をかけず、細い枠と小さな番号で示す（課題2、docs/05 の6章） ---------- */
+  /* ---------- S4 エリアの絵：今の管理画面と同じく、エリアに膜を重ね、大きな番号を出す（ログ #109） ----------
+     選んでいるエリアは緑の膜に番号だけ、ほかは灰色の膜に番号と「未設定」か「設定済み」（文字でも示す）。
+     番号と文字の大きさはメニュー画像の幅から決める（cqi。メニュー画像の中は12px未満も可） */
   .p-menu--taps .p-menu__area {
-    outline: var(--border-w) solid var(--color-main);
-    outline-offset: calc(var(--border-w) * -1);
     cursor: pointer;
 
-    /* 番号は左上の角に小さく置き、アイコンと文字にかぶせない */
     &::after {
       content: attr(data-number);
       position: absolute;
-      inset: 0 auto auto 0;
-      padding: 0 var(--space-1);
-      border-radius: 0 0 var(--radius-sm) 0;
-      background: var(--color-main-strong);
+      inset: 0;
+      z-index: 1;
+      display: grid;
+      place-content: center;
+      padding-block-end: calc(var(--menu-gap) * 3);
+      background: var(--color-tap-unset);
       color: var(--color-white);
-      font: var(--font-weight-medium) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+      font: var(--font-weight-semibold) 9cqi / 1 var(--font-family);
     }
 
-    /* 未設定：赤の点線（色だけに頼らず、線の形でも分ける） */
-    &[data-status="unset"]:not([data-selected]) {
-      outline: var(--border-w-strong) dashed var(--color-error);
-      outline-offset: calc(var(--border-w-strong) * -1);
-
-      &::after {
-        background: var(--color-error-strong);
-      }
+    &::before {
+      content: attr(data-label);
+      position: absolute;
+      inset: auto 0 22% 0;
+      z-index: 2;
+      color: var(--color-white);
+      font: var(--font-weight-semibold) 3.6cqi / 1.2 var(--font-family);
+      text-align: center;
     }
 
-    &:hover {
-      outline-width: var(--border-w-strong);
-      outline-offset: calc(var(--border-w-strong) * -1);
+    &[data-status="set"]::after {
+      background: var(--color-tap-set);
+    }
+
+    &[data-selected]::after {
+      padding-block-end: 0;
+      background: var(--color-tap-selected);
+    }
+
+    &:hover::after {
+      background: var(--color-tap-hover);
+    }
+
+    &[data-selected]:hover::after {
+      background: var(--color-tap-selected);
+    }
+
+    &:focus-visible {
+      outline: var(--border-w-strong) solid var(--color-white);
+      outline-offset: calc(var(--border-w-strong) * -2);
     }
   }
 
@@ -1034,83 +1046,34 @@
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 
-  /* ---------- S4 タップエリアとアクション ---------- */
-  /* エリアの設定状況：横一列に並べ、各カードが均等に伸びる（docs/05 の8章）。
-     ボタン6つのベーシックだけは、一列だと「未設定」も読めない幅になるため、メニュー画像と同じ3列×2段にする（ログ #39） */
-  .p-area-status {
+  /* ---------- S4 タップエリアとアクション（ログ #109） ---------- */
+  .p-taps {
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: var(--space-2);
+    gap: var(--space-6);
     max-width: var(--panel-max-w);
-    padding: 0;
-    list-style: none;
-
-    &[data-layout="basic"] {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-auto-flow: row;
-    }
   }
 
-  .p-area-status__item {
+  .p-taps__select {
     display: grid;
-    justify-items: start;
-    width: 100%;
-    height: 100%;
-    padding: var(--space-2); /* 1024で4つ並べても「設定済み」が1行に収まるように */
-    border: var(--border-w) solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-white);
-    text-align: start;
-    cursor: pointer;
-
-    &:hover {
-      border-color: var(--color-text-sub);
-    }
-
-    &[data-status="unset"] {
-      border-color: var(--color-error);
-      background: var(--color-error-weak);
-    }
-
-    /* 選んでいるエリア：選択カードと同じ「緑の枠2px＋メイン弱の背景」（docs/05 の1章） */
-    &[aria-pressed="true"] {
-      border-color: var(--color-main);
-      box-shadow: 0 0 0 var(--border-w) var(--color-main);
-      background: var(--color-main-weak);
-    }
+    gap: var(--space-3);
   }
 
-  /* 長いボタン名（「ご予約・お申込み」など）は末尾を … で切る */
-  .p-area-status__name {
-    max-width: 100%;
-    overflow: hidden;
-    font-weight: var(--font-weight-medium);
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .p-taps__title {
+    font-weight: var(--font-weight-semibold);
   }
 
-  .p-area-status__number {
-    margin-inline-end: var(--space-1);
-  }
-
-  .p-area-status__state {
-    display: flex;
-    align-items: center;
-    gap: var(--space-1);
-    white-space: nowrap;
-    color: var(--color-main-strong);
-    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
-
-    [data-status="unset"] > & {
-      color: var(--color-error-strong);
-    }
+  /* エリアの絵：灰色の地に置いて、今の管理画面と同じ大きさで出す */
+  .p-taps__frame {
+    justify-self: start;
+    width: var(--tap-select-w);
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-section);
   }
 
   .p-action {
     display: grid;
     gap: var(--space-2);
-    max-width: var(--panel-max-w); /* 上の「エリアの設定状況」と、右端をそろえる */
   }
 
   .p-action__title {
@@ -1128,12 +1091,6 @@
     border: var(--border-w) solid var(--color-border);
     border-radius: var(--radius-md);
     overflow: hidden;
-
-    /* おすすめと設定済みは、タイルより上に置く。下だと、ノートPCの高さでは見えない（ログ #65） */
-    & > .c-notice,
-    & > .p-suggest {
-      margin: var(--space-3) var(--space-4) var(--space-1);
-    }
   }
 
   .p-action__head {
@@ -1153,9 +1110,52 @@
     font-weight: var(--font-weight-medium);
   }
 
-  .p-action__scheme {
+  /* アクションのコピー：アイコンだけのボタン（名前はホバーと読み上げで出す） */
+  .p-action__copy {
+    display: grid;
+    place-items: center;
+    width: var(--control-h-sm);
+    height: var(--control-h-sm);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--color-text);
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  /* タブの帯：左にタブ、右に「⇄ LINE URLスキーム」 */
+  .p-action__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-4);
+    border-bottom: var(--border-w) solid var(--color-border);
+
+    & .c-tabs {
+      border-bottom: 0;
+    }
+  }
+
+  .p-action__mode {
     border-color: var(--color-main);
     color: var(--color-main-strong);
+  }
+
+  /* そのタブに決まったアクションがある：タブの名前の右上に緑の点（読み上げでは「設定あり」） */
+  .p-action__dot {
+    display: inline-block;
+    width: var(--space-2);
+    height: var(--space-2);
+    margin-inline: var(--space-1) 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-main);
+    vertical-align: super;
   }
 
   /* 設定パネルは1280で約440pxしかないため、タブの左右の余白を8に詰め、列の余白はなくして1行に収める。
@@ -1170,6 +1170,7 @@
 
   .p-action__panel {
     padding: var(--space-3) var(--space-4);
+    background: var(--color-bg-section);
   }
 
   .p-action__tiles {
@@ -1196,54 +1197,419 @@
     &:hover {
       background: var(--color-bg-hover);
     }
+
+    /* 選んでいる友だちアクション・LINE URLスキーム：緑の枠と文字、右上にチェック */
+    &[aria-pressed="true"] {
+      border-color: var(--color-main);
+      background: var(--color-main-weak);
+      color: var(--color-main-strong);
+      font-weight: var(--font-weight-semibold);
+
+      & .p-action__tile-check {
+        visibility: visible;
+      }
+    }
+  }
+
+  .p-action__tile {
+    position: relative;
+  }
+
+  .p-action__tile-check {
+    position: absolute;
+    inset: calc(var(--space-2) * -1) calc(var(--space-2) * -1) auto auto;
+    padding: var(--space-1);
+    border-radius: var(--radius-pill);
+    background: var(--color-main);
+    color: var(--color-white);
+    visibility: hidden;
+  }
+
+  .p-action__panel {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  /* タイルの上の道具（「アクション設定を削除」など）と注意 */
+  .p-action__tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+
+    & > .c-button:only-child {
+      margin-inline: auto 0;
+    }
+  }
+
+  .p-action__warn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-error-strong);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-action__detail {
+    max-width: var(--form-max-w);
+  }
+
+  /* 決めたエルメアクションの要約の行。押すと、その種類を広げてポップアップを開く */
+  .p-action__list {
+    display: grid;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .p-action__row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: var(--control-h-md);
+    padding: 0 var(--space-3);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    text-align: start;
+
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  .p-action__row-name {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .p-action__row-summary,
+  .p-elme-card__summary {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    /* まだ中身を決めていない：補足の色で「未設定」 */
+    &[data-unset] {
+      color: var(--color-error-strong);
+    }
+  }
+
+  /* リッチメニュー表示停止の絵 */
+  .p-switch-stop {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+    justify-self: start;
+    width: var(--tap-select-w);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-section);
+    text-align: center;
+  }
+
+  .p-switch-stop__image {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    background: var(--color-fill-disabled);
+    color: var(--color-text-sub);
+  }
+
+  .p-switch-stop__icon {
+    width: var(--icon-tile);
+    height: var(--icon-tile);
+  }
+
+  .p-switch-stop__note {
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  /* ---------- S4 エルメアクションのポップアップ（今の管理画面の「アクション」。ログ #109） ---------- */
+  .p-elme__body {
+    grid-template-columns: var(--elme-menu-w) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+  }
+
+  .p-elme-menu {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .p-elme-menu__list {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .p-elme-menu__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    min-height: var(--control-h-md);
+    padding: 0 var(--space-3);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    font-weight: var(--font-weight-medium);
+    text-align: start;
+
+    &:hover:not(:disabled) {
+      background: var(--color-bg-hover);
+    }
+
+    /* 足してある種類：緑の地に白い文字 */
+    &[aria-pressed="true"] {
+      border-color: var(--color-main);
+      background: var(--color-main);
+      color: var(--color-white);
+
+      &:hover {
+        background: var(--color-main-strong);
+      }
+    }
+
+    &:disabled {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  .p-elme-menu__note {
+    color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  /* 右側：足した種類を積み重ねる。高さはそろえ、中だけをスクロールする */
+  .p-elme-cards {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    height: var(--elme-cards-h);
+    padding: var(--space-1);
+    overflow-y: auto;
+  }
+
+  .p-elme-cards__empty {
+    padding: var(--space-6) var(--space-3);
+    color: var(--color-text-sub);
+    text-align: center;
+  }
+
+  .p-elme-card {
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+
+    /* 広げている1つ：緑の枠 */
+    &[data-open] {
+      border-color: var(--color-main);
+      box-shadow: 0 0 0 var(--border-w) var(--color-main);
+    }
+  }
+
+  .p-elme-card__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .p-elme-card__toggle {
+    display: grid;
+    flex: 1;
+    grid-template-columns: var(--elme-name-w) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+    min-height: var(--control-h-sm);
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: start;
+  }
+
+  .p-elme-card__name {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .p-elme-card__filter {
+    flex: none;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-section);
+    color: var(--color-text-sub);
+    font: var(--font-weight-medium) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  .p-elme-card__remove {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--control-h-sm);
+    height: var(--control-h-sm);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--color-text-sub);
+
+    &:hover {
+      background: var(--color-bg-hover);
+      color: var(--color-error-strong);
+    }
+  }
+
+  .p-elme-card__body {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0 var(--space-3) var(--space-3);
+  }
+
+  .p-elme-field {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .p-elme-field__label {
+    color: var(--color-text-sub);
+    font: var(--font-weight-medium) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+  }
+
+  /* テンプレートとタグ：左に分類、右に選ぶもの（今の管理画面と同じ2つの列） */
+  .p-elme-picker {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: var(--elme-picker-h);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .p-elme-picker__category {
+    align-self: start;
+    margin: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-main);
+    color: var(--color-white);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .p-elme-picker__items {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    border-inline-start: var(--border-w) solid var(--color-border);
+  }
+
+  .p-elme-radios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+  }
+
+  .p-elme-radio {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+
+    & input {
+      accent-color: var(--color-main);
+    }
+
+    .p-elme-picker__items & {
+      padding: var(--space-1) var(--space-2);
+      border: var(--border-w) solid var(--color-border);
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  .p-elme-insert {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .p-elme-text {
+    min-height: var(--elme-text-h);
+    padding: var(--space-2) var(--space-3);
+    resize: vertical;
+  }
+
+  .p-elme-count {
+    color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .p-elme-datetime {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+
+    & .c-input {
+      width: auto;
+    }
+  }
+
+  /* ---------- S4 アクションのコピー（モーダル） ---------- */
+  .p-copy-list {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .p-copy-list__items {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .p-copy-list__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+
+    & input {
+      accent-color: var(--color-main);
+    }
+
+    &:has(:checked) {
+      border-color: var(--color-main);
+      background: var(--color-main-weak);
+    }
+  }
+
+  .p-copy-list__state {
+    color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 
   .p-action__empty {
     word-break: auto-phrase;
     padding: var(--space-3);
     border-radius: var(--radius-sm);
-    background: var(--color-bg-section);
+    background: var(--color-white); /* 灰色のパネルの上に、白い帯で出す（今の管理画面と同じ） */
     text-align: center;
-
-    /* タイルのすぐ上に出すとき。下だと、低い画面ではフッターに隠れて見えない */
-    &.p-action__empty--above {
-      margin-block-end: var(--space-2);
-    }
-  }
-
-  /* おすすめ：点線の枠で「まだ決まっていない提案」であることを示す（docs/04 の S4） */
-  .p-suggest {
-    display: grid;
-    gap: var(--space-1);
-    padding: var(--space-3);
-    border: var(--border-w) dashed var(--color-main);
-    border-radius: var(--radius-md);
-    background: var(--color-main-weak);
-  }
-
-  .p-suggest__title {
-    font-weight: var(--font-weight-medium);
-  }
-
-  .p-suggest__note {
-    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
-    color: var(--color-text-sub);
-  }
-
-  .p-suggest__field {
-    display: flex;
-    gap: var(--space-2);
-
-    & .c-button {
-      flex: none; /* 「設定する」が折り返さないように */
-    }
-  }
-
-  .p-suggest__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-block-start: var(--space-1);
   }
 
   /* ---------- S5 詳細設定 ---------- */
@@ -1787,6 +2153,10 @@
     &[data-status="unset"] {
       color: var(--color-error-strong);
     }
+  }
+
+  .p-set-actions__number {
+    font-weight: var(--font-weight-medium);
   }
 
   .p-set-actions__name {

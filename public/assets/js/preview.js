@@ -1,6 +1,8 @@
 // メニュー画像の描画。スマホプレビューとテンプレートのサムネイルで同じものを使う。
 // HTML を文字列で組み立てず、index.html の <template> を複製して、属性と textContent だけを書き換える（docs/07）。
 // 大きさは CSS のコンテナ単位（cqi）で決まるので、置く場所の幅に合わせて文字もアイコンも縮む。
+import { isActionSet } from './actions.js';
+
 export const SPRITE = '../assets/icons/sprite.svg';
 const areaTemplate = document.getElementById('tpl-menu-area');
 
@@ -58,7 +60,7 @@ export function renderMenu(root, menu, { selected = null, taps = false } = {}) {
     node.toggleAttribute('data-selected', selected === index || (selected === 'buttons' && area.kind === 'button'));
     if (taps) {
       node.dataset.number = String(index + 1);
-      node.dataset.status = area.action ? 'set' : 'unset';
+      node.dataset.status = isActionSet(area.action) ? 'set' : 'unset';
     }
     paintColor(node.querySelector('.p-menu__fg'), area.colors.fg);
     paintColor(node.querySelector('.p-menu__icon'), area.colors.icon ?? area.colors.fg); // アイコンだけ別の色にできる（ログ #99）

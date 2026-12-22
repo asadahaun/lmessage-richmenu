@@ -100,6 +100,16 @@
     cursor: pointer;
   }
 
+  /* ---------- 読み上げだけで伝える文字（画面には出さない） ---------- */
+  .c-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   /* ---------- 入力欄（ラベル行＋入力） ---------- */
   .c-field {
     display: grid;

@@ -1,5 +1,6 @@
 // 保存して友だちに表示する流れ（S5 → S6 → S7）で共通に使う、ルールによるチェックと表示の操作。
 // 判定はルールだけで、AIは使わない（意思決定ログ #6）。
+import { templateCount } from './actions.js';
 import { areaName, unsetAreas } from './templates.js';
 import { menuName, restoredText, saveMenu } from './library.js';
 import { getState, setState } from './state.js';
@@ -14,7 +15,7 @@ export function publishChecks() {
   return {
     unset,
     unsetLabel: unset.map((index) => `エリア${index + 1}「${areaName(menu, index)}」`).join('、'),
-    templates: menu ? menu.areas.filter((area) => area.action?.type === 'template').length : 0,
+    templates: menu ? templateCount(menu) : 0,
     replaces: published && published.id !== editingId ? published.name : null,
   };
 }

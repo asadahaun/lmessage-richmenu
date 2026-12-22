@@ -1,8 +1,9 @@
 // 業種別テンプレートのデータ（docs/04 の S1・S2）。
 // テンプレートの色は tokens.css の --menu-color-* の名前（data-color の値）で持つ。利用者が自由に選んだ色は '#rrggbb'（preview.js の paintColor。ログ #102）。
-// initial：そのエリアのおすすめ。'url' は「予約ページを開く（STEP③でURLを入れる）」、'suggest' は「STEP③でおすすめを表示」。
+// initial：そのエリアの役目。'url' は予約ページを開くエリア、'suggest' はそれ以外。テンプレートを替えたときに、同じ役目のエリアへアクションを引き継ぐ目印にだけ使う（おすすめは出さない。ログ #109）。
 // 送信先のテンプレートは決めない（新しいアカウントには送るものがまだないため。意思決定ログ #13）。
 // 業種と型の並びとラベルは index.html の S1 に書いてある。
+import { isActionSet } from './actions.js';
 
 export const LAYOUT_NAMES = { natural: 'ナチュラル', basic: 'ベーシック', reserve: '予約重視' };
 export const INDUSTRY_NAMES = {
@@ -202,19 +203,12 @@ export function areaName(menu, index) {
   return area.label || `ボタン${buttonNumber(menu, index)}`;
 }
 
-// おすすめで送るテンプレートの名前。サブテキスト（「お店の紹介」など）があればそれ、なければメインテキスト
+// 見本のメニューで送るテンプレートの名前。サブテキスト（「お店の紹介」など）があればそれ、なければメインテキスト
 export function suggestedTemplate(area) {
   return area.sub || area.label;
 }
 
-// 設定したアクションの説明（S4 の「設定済み」と、S7 の「設定済みアクション」）
-export function describeAction({ action }) {
-  return action.type === 'url'
-    ? { title: '予約ページを開く', detail: action.url }
-    : { title: `テンプレート「${action.template}」を送信する`, detail: 'タップすると、このテンプレートがトークに届きます' };
-}
-
 // アクションが未設定のエリアの番号の一覧（S4 の初期の選択、S5・S6 のチェックで使う）
 export function unsetAreas(menu) {
-  return [...menu.areas.keys()].filter((index) => !menu.areas[index].action);
+  return [...menu.areas.keys()].filter((index) => !isActionSet(menu.areas[index].action));
 }
