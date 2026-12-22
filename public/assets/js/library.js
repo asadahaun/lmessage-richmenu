@@ -35,7 +35,7 @@ export function hasUnsavedChanges() {
 
 // 編集中の中身を一覧に入れる。isDraft：友だちにはまだ表示していない変更があるか
 export function saveMenu({ isDraft }) {
-  const { editingId, industry, layout, name, folderId, addToTop, menu, edits, settings, reachedStep, library } = getState();
+  const { editingId, industry, template, name, folderId, addToTop, menu, edits, settings, reachedStep, library } = getState();
   const id = editingId ?? `menu-${Date.now()}`;
   const item = {
     id,
@@ -44,7 +44,7 @@ export function saveMenu({ isDraft }) {
     created: findMenu(id)?.created ?? today(),
     updated: today(),
     isDraft,
-    content: structuredClone({ industry, layout, name, menu, edits, settings, reachedStep }),
+    content: structuredClone({ industry, template, name, menu, edits, settings, reachedStep }),
   };
   // 初めて保存するときは、S1 の「フォルダ内の一番上に追加する」を外していれば一番下に入れる（ログ #88）
   const others = library.filter((entry) => entry.id !== id);

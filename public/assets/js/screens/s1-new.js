@@ -4,10 +4,23 @@
 import { startNew } from '../library.js';
 import { renderMenu } from '../preview.js';
 import { setState, subscribe } from '../state.js';
-import { buildChoice } from '../templates.js';
+import { buildTemplate, templatesOf } from '../templates.js';
 
 // ここから戻ってきたときは、入れた中身を残す（ブラウザの「戻る」で作成ページから戻ったとき）
 const BACK_FROM = new Set(['s2', 'e0', 'e1']);
+
+// 絵の中のメニュー画像。data-new-thumb が数字なら、その業種の何番目のテンプレート、ほかはテンプレートの id（アップロードの絵は業種によらない）。
+// data-demo-recolor があれば、ボタンをその色にする（「色が変わる」の絵）
+function demoMenu(industry, { newThumb, demoRecolor }) {
+  const id = /^\d$/.test(newThumb) ? templatesOf(industry)[Number(newThumb)].id : newThumb;
+  const menu = buildTemplate(id);
+  if (demoRecolor) {
+    for (const area of menu.areas) {
+      if (area.kind === 'button') area.colors = { bg: demoRecolor, fg: 'white', icon: 'white', border: 'white' };
+    }
+  }
+  return menu;
+}
 
 export function initNewDialog() {
   const dialog = document.getElementById('screen-s1');
@@ -46,7 +59,7 @@ export function initNewDialog() {
     // 絵の中のメニュー画像は、選んでいる業種のもの（業種が変わったときだけ描き直す）
     if (industry !== renderedIndustry) {
       for (const thumb of thumbs) {
-        renderMenu(thumb, buildChoice(industry, { layout: thumb.dataset.newThumb, palette: thumb.dataset.palette ?? null }));
+        renderMenu(thumb, demoMenu(industry, thumb.dataset));
       }
       renderedIndustry = industry;
     }

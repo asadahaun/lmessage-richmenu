@@ -26,6 +26,12 @@ export function setAttr(el, name, value) {
   if (el.getAttribute(name) !== value) el.setAttribute(name, value);
 }
 
+// data-* を、値があれば付け、無ければ外す（変わったときだけ）
+function setData(el, key, value) {
+  if (value === null || value === undefined) delete el.dataset[key];
+  else if (el.dataset[key] !== value) el.dataset[key] = value;
+}
+
 // 文字も、変わったときだけ書き換える
 export function setText(el, text) {
   if (el.textContent !== text) el.textContent = text;
@@ -37,6 +43,13 @@ export function setText(el, text) {
 // エリアの数が同じなら、前に作った要素をそのまま使い、属性と文字だけを書き換える（作り直すと絵がチカチカする。ログ #107）
 export function renderMenu(root, menu, { selected = null, taps = false } = {}) {
   root.dataset.layout = menu.layout;
+  // テンプレートの見た目：背景の絵、写真の上の看板の出し方と位置、文字の形、飾り（templates.js の TEMPLATES）
+  setData(root, 'photo', menu.photo);
+  setData(root, 'headStyle', menu.headStyle);
+  setData(root, 'headPlace', menu.headPlace);
+  setData(root, 'fontHead', menu.font.head);
+  setData(root, 'fontLabel', menu.font.label);
+  setData(root, 'deco', menu.deco);
   paintColor(root, menu.bg);
   root.toggleAttribute('data-selected', selected === 'bg');
   root.toggleAttribute('data-has-selection', selected !== null); // S2 は、選んでいる部品のほかを薄く暗くする（ログ #99）

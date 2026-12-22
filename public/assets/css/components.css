@@ -591,6 +591,15 @@
   [data-color="gold"]       { --menu-color: var(--menu-color-gold);       --menu-on-color: var(--menu-color-ink); }
   [data-color="dusty-blue"] { --menu-color: var(--menu-color-dusty-blue); --menu-on-color: var(--menu-color-white); }
   [data-color="ink"]        { --menu-color: var(--menu-color-ink);        --menu-on-color: var(--menu-color-white); }
+  [data-color="taupe"]      { --menu-color: var(--menu-color-taupe);      --menu-on-color: var(--menu-color-ink); }
+  [data-color="cocoa"]      { --menu-color: var(--menu-color-cocoa);      --menu-on-color: var(--menu-color-white); }
+  [data-color="rose"]       { --menu-color: var(--menu-color-rose);       --menu-on-color: var(--menu-color-ink); }
+  [data-color="rose-deep"]  { --menu-color: var(--menu-color-rose-deep);  --menu-on-color: var(--menu-color-white); }
+  [data-color="greige"]     { --menu-color: var(--menu-color-greige);     --menu-on-color: var(--menu-color-white); }
+  [data-color="dusty-rose"] { --menu-color: var(--menu-color-dusty-rose); --menu-on-color: var(--menu-color-white); }
+  [data-color="wine"]       { --menu-color: var(--menu-color-wine);       --menu-on-color: var(--menu-color-white); }
+  [data-color="maple"]      { --menu-color: var(--menu-color-maple);      --menu-on-color: var(--menu-color-white); }
+  [data-color="clear"]      { --menu-color: var(--menu-color-clear);      --menu-on-color: var(--menu-color-ink); }
 
   /* ---------- ステップ表示 ---------- */
   .c-stepper__list {
@@ -838,11 +847,11 @@
     position: absolute;
     inset: 0 auto auto 50%;
     translate: -50% 0;
-    padding: 0 var(--space-3);
+    padding: 0 var(--space-2);
     border-radius: 0 0 var(--radius-md) var(--radius-md);
     background: var(--color-text);
     color: var(--color-white);
-    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    font: var(--font-weight-regular) var(--text-phone-label-size) / var(--text-phone-label-lh) var(--font-family); /* 12px未満の例外（ログ #129） */
     white-space: nowrap; /* 左端が中央にあり、使える幅が半分になるため、折り返さないようにする */
   }
 

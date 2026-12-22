@@ -1,149 +1,220 @@
-// 業種別テンプレートのデータ（docs/04 の S1・S2）。
-// テンプレートの色は tokens.css の --menu-color-* の名前（data-color の値）で持つ。利用者が自由に選んだ色は '#rrggbb'（preview.js の paintColor。ログ #102）。
+// 業種別テンプレートのデータ（docs/04 の S1・S2）。業種ごとに6種類（ログ #126）。
+// 色は tokens.css の --menu-color-* の名前（data-color の値）で持つ。利用者が自由に選んだ色は '#rrggbb'（preview.js の paintColor。ログ #102）。
+// 写真のテンプレートは、背景の絵（public/assets/img/templates/。ログ #124）の上にボタンを並べる。写真は変えられない（ログ #128）。
 // initial：そのエリアの役目。'url' は予約ページを開くエリア、'suggest' はそれ以外。テンプレートを替えたときに、同じ役目のエリアへアクションを引き継ぐ目印にだけ使う（おすすめは出さない。ログ #109）。
 // 送信先のテンプレートは決めない（新しいアカウントには送るものがまだないため。意思決定ログ #13）。
-// 業種と型の並びとラベルは index.html の S1 に書いてある。
 import { isActionSet } from './actions.js';
 
-export const LAYOUT_NAMES = { natural: 'ナチュラル', basic: 'ベーシック', reserve: '予約重視' };
 export const INDUSTRY_NAMES = {
   salon: '美容室・サロン', restaurant: '飲食店', school: 'スクール・教室', clinic: '整体・クリニック', other: 'その他',
 };
-
-// テンプレートの配色（S2 のカードの色違い）。light：明るい地、dark：濃い地と文字、headFg：看板の文字（省略時は dark）
-export const PALETTES = [
-  { id: 'kinari-blue', name: 'キナリ×ブルー', light: 'kinari', dark: 'blue', headFg: 'dusty-blue' },
-  { id: 'white-black', name: 'ホワイト×ブラック', light: 'white', dark: 'black' },
-  { id: 'beige-brown', name: 'ベージュ×ブラウン', light: 'beige', dark: 'brown' },
-  { id: 'mint-green', name: 'ミント×グリーン', light: 'mint', dark: 'green' },
-];
-
-// 型ごとの初期の配色。予約重視だけは配色の組み合わせに無い色（チャコール×ゴールド）で始まる
-const DEFAULT_PALETTE = { natural: 'kinari-blue', basic: 'beige-brown', reserve: null };
-
-// 型の説明（S2 のテンプレートのカードと「使っているテンプレート」）
-export const LAYOUT_NOTES = { natural: '看板＋ボタン3つ', basic: 'ボタン6つ', reserve: '予約を大きく＋2つ' };
-
-// S2 の「もっと見る」で並べる12種類：3つの型 × 4つの配色（ログ #85。デザインを作り直すまでの仮）。
-// 最初の3つは型ごとの初めの配色。palette が null なら初めの配色のまま。colorName はカードの説明に添える配色の名前
-const LAYOUTS = ['natural', 'basic', 'reserve'];
-// 1列に同じ型が並ぶように、3つずつ（ナチュラル・ベーシック・予約重視の順）並べる。初めの配色と同じものは選ばない
-const EXTRA_PALETTES = [
-  { natural: 'mint-green', basic: 'mint-green', reserve: 'mint-green' },
-  { natural: 'beige-brown', basic: 'kinari-blue', reserve: 'beige-brown' },
-  { natural: 'white-black', basic: 'white-black', reserve: 'white-black' },
-];
-const COLOR_NAMES = { 'kinari-blue': 'ブルー', 'beige-brown': 'ブラウン', 'mint-green': 'グリーン', 'white-black': 'モノトーン' };
-export const TEMPLATE_CHOICES = [
-  ...LAYOUTS.map((layout) => ({ layout, palette: null, colorName: null })),
-  ...EXTRA_PALETTES.flatMap((palette) => LAYOUTS.map((layout) => ({ layout, palette: palette[layout], colorName: COLOR_NAMES[palette[layout]] }))),
-];
-
-// カードの型と配色で、メニューを作る。どのカードから作ったかを source.palette に残す
-export function buildChoice(industryId, { layout, palette }) {
-  const menu = buildTemplate(industryId, layout);
-  if (palette) {
-    applyPalette(menu, palette);
-    menu.source.palette = palette;
-  }
-  return menu;
-}
-
-// 編集中のメニューが、そのカードから作ったものか（S2 で選んでいるカードに印を付ける）。
-// 色を自分で変えても、選んだカードの印は外さない（ログ #99）
-export function isChoiceOf(menu, { layout, palette }) {
-  return menu.source.layout === layout && menu.source.palette === (palette ?? DEFAULT_PALETTE[layout]);
-}
-
-// 部品の色：地（bg）・文字（fg）・アイコン（icon）・枠線（border）。アイコンと枠線は初めは文字と同じ色（ログ #99・#105）
-const paint = (bg, fg) => ({ bg, fg, icon: fg, border: fg });
-const RESERVE_COLORS = { bg: 'charcoal', button: { bg: 'white', fg: 'ink' }, primary: { bg: 'gold', fg: 'charcoal' } };
-
-// 業種ごとの中身。ボタンは [メインテキスト, サブテキスト, アイコン, 役割]。
-// 役割は、別のテンプレートに替えたときに、同じ役割のボタンへ編集した内容を引き継ぐために使う（ログ #57）。
-// スクール・整体・その他は、このプロトタイプでは共通の中身を使う（ログ #31）
-const CONTENT = {
-  salon: {
-    shopName: 'Hair Salon 7:00',
-    headIcon: 'scissors',
-    natural: [['ABOUT', 'お店の紹介', 'store', 'about'], ['STYLIST', 'スタイリスト', 'user-round', 'staff'], ['MENU', 'メニュー', 'book-open', 'menu']],
-    basic: [['予約する', '', 'calendar-check', 'reserve'], ['メニュー', '', 'book-open', 'menu'], ['スタイル', '', 'scissors', 'style'], ['クーポン', '', 'ticket', 'coupon'], ['アクセス', '', 'map-pin', 'access'], ['お問合せ', '', 'message-circle', 'contact']],
-    reserve: [['ご予約はこちら', '', 'calendar-check', 'reserve'], ['メニュー・料金', '', 'book-open', 'menu'], ['アクセス', '', 'map-pin', 'access']],
-  },
-  restaurant: {
-    shopName: 'Kitchen 7:00',
-    headIcon: 'utensils',
-    natural: [['MENU', 'メニュー', 'book-open', 'menu'], ['TAKEOUT', 'テイクアウト', 'shopping-bag', 'takeout'], ['ACCESS', 'アクセス', 'map-pin', 'access']],
-    basic: [['予約する', '', 'calendar-check', 'reserve'], ['メニュー', '', 'utensils', 'menu'], ['テイクアウト', '', 'shopping-bag', 'takeout'], ['クーポン', '', 'ticket', 'coupon'], ['アクセス', '', 'map-pin', 'access'], ['電話する', '', 'phone', 'contact']],
-    reserve: [['ご予約はこちら', '', 'calendar-check', 'reserve'], ['メニュー', '', 'utensils', 'menu'], ['アクセス', '', 'map-pin', 'access']],
-  },
-  common: {
-    shopName: 'Shop 7:00',
-    headIcon: 'store',
-    natural: [['ABOUT', 'ご紹介', 'store', 'about'], ['NEWS', 'お知らせ', 'bell', 'news'], ['ACCESS', 'アクセス', 'map-pin', 'access']],
-    basic: [['予約・申込', '', 'calendar-check', 'reserve'], ['サービス', '', 'book-open', 'menu'], ['お知らせ', '', 'bell', 'news'], ['クーポン', '', 'ticket', 'coupon'], ['アクセス', '', 'map-pin', 'access'], ['お問合せ', '', 'message-circle', 'contact']],
-    reserve: [['ご予約・お申込み', '', 'calendar-check', 'reserve'], ['サービス・料金', '', 'book-open', 'menu'], ['アクセス', '', 'map-pin', 'access']],
-  },
-};
-
+// テンプレートを用意している業種（S2 の業種のボタン。ログ #100）
 export const HAS_OWN_CONTENT = new Set(['salon', 'restaurant']);
 
-// 業種と型から、編集できるメニューを作る。
-// areas の1つ目は、natural なら看板、basic と reserve なら目立たせるボタン（おすすめは予約ページ）。
-// action（タップしたときの動き。S4）は、どのエリアも未設定（null）で始める（ログ #56）
-export function buildTemplate(industryId, layoutId) {
-  const content = CONTENT[HAS_OWN_CONTENT.has(industryId) ? industryId : 'common'];
+// おすすめの12色に無い、テンプレートだけで使う色の名前（「このメニューで使っている色」の読み上げとホバー）
+export const TEMPLATE_COLOR_NAMES = {
+  taupe: 'トープ', cocoa: 'ココア', rose: 'ローズ', 'rose-deep': 'ローズ（濃い）', greige: 'グレージュ',
+  'dusty-rose': 'ダスティローズ', wine: 'ワイン', maple: 'メープル',
+};
 
-  const buttons = content[layoutId].map(([label, sub, icon, role], index) => ({
-    kind: 'button',
-    role,
-    primary: layoutId !== 'natural' && index === 0,
-    label,
-    sub,
-    icon,
+// 部品の色：地（bg）・文字（fg）・アイコン（icon）・枠線（border）。アイコンと枠線は、指定が無ければ文字と同じ色（ログ #99・#105）
+const look = (bg, fg, { icon = fg, border = null, borderWidth = 2, radius = 0 } = {}) => ({
+  colors: { bg, fg, icon, border: border ?? fg }, border: Boolean(border), borderWidth, radius,
+});
+
+// ボタン：役割、メインテキスト、サブテキスト、アイコン、見た目。役割は、別のテンプレートに替えたときに、
+// 同じ役割のボタンへ編集した内容を引き継ぐために使う（ログ #57）。予約（reserve）のボタンが予約ページを開くエリアになる
+const button = (role, label, sub, icon, appearance) => ({ kind: 'button', role, label, sub, icon, ...appearance });
+// 看板：店名。予約のボタンが無いテンプレートでは、看板が予約ページを開くエリアになる
+const head = (label, sub, icon, appearance) => ({ kind: 'head', role: 'head', label, sub, icon, ...appearance });
+
+// 12種類。layout：エリアの並び（prototype.css の data-layout）。photo：背景の絵（無ければ色だけ）。
+// headStyle：写真の上の看板の出し方。plate は文字の下に札（看板の背景色）を敷く、bare は札を敷かず写真の上にじかに置く（背景色は選べない）。
+// headPlace：看板の文字の位置。font：看板（head）とボタン（label）の文字の形。serif＝明朝、script＝英字の飾り文字、sans＝ゴシック（ログ #125・#127）。
+// deco：テンプレートだけの飾り（inset＝枠線を内側に寄せる、shadow＝ボタンの影、hairline＝細い区切り線）。どれも利用者は変えない
+export const TEMPLATES = [
+  // ---------- 美容室・サロン ----------
+  {
+    id: 'hair-salon', industry: 'salon', name: 'ヘアサロン', note: '写真＋ボタン4つ',
+    layout: 'feature', photo: 'hair-salon', bg: 'beige', headStyle: 'plate', headPlace: 'bottom-start', font: { head: 'serif', label: 'serif' },
+    areas: [
+      head('Hair Salon Lien', '', null, look('white', 'cocoa')),
+      button('reserve', 'RESERVE', 'ご予約', 'calendar-check', look('cocoa', 'white')),
+      button('menu', 'MENU', 'メニュー', 'book-open', look('white', 'cocoa')),
+      button('style', 'STYLE', 'スタイル', 'scissors', look('white', 'cocoa')),
+      button('access', 'ACCESS', 'アクセス', 'map-pin', look('white', 'cocoa')),
+    ],
+  },
+  {
+    id: 'nail-salon', industry: 'salon', name: 'ネイル', note: '写真＋ボタン3つ',
+    layout: 'natural', photo: 'nail-salon', bg: 'kinari', headStyle: 'bare', headPlace: 'center', font: { head: 'script', label: 'serif' },
+    areas: [
+      head('Nail Salon Fleur', 'NAIL & EYELASH', null, look('clear', 'white')),
+      button('menu', 'MENU', 'メニュー', 'book-open', look('white', 'rose-deep', { radius: 2 })),
+      button('style', 'DESIGN', 'デザイン', 'sparkles', look('white', 'rose-deep', { radius: 2 })),
+      button('coupon', 'COUPON', 'クーポン', 'ticket', look('white', 'rose-deep', { radius: 2 })),
+    ],
+  },
+  {
+    id: 'arch', industry: 'salon', name: 'アーチ', note: '写真＋ボタン4つ',
+    layout: 'arch', photo: 'arch', bg: 'white', headStyle: 'plate', headPlace: 'bottom', font: { head: 'serif', label: 'serif' },
+    areas: [
+      head('Salon Calme', '', null, look('white', 'cocoa')),
+      button('reserve', 'ご予約', '', 'calendar-check', look('taupe', 'white')),
+      button('coupon', 'クーポン', '', 'ticket', look('white', 'cocoa')),
+      button('menu', 'メニュー', '', 'book-open', look('white', 'cocoa')),
+      button('access', 'アクセス', '', 'map-pin', look('taupe', 'white')),
+    ],
+  },
+  {
+    id: 'rose', industry: 'salon', name: 'ローズ', note: 'ボタン6つ',
+    layout: 'basic', photo: null, bg: 'rose', font: { head: 'sans', label: 'script' },
+    areas: [
+      button('reserve', 'Reserve', 'ご予約', 'calendar-check', look('white', 'rose-deep', { icon: 'ink', radius: 5 })),
+      button('menu', 'Menu', 'メニュー', 'book-open', look('white', 'rose-deep', { icon: 'ink', radius: 5 })),
+      button('price', 'Price', '料金', 'tag', look('white', 'rose-deep', { icon: 'ink', radius: 5 })),
+      button('coupon', 'Coupon', 'クーポン', 'ticket', look('white', 'rose-deep', { icon: 'ink', radius: 5 })),
+      button('access', 'Access', 'アクセス', 'map-pin', look('white', 'rose-deep', { icon: 'ink', radius: 5 })),
+      button('contact', 'Contact', 'お問合せ', 'message-circle', look('white', 'rose-deep', { icon: 'ink', radius: 5 })),
+    ],
+  },
+  {
+    id: 'atelier', industry: 'salon', name: 'アトリエ', note: '看板＋ボタン4つ',
+    layout: 'feature', photo: null, bg: 'beige', deco: 'inset', font: { head: 'script', label: 'serif' },
+    areas: [
+      head('Atelier Mio', 'BEAUTY SALON', null, look('beige', 'cocoa')),
+      button('reserve', 'RESERVE', 'ご予約', 'calendar-check', look('cocoa', 'white', { border: 'white', borderWidth: 1 })),
+      button('menu', 'MENU', 'メニュー', 'book-open', look('white', 'cocoa', { border: 'cocoa', borderWidth: 1 })),
+      button('coupon', 'COUPON', 'クーポン', 'ticket', look('white', 'cocoa', { border: 'cocoa', borderWidth: 1 })),
+      button('staff', 'STYLIST', 'スタイリスト', 'user-round', look('white', 'cocoa', { border: 'cocoa', borderWidth: 1 })),
+    ],
+  },
+  {
+    id: 'duo', industry: 'salon', name: 'ツートン', note: 'ボタン6つ',
+    layout: 'basic', photo: null, bg: 'white', deco: 'inset', font: { head: 'sans', label: 'sans' },
+    areas: [
+      button('reserve', 'ご予約', '', 'calendar-check', look('greige', 'white', { border: 'white', borderWidth: 1 })),
+      button('menu', 'メニュー', '', 'book-open', look('dusty-rose', 'white', { border: 'white', borderWidth: 1 })),
+      button('coupon', 'クーポン', '', 'ticket', look('greige', 'white', { border: 'white', borderWidth: 1 })),
+      button('style', 'スタイル', '', 'scissors', look('dusty-rose', 'white', { border: 'white', borderWidth: 1 })),
+      button('access', 'アクセス', '', 'map-pin', look('greige', 'white', { border: 'white', borderWidth: 1 })),
+      button('contact', 'お問合せ', '', 'message-circle', look('dusty-rose', 'white', { border: 'white', borderWidth: 1 })),
+    ],
+  },
+  // ---------- 飲食店 ----------
+  {
+    id: 'dessert-cafe', industry: 'restaurant', name: 'スイーツ', note: '写真＋ボタン3つ',
+    layout: 'natural', photo: 'dessert-cafe', bg: 'beige', headStyle: 'plate', headPlace: 'bottom-start', font: { head: 'script', label: 'sans' },
+    areas: [
+      head('Berry Parlor', '', null, look('wine', 'white')),
+      button('menu', 'MENU', 'メニュー', 'book-open', look('white', 'wine', { radius: 1 })),
+      button('takeout', 'TAKEOUT', 'テイクアウト', 'shopping-bag', look('white', 'wine', { radius: 1 })),
+      button('access', 'ACCESS', 'アクセス', 'map-pin', look('white', 'wine', { radius: 1 })),
+    ],
+  },
+  {
+    id: 'curry-cafe', industry: 'restaurant', name: 'カレー', note: '写真＋ボタン3つ',
+    layout: 'natural', photo: 'curry-cafe', bg: 'white', headStyle: 'bare', headPlace: 'start', font: { head: 'sans', label: 'sans' },
+    areas: [
+      head('CURRY TABI', 'スパイスカレーのお店', null, look('clear', 'white')),
+      button('menu', 'MENU', 'メニュー', 'utensils', look('white', 'ink')),
+      button('takeout', 'TAKEOUT', 'テイクアウト', 'shopping-bag', look('white', 'ink')),
+      button('coupon', 'COUPON', 'クーポン', 'ticket', look('white', 'ink')),
+    ],
+  },
+  {
+    id: 'bakery', industry: 'restaurant', name: 'ベーカリー', note: '写真＋ボタン3つ',
+    layout: 'natural', photo: 'bakery', bg: 'white', headStyle: 'plate', headPlace: 'center', font: { head: 'script', label: 'serif' },
+    areas: [
+      head('Bakery Komugi', '', null, look('white', 'cocoa')),
+      button('menu', 'MENU', 'メニュー', 'book-open', look('white', 'cocoa', { border: 'cocoa', borderWidth: 1 })),
+      button('news', 'NEWS', 'お知らせ', 'bell', look('white', 'cocoa', { border: 'cocoa', borderWidth: 1 })),
+      button('access', 'ACCESS', 'アクセス', 'map-pin', look('white', 'cocoa', { border: 'cocoa', borderWidth: 1 })),
+    ],
+  },
+  {
+    id: 'autumn', industry: 'restaurant', name: '秋のおすすめ', note: '写真＋ボタン3つ',
+    layout: 'natural', photo: 'autumn', bg: 'kinari', headStyle: 'bare', headPlace: 'start', font: { head: 'script', label: 'sans' },
+    areas: [
+      head('Hello Autumn', '秋の限定メニュー', null, look('clear', 'maple')),
+      button('menu', 'メニュー', 'MENU', 'coffee', look('white', 'maple', { radius: 5 })),
+      button('takeout', 'テイクアウト', 'TAKEOUT', 'shopping-bag', look('white', 'maple', { radius: 5 })),
+      button('reserve', 'ご予約', 'RESERVE', 'calendar-check', look('white', 'maple', { radius: 5 })),
+    ],
+  },
+  {
+    id: 'pop', industry: 'restaurant', name: 'ポップ', note: 'ボタン6つ',
+    layout: 'basic', photo: null, bg: 'kinari', deco: 'shadow', font: { head: 'sans', label: 'sans' },
+    areas: [
+      button('reserve', 'ご予約', '', 'calendar-check', look('white', 'ink', { border: 'ink', borderWidth: 4, radius: 3 })),
+      button('menu', 'メニュー', '', 'utensils', look('white', 'ink', { border: 'ink', borderWidth: 4, radius: 3 })),
+      button('takeout', 'お持ち帰り', '', 'shopping-bag', look('white', 'ink', { border: 'ink', borderWidth: 4, radius: 3 })),
+      button('coupon', 'クーポン', '', 'ticket', look('white', 'ink', { border: 'ink', borderWidth: 4, radius: 3 })),
+      button('access', 'アクセス', '', 'map-pin', look('white', 'ink', { border: 'ink', borderWidth: 4, radius: 3 })),
+      button('contact', '電話する', '', 'phone', look('white', 'ink', { border: 'ink', borderWidth: 4, radius: 3 })),
+    ],
+  },
+  {
+    id: 'line', industry: 'restaurant', name: 'ライン', note: 'ボタン6つ',
+    layout: 'basic', photo: null, bg: 'gold', deco: 'hairline', font: { head: 'sans', label: 'sans' },
+    areas: [
+      button('reserve', 'RESERVE', 'ご予約', 'calendar-check', look('charcoal', 'white', { icon: 'gold' })),
+      button('menu', 'MENU', 'メニュー', 'utensils', look('charcoal', 'white', { icon: 'gold' })),
+      button('takeout', 'TAKEOUT', 'テイクアウト', 'shopping-bag', look('charcoal', 'white', { icon: 'gold' })),
+      button('coupon', 'COUPON', 'クーポン', 'ticket', look('charcoal', 'white', { icon: 'gold' })),
+      button('access', 'ACCESS', 'アクセス', 'map-pin', look('charcoal', 'white', { icon: 'gold' })),
+      button('contact', 'CALL', '電話する', 'phone', look('charcoal', 'white', { icon: 'gold' })),
+    ],
+  },
+];
+
+const byId = new Map(TEMPLATES.map((template) => [template.id, template]));
+
+// その業種のテンプレート（S2 の一覧の並び順）
+export const templatesOf = (industry) => TEMPLATES.filter((template) => template.industry === industry);
+
+// テンプレートから、編集できるメニューを作る。
+// action（タップしたときの動き。S4）は、どのエリアも未設定（null）で始める（ログ #56）
+export function buildTemplate(templateId) {
+  const template = byId.get(templateId);
+  const hasReserveButton = template.areas.some((area) => area.role === 'reserve');
+  const areas = template.areas.map((area) => ({
+    ...area,
+    colors: { ...area.colors },
     image: null, // 自分の画像（S3 でアップロード）
-    colors: paint('white', 'ink'),
-    border: false, // 枠線を引くか
-    borderWidth: 2, // 枠線の太さ 1〜5（ログ #105）
-    radius: 0, // 角丸 0〜10（ログ #105）
-    initial: layoutId !== 'natural' && index === 0 ? 'url' : 'suggest',
+    initial: area.role === 'reserve' || (area.kind === 'head' && !hasReserveButton) ? 'url' : 'suggest',
     action: null,
   }));
-
-  const areas = layoutId === 'natural'
-    ? [{ kind: 'head', role: 'head', label: content.shopName, sub: '', icon: content.headIcon, image: null, colors: paint('white', 'ink'), border: false, borderWidth: 2, radius: 0, initial: 'url', action: null }, ...buttons]
-    : buttons;
-
-  const menu = {
-    source: { industry: industryId, layout: layoutId, palette: DEFAULT_PALETTE[layoutId] },
-    layout: layoutId,
-    name: LAYOUT_NAMES[layoutId],
-    bg: 'white',
+  return {
+    source: { industry: template.industry, template: template.id },
+    layout: template.layout,
+    photo: template.photo,
+    headStyle: template.headStyle ?? null,
+    headPlace: template.headPlace ?? 'center',
+    font: { ...template.font },
+    deco: template.deco ?? null,
+    name: template.name,
+    bg: template.bg,
     areas,
   };
+}
 
-  if (DEFAULT_PALETTE[layoutId]) {
-    applyPalette(menu, DEFAULT_PALETTE[layoutId]);
-  } else {
-    menu.bg = RESERVE_COLORS.bg;
-    for (const area of menu.areas) {
-      const { bg, fg } = area.primary ? RESERVE_COLORS.primary : RESERVE_COLORS.button;
-      area.colors = paint(bg, fg);
-    }
-  }
-  return menu;
+// 編集中のメニューが、そのテンプレートから作ったものか（S2 で選んでいるカードに印を付ける）。
+// 色を自分で変えても、選んだカードの印は外さない（ログ #99）
+export function isChoiceOf(menu, templateId) {
+  return menu.source.template === templateId;
 }
 
 // ---------- テンプレートを替えたときの引き継ぎ（ログ #57） ----------
 // 利用者が変えた文言・アイコン・ロゴと、設定したアクションを、役割ごとに覚えておく。
 // 色・枠線・角丸は選んだテンプレートのものにする（見た目を替えるために選び直しているため）
 const CARRIED_FIELDS = ['label', 'sub', 'icon', 'image'];
-// 予約ページは、ナチュラルでは看板、ほかの型では予約のボタンに付くので、どちらも「予約」として覚える
+// 予約ページは、看板か予約のボタンに付くので、どちらも「予約」として覚える
 const actionKey = (area) => (area.initial === 'url' ? 'reserve' : area.role);
 
-// menu で変えたところを edits に足して返す。いまの型に無い部品の分（看板の店名など）は、前のまま残す
+// menu で変えたところを edits に足して返す。いまのテンプレートに無い部品の分（看板の店名など）は、前のまま残す
 export function collectEdits(menu, edits) {
-  const original = buildTemplate(menu.source.industry, menu.source.layout);
+  const original = buildTemplate(menu.source.template);
   const fields = { ...edits.fields };
   const actions = { ...edits.actions };
   menu.areas.forEach((area, index) => {
@@ -166,29 +237,13 @@ export function applyEdits(menu, { fields, actions }) {
   return menu;
 }
 
-// テンプレートの配色を当てる。看板・下段・ボタンの色をまとめて変える（docs/04 の S2）
-export function applyPalette(menu, paletteId) {
-  const { light, dark, headFg = dark } = PALETTES.find((palette) => palette.id === paletteId);
-
-  // ナチュラルと予約重視は濃い地にボタンを白く浮かせる。ベーシックは明るい地に白いボタン
-  menu.bg = menu.layout === 'basic' ? light : dark;
-  const plainBg = menu.layout === 'basic' && light === 'white' ? 'kinari' : 'white'; // 地とボタンが同じ白にならないように
-
-  for (const area of menu.areas) {
-    if (area.kind === 'head') {
-      area.colors = paint(light, headFg);
-    } else if (area.primary) {
-      area.colors = menu.layout === 'reserve' ? paint(light, dark) : paint(dark, 'white');
-    } else {
-      area.colors = paint(plainBg, dark);
-    }
-  }
-}
+// 写真の上にじかに置いた看板か（背景色が無い。ログ #128）
+export const isBareHead = (menu, area) => area.kind === 'head' && menu.headStyle === 'bare';
 
 // 部品の名前（S2 のチップとパネルの見出し）。STEP③ のエリアと同じ名前で呼ぶ（ログ #66）
 export function partName(menu, part) {
   if (part === 'buttons') return 'すべてのボタン'; // ボタンの色をまとめて変える（ログ #104）
-  if (part === 'bg') return menu.layout === 'natural' ? '下段の背景' : '背景';
+  if (part === 'bg') return menu.areas[0].kind === 'head' && !menu.photo ? '下段の背景' : '背景';
   return areaName(menu, part);
 }
 
@@ -203,9 +258,9 @@ export function areaName(menu, index) {
   return area.label || `ボタン${buttonNumber(menu, index)}`;
 }
 
-// 見本のメニューで送るテンプレートの名前。サブテキスト（「お店の紹介」など）があればそれ、なければメインテキスト
+// 見本のメニューで送るテンプレートの名前。日本語の文言（メインテキストが英字なら、サブテキスト）
 export function suggestedTemplate(area) {
-  return area.sub || area.label;
+  return /[ぁ-んァ-ヶ一-龠]/.test(area.label) ? area.label : area.sub || area.label;
 }
 
 // アクションが未設定のエリアの番号の一覧（S4 の初期の選択、S5・S6 のチェックで使う）

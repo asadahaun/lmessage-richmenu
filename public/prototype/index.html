@@ -6,7 +6,8 @@
   <title>リッチメニュー 編集 | L Message 改善案プロトタイプ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&display=swap">
+  <!-- 明朝と英字の飾り文字は、メニュー画像の文字だけに使う（ログ #125・#127） -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&family=Great+Vibes&display=swap">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/layout.css">
@@ -20,9 +21,9 @@
   <!-- ===== 上部バー ===== -->
   <header class="l-topbar">
     <!-- 今の管理画面と同じく、アカウントのロゴの丸・名前・▼。人の欄も同じ形（ログ #97） -->
-    <button type="button" class="l-topbar__select l-topbar__account" aria-label="アカウントを切り替える（現在：Hair Salon 7:00）">
+    <button type="button" class="l-topbar__select l-topbar__account" aria-label="アカウントを切り替える（現在：Hair Salon Lien）">
       <span class="l-topbar__avatar l-topbar__avatar--shop" aria-hidden="true"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#scissors"></use></svg></span>
-      <span class="l-topbar__name">Hair Salon 7:00</span><svg class="c-icon c-icon--sm l-topbar__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#triangle"></use></svg>
+      <span class="l-topbar__name">Hair Salon Lien</span><svg class="c-icon c-icon--sm l-topbar__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#triangle"></use></svg>
     </button>
     <button type="button" class="l-topbar__qr" aria-label="友だち追加のQRコード" title="このプロトタイプでは用意していません"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#qr-code"></use></svg></button>
     <div class="l-topbar__actions">
@@ -236,7 +237,7 @@
                   </div>
                   <!-- 色は3つを横に並べる（ログ #99） -->
                   <div class="p-colors">
-                    <div class="p-part-panel__row">
+                    <div class="p-part-panel__row" data-head-bg-row>
                       <p class="p-part-panel__label" id="s2-head-bg">背景色</p>
                       <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-head-bg s2-head-bg-value" data-color-field="bg"><span class="c-color-picker__dots" data-color-dots><span class="c-color-picker__swatch"></span><span class="c-color-picker__swatch" hidden></span><span class="c-color-picker__swatch" hidden></span></span><span class="c-color-picker__code" id="s2-head-bg-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
                     </div>
@@ -249,12 +250,16 @@
                       <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-head-icon s2-head-icon-value" data-color-field="icon"><span class="c-color-picker__dots" data-color-dots><span class="c-color-picker__swatch"></span><span class="c-color-picker__swatch" hidden></span><span class="c-color-picker__swatch" hidden></span></span><span class="c-color-picker__code" id="s2-head-icon-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
                     </div>
                   </div>
+                  <!-- 写真の上にじかに文字を置いた看板は、背景色が無い（ログ #128） -->
+                  <p class="p-part-panel__note" data-head-photo-note hidden>写真の上に文字をじかに置いているため、背景色はありません。</p>
                 </section>
 
                 <!-- 下段の背景／背景 -->
                 <section class="p-part-panel" data-part-panel="bg" aria-labelledby="s2-bg-title" hidden>
                   <h3 class="p-part-panel__title" id="s2-bg-title" data-bg-title>背景</h3>
-                  <div class="p-part-panel__row">
+                  <!-- 写真のテンプレートは、背景の写真を変えられない（ログ #128） -->
+                  <p class="p-part-panel__note" data-bg-photo-note hidden>背景は写真です。色は変えられません。</p>
+                  <div class="p-part-panel__row" data-bg-color-row>
                     <p class="p-part-panel__label" id="s2-bg-color">背景色</p>
                     <button type="button" class="c-color-picker" popovertarget="s2-color-popover" aria-labelledby="s2-bg-color s2-bg-color-value" data-color-field="menu-bg"><span class="c-color-picker__dots" data-color-dots><span class="c-color-picker__swatch"></span><span class="c-color-picker__swatch" hidden></span><span class="c-color-picker__swatch" hidden></span></span><span class="c-color-picker__code" id="s2-bg-color-value" data-color-code></span><svg class="c-icon c-icon--sm c-color-picker__caret" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
                   </div>
@@ -762,15 +767,15 @@
       <section class="p-new-card" aria-labelledby="s1-elme-title" data-demo="elme">
         <div class="p-new-card__illust" aria-hidden="true">
           <span class="p-new-card__picks">
-            <span class="p-menu" data-new-thumb="natural" data-picked><span class="p-menu__grid"></span></span>
-            <span class="p-menu" data-new-thumb="basic"><span class="p-menu__grid"></span></span>
-            <span class="p-menu" data-new-thumb="reserve"><span class="p-menu__grid"></span></span>
+            <span class="p-menu" data-new-thumb="0" data-picked><span class="p-menu__grid"></span></span>
+            <span class="p-menu" data-new-thumb="1"><span class="p-menu__grid"></span></span>
+            <span class="p-menu" data-new-thumb="2"><span class="p-menu__grid"></span></span>
           </span>
           <svg class="c-icon c-icon--sm p-new-card__arrow" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg>
           <span class="p-new-card__phone">
             <span class="p-new-card__screen">
-              <span class="p-menu" data-new-thumb="natural" data-demo-part="before"><span class="p-menu__grid"></span></span>
-              <span class="p-menu" data-new-thumb="natural" data-palette="mint-green" data-demo-part="after"><span class="p-menu__grid"></span></span>
+              <span class="p-menu" data-new-thumb="0" data-demo-part="before"><span class="p-menu__grid"></span></span>
+              <span class="p-menu" data-new-thumb="0" data-demo-recolor="green" data-demo-part="after"><span class="p-menu__grid"></span></span>
             </span>
             <span class="p-new-card__bar">メニュー ▲</span>
           </span>
@@ -790,14 +795,14 @@
       <section class="p-new-card" aria-labelledby="s1-upload-title" data-demo="upload">
         <div class="p-new-card__illust" aria-hidden="true">
           <span class="p-new-card__file">
-            <span class="p-menu" data-new-thumb="basic"><span class="p-menu__grid"></span></span>
+            <span class="p-menu" data-new-thumb="pop"><span class="p-menu__grid"></span></span>
             <span class="p-new-card__file-name"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#image"></use></svg>menu.png</span>
           </span>
           <svg class="c-icon c-icon--sm p-new-card__arrow" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg>
           <span class="p-new-card__phone">
             <span class="p-new-card__screen">
               <span class="p-new-card__slot"></span>
-              <span class="p-menu" data-new-thumb="basic" data-demo-part="image"><span class="p-menu__grid"></span></span>
+              <span class="p-menu" data-new-thumb="pop" data-demo-part="image"><span class="p-menu__grid"></span></span>
             </span>
             <span class="p-new-card__bar">メニュー ▲</span>
           </span>
