@@ -1121,9 +1121,45 @@
     border-radius: var(--radius-pill);
     background: none;
     color: var(--color-text);
+    anchor-name: --action-copy;
 
     &:hover {
       background: var(--color-bg-hover);
+    }
+  }
+
+  /* 今の管理画面と同じ黒い吹き出し。箱の overflow で切れないように、ボタンに合わせた fixed で出す（ログ #112） */
+  .p-action__tip {
+    display: none;
+    position: fixed;
+    position-anchor: --action-copy;
+    position-area: top;
+    z-index: 10;
+    margin: 0 0 var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-text);
+    color: var(--color-white);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
+    white-space: nowrap;
+    pointer-events: none;
+
+    @supports (position-area: top) {
+      .p-action__copy:is(:hover, :focus-visible) & {
+        display: block;
+      }
+    }
+  }
+
+  /* 単品商品／継続商品、表示する／停止する：今の管理画面と同じ、幅を取った大きな切り替え。選んでいないほうは灰色の文字 */
+  .p-action__segment .c-segment__item {
+    justify-content: center;
+    min-width: var(--action-segment-w);
+    color: var(--color-text-sub);
+    font-size: var(--text-heading-size);
+
+    &[aria-pressed="true"] {
+      color: var(--color-white);
     }
   }
 
@@ -1175,7 +1211,7 @@
 
   .p-action__tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr)); /* 今の管理画面と同じく1行に5つ（ログ #112） */
     gap: var(--space-2);
     padding: 0;
     list-style: none;
@@ -1187,7 +1223,7 @@
     gap: var(--space-2);
     width: 100%;
     height: 100%;
-    padding: var(--space-3) var(--space-1);
+    padding: var(--space-3) 0; /* 「登録ページをひらく」が1行に入るように、左右の余白はとらない */
     border: var(--border-w) solid var(--color-border);
     border-radius: var(--radius-sm);
     background: var(--color-white);
@@ -1407,7 +1443,7 @@
     cursor: pointer;
 
     & input {
-      accent-color: var(--color-main);
+      accent-color: var(--color-link); /* 今の管理画面と同じ青いラジオ（ログ #112） */
     }
 
     &:has(:checked) {

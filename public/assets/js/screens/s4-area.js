@@ -248,7 +248,6 @@ export function initAreaScreen() {
     const action = area.action ?? emptyAction();
     setText(screen.querySelector('[data-area-number]'), String(selectedArea + 1));
     setText(screen.querySelector('[data-area-name]'), areaName(menu, selectedArea));
-    copyButton.hidden = !isActionSet(area.action);
     for (const mode of modes) {
       mode.hidden = mode.dataset.actionMode !== action.mode;
     }

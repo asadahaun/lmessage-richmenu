@@ -383,7 +383,7 @@
                 <div class="p-action__box">
                   <div class="p-action__head">
                     <h4 class="p-action__area"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg>エリア <span data-area-number></span>（<span data-area-name></span>）</h4>
-                    <button type="button" class="p-action__copy" aria-label="アクションのコピー" title="アクションのコピー" data-action-copy><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#copy"></use></svg></button>
+                    <button type="button" class="p-action__copy" aria-label="アクションのコピー" data-action-copy><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#copy"></use></svg><span class="p-action__tip" aria-hidden="true">アクションのコピー</span></button>
                   </div>
 
                   <!-- エルメアクション／友だちアクション／リッチメニュー切り替え（タブとタイルは今の管理画面のまま。ログ #11） -->
@@ -431,7 +431,7 @@
                       <!-- 選んだ種類の欄（今の管理画面と同じく、種類ごとに中身が違う。白い地に出す） -->
                       <div class="p-action__form" data-friend-detail hidden>
                         <p class="p-action__warn p-action__warn--box" data-friend-warn hidden><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-exclamation-point"></use></svg>エルメアクションを併用しない場合、このエリアのタップ回数はカウントされません。</p>
-                        <div class="c-segment" role="group" aria-label="商品の種類" data-friend-kind hidden>
+                        <div class="c-segment p-action__segment" role="group" aria-label="商品の種類" data-friend-kind hidden>
                           <button type="button" class="c-segment__item" data-value="single" aria-pressed="true">単品商品</button>
                           <button type="button" class="c-segment__item" data-value="subscription" aria-pressed="false">継続商品</button>
                         </div>
@@ -467,7 +467,7 @@
                     </div>
 
                     <div class="p-action__panel" id="s4-panel-switch" role="tabpanel" aria-labelledby="s4-tab-switch" data-tab-panel="switch" hidden>
-                      <div class="c-segment" role="group" aria-label="リッチメニュー切り替え" data-switch-mode>
+                      <div class="c-segment p-action__segment" role="group" aria-label="リッチメニュー切り替え" data-switch-mode>
                         <button type="button" class="c-segment__item" data-value="show" aria-pressed="true"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#smartphone"></use></svg>表示する</button>
                         <button type="button" class="c-segment__item" data-value="stop" aria-pressed="false"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#ban"></use></svg>停止する</button>
                       </div>
@@ -496,12 +496,12 @@
                         <button type="button" class="c-button c-button--small" data-scheme-clear><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#trash-2"></use></svg>LINE URLスキームを削除</button>
                       </div>
                         <ul class="p-action__tiles" role="list">
-                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-scheme="share"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#share-2"></use></svg><span>LINE公式アカウントを<br>シェアする</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-scheme="share"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#share-2"></use></svg><span>LINE公式<br>アカウントを<br>シェアする</span></button></li>
                           <li><button type="button" class="p-action__tile" aria-pressed="false" data-scheme="shareText"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#message-circle-more"></use></svg><span>友だちにテキストを<br>シェアする</span></button></li>
                           <li><button type="button" class="p-action__tile" aria-pressed="false" data-scheme="camera"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#camera"></use></svg><span>カメラを<br>起動させる</span></button></li>
                           <li><button type="button" class="p-action__tile" aria-pressed="false" data-scheme="cameraRoll"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#image"></use></svg><span>カメラロールを<br>開かせる</span></button></li>
                           <li><button type="button" class="p-action__tile" aria-pressed="false" data-scheme="location"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#map-pin"></use></svg><span>位置情報を<br>送らせる</span></button></li>
-                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-scheme="profile"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#smartphone"></use></svg><span>他LINE公式アカウントの<br>プロフィール画面を開く</span></button></li>
+                          <li><button type="button" class="p-action__tile" aria-pressed="false" data-scheme="profile"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#smartphone"></use></svg><span>他LINE公式<br>アカウントの<br>プロフィール<br>画面を開く</span></button></li>
                           <li><button type="button" class="p-action__tile" aria-pressed="false" data-scheme="custom"><svg class="c-icon c-icon--sm p-action__tile-check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#wrench"></use></svg><span>カスタム設定<br>（上級者向け）</span></button></li>
                         </ul>
                       <div class="c-field p-action__detail" data-scheme-detail hidden>

@@ -311,7 +311,14 @@
       color: var(--color-main);
     }
 
-    &[aria-selected="true"] {
+    /* 押せないタブ（LINE URLスキームの見出し）。ボタンと同じ高さで、中の文字を縦の中央に */
+    &:where(span) {
+      display: inline-block;
+      line-height: calc(var(--tap-min) - var(--border-w-strong)); /* 下線の分を引いて、ボタンのタブと同じ高さにする */
+    }
+
+    /* 選んでいるタブ。押せない見出しのタブ（aria-current）も同じ見た目 */
+    &:is([aria-selected="true"], [aria-current="true"]) {
       border-bottom-color: var(--color-main);
       color: var(--color-main);
       font-weight: var(--font-weight-semibold);
