@@ -807,8 +807,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: var(--space-4);
-    padding: var(--space-5) var(--space-4) 0 var(--space-6);
+    gap: var(--gap-content);
+    padding: var(--pad-frame-y) var(--space-4) 0 var(--pad-frame-x); /* 右は閉じるボタンの押せる範囲の分だけ狭い */
   }
 
   .c-modal__title {
@@ -832,15 +832,15 @@
 
   .c-modal__body {
     display: grid;
-    gap: var(--space-3);
-    padding: var(--space-4) var(--space-6);
+    gap: var(--gap-content);
+    padding: var(--pad-frame-y) var(--pad-frame-x);
   }
 
   .c-modal__footer {
     display: flex;
     justify-content: flex-end;
-    gap: var(--space-2);
-    padding: 0 var(--space-6) var(--space-6);
+    gap: var(--gap-inline);
+    padding: var(--pad-frame-y) var(--pad-frame-x);
   }
 
   /* ---------- 「…」から開く小さなメニュー（popover 属性）。display は書かない（閉じているときの非表示をブラウザに任せる） ---------- */

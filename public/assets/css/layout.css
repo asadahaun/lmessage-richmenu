@@ -362,10 +362,16 @@
     display: flex;
     justify-content: space-between;
     align-items: end;
-    gap: var(--space-6);
-    padding: var(--space-4) var(--space-6);
+    gap: var(--gap-group);
+    padding: var(--pad-frame-y) var(--pad-frame-x);
     border-radius: var(--radius-lg);
     background: var(--color-white);
+  }
+
+  /* パンくずとタイトル（ログ #131） */
+  .l-page-header__heading {
+    display: grid;
+    gap: var(--gap-inline);
   }
 
   .l-page-header__crumb {
@@ -413,8 +419,9 @@
     gap: var(--space-4);
   }
 
+  /* 左右だけ枠の決まり（24）より狭い16。幅の狭い列なので、24にすると名前が3行に折れる（ログ #131） */
   .l-editor__steps {
-    padding: var(--space-6) var(--space-4);
+    padding: var(--pad-frame-y) var(--space-4);
     border-radius: var(--radius-lg);
     background: var(--color-white);
   }
@@ -424,8 +431,9 @@
     background: var(--color-white);
   }
 
+  /* 見出しの帯。左右の端を、下の中身（スマホのプレビュー）の端とそろえる（ログ #131） */
   .l-editor__head {
-    margin: var(--space-4) var(--space-4) 0;
+    margin: var(--pad-frame-y) var(--pad-frame-x) 0;
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-sm);
     background: var(--color-bg-section);
@@ -434,8 +442,8 @@
 
   .l-editor__body {
     display: grid;
-    gap: var(--space-4);
-    padding: var(--space-4) var(--space-6);
+    gap: var(--gap-content);
+    padding: var(--pad-frame-y) var(--pad-frame-x);
   }
 
   /* 「戻る／次へ」。長い画面でもボタンが常に見えるよう、画面の下端に貼りつける */
@@ -446,8 +454,8 @@
     flex-wrap: wrap; /* ボタンが多い画面（S5）で幅が足りないときは、ボタンを次の行に送る */
     justify-content: space-between;
     align-items: center;
-    gap: var(--space-4);
-    padding: var(--space-3) var(--space-6);
+    gap: var(--gap-content);
+    padding: var(--pad-frame-y) var(--pad-frame-x);
     border-top: var(--border-w) solid var(--color-border);
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
     background: var(--color-white);

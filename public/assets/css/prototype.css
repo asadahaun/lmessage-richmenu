@@ -81,7 +81,7 @@
        STEP①の切り替えが0.2秒を超えていた（ログ #99） */
     grid-template-columns: min(var(--phone-max-w), var(--phone-fit-w)) minmax(0, 1fr);
     align-items: start;
-    gap: var(--space-8); /* プレビューを独立した列に見せる（docs/05 の4章） */
+    gap: var(--gap-group); /* プレビューと設定は別のまとまり（ログ #131） */
   }
 
   /* 長い設定パネルをスクロールしても、プレビューは見えたままにする */
@@ -102,12 +102,12 @@
   .p-workspace__panel {
     display: grid;
     align-content: start;
-    gap: var(--space-6);
+    gap: var(--gap-group);
   }
 
   .p-panel-section {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--gap-content); /* 見出しとその中身、業種のボタンとカード（ログ #131） */
     min-width: 0;
     margin: 0;
     padding: 0;
@@ -424,8 +424,8 @@
   .p-new-card {
     display: grid;
     grid-template-rows: auto auto 1fr auto;
-    gap: var(--space-3);
-    padding: var(--space-3);
+    gap: var(--gap-content);
+    padding: var(--pad-frame-y) var(--pad-frame-x);
     position: relative; /* ボタンの押せる範囲をカード全体に広げる（下の .p-new-card__action::after） */
     border: var(--border-w) solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -937,7 +937,7 @@
     display: grid;
     gap: var(--space-4);
     max-width: var(--form-max-w);
-    padding: var(--space-4);
+    padding: var(--pad-frame-y) var(--pad-frame-x);
     border: var(--border-w) solid var(--color-border);
     border-radius: var(--radius-lg);
   }
@@ -1181,7 +1181,7 @@
 
   .p-taps__select {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--gap-content);
   }
 
   .p-taps__title {
@@ -1199,7 +1199,13 @@
 
   .p-action {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--gap-content);
+  }
+
+  /* 見出しとその説明 */
+  .p-action__heading {
+    display: grid;
+    gap: var(--gap-pair);
   }
 
   .p-action__title {
@@ -2074,13 +2080,14 @@
 
   /* 3つの項目の名前は、ワイヤーと既存の STEP④ のとおり見出しの大きさでそろえる */
   .p-settings__label {
+    margin: 0 0 var(--gap-pair); /* legend は fieldset の gap に入らないので、説明との間をここで空ける */
     padding: 0;
     font: var(--font-weight-medium) var(--text-heading-size) / var(--text-heading-lh) var(--font-family);
   }
 
   .p-settings__group {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--gap-pair); /* 説明とラジオ（見出し・説明と入力欄の間は4。ログ #131） */
     margin: 0;
     padding: 0;
     border: 0;
@@ -2117,7 +2124,7 @@
   /* ---------- S6 表示前の確認 ---------- */
   .p-confirm {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--gap-content);
   }
 
   /* これから表示するもの：左にメニューの絵、右に管理名・表示先・すぐ切り替わること（ログ #117） */
@@ -2125,8 +2132,8 @@
     display: grid;
     grid-template-columns: var(--confirm-menu-w) minmax(0, 1fr);
     align-items: center;
-    gap: var(--space-4);
-    padding: var(--space-3);
+    gap: var(--gap-content);
+    padding: var(--pad-frame-y) var(--pad-frame-x);
     border-radius: var(--radius-md);
     background: var(--color-bg-section);
   }
@@ -2738,15 +2745,21 @@
     display: grid;
     grid-template-columns: 200px minmax(0, 1fr);
     align-items: center;
-    gap: var(--space-4);
-    padding: var(--space-3);
+    gap: var(--gap-content);
+    padding: var(--pad-frame-y) var(--pad-frame-x);
     border-radius: var(--radius-md);
     background: var(--color-bg-section);
   }
 
   .p-show__facts {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--gap-content);
+
+    /* 名前と値 */
+    & > div {
+      display: grid;
+      gap: var(--gap-pair);
+    }
 
     & dt {
       color: var(--color-text-sub);
@@ -2869,9 +2882,9 @@
   /* ヒント：今の管理画面と同じ、緑の枠の箱と、上に緑のタブ（ログ #123） */
   .p-upload__hint {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--gap-content);
     margin: var(--space-6) 0 0; /* 上に出したタブの分 */
-    padding: var(--space-5) var(--space-4) var(--space-4);
+    padding: var(--space-5) var(--pad-frame-x) var(--pad-frame-y); /* 上はタブが重なる分だけ広い */
     border: var(--border-w) solid var(--color-main);
     border-radius: 0 var(--radius-md) var(--radius-md);
     position: relative;
