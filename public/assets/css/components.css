@@ -338,9 +338,11 @@
     background: var(--color-white);
     text-align: start;
     cursor: pointer;
+    transition: box-shadow var(--dur-base) var(--ease), background-color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease);
 
+    /* 乗せたときは枠線を変えず、軽く影を付けて浮かせる（ログ #130） */
     &:hover {
-      border-color: var(--color-text-sub);
+      box-shadow: var(--shadow-hover);
     }
 
     /* 枠を2pxに見せる。border を太くすると中身が1pxずれるため、外側の影で足す */
@@ -349,6 +351,10 @@
       border-color: var(--color-main);
       box-shadow: 0 0 0 var(--border-w) var(--color-main);
       background: var(--color-main-weak);
+
+      &:hover {
+        box-shadow: 0 0 0 var(--border-w) var(--color-main), var(--shadow-hover);
+      }
 
       & .c-option-card__check {
         visibility: visible;

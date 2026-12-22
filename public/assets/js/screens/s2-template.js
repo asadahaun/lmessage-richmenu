@@ -31,13 +31,14 @@ export function initTemplatePicker() {
   // 画面の上だけの状態：一覧を出しているか（まだ選んでいないときは、いつも一覧）、「もっと見る」でその業種の6種類を出しているか
   const view = { isPicking: false, isExpanded: false };
   let lastRoute = null; // 前に開いていた画面。新規作成のポップアップから来たときは一覧から始める
+  let pendingView = null; // ほかの画面から左のステップの 1・2 を押したとき、S2 で出す方
 
   // 12枚のカード（<template> を複製し、文言だけを入れる）。業種ごとに6枚ずつ出す（ログ #126）。絵は一度だけ描く
   const cardTemplate = document.getElementById('tpl-template-card');
   const cards = TEMPLATES.map((template) => {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
-    card.querySelector('.c-option-card__title').textContent = template.name;
-    card.querySelector('.c-option-card__note').textContent = template.note;
+    // 名前と形の説明は絵を見れば分かるので出さない（ログ #130）。読み上げのために名前だけ付ける
+    card.setAttribute('aria-label', template.name);
     renderMenu(card.querySelector('.p-menu'), buildTemplate(template.id));
     card.addEventListener('click', () => pick(template.id));
     return card;
