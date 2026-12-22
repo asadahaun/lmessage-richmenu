@@ -1,13 +1,14 @@
-// S2 のテンプレートを選ぶ部分（docs/04、ログ #83）。
-// 選ぶとすぐ左のプレビューに映り、一覧をたたんで編集の欄を出す。
+// S2 のテンプレートを選ぶ部分（docs/04、ログ #83・#99）。
+// カードを押すと選ぶだけ：チェックが付いて左のプレビューに映り、一覧は開いたまま。見比べてから決められる。
+// 選ぶまでフッターの「次へ」は押せず、「次へ」で一覧をたたんで編集の欄を出す。
 // 編集中にフッターの「戻る」を押すと一覧をまた開き、一覧で押すと新規作成のポップアップ（#s1）に戻る（ログ #98）。
-// 今のテンプレートのカードを押せば、替えずに編集へ戻る（ログ #96）。編集の欄そのものは s2-edit.js が描く
+// 編集の欄そのものは s2-edit.js が描く
 import { renderMenu } from '../preview.js';
 import { chooseTemplate, getState, setState, subscribe } from '../state.js';
 import { buildChoice, HAS_OWN_CONTENT, isChoiceOf, LAYOUT_NAMES, LAYOUT_NOTES, TEMPLATE_CHOICES } from '../templates.js';
 
 const FIRST_COUNT = 3; // 「もっと見る」を押す前に見せる数
-const STAY_ROUTES = new Set(['s2', 's3']); // アイコンを選ぶモーダル（S3）は S2 の上に開くので、開いている途中の一覧をそのまま残す
+const STAY_ROUTES = new Set(['s2', 's3']); // アイコンを選ぶモーダル（S3）は S2 の上に開くので、閉じて戻っても今の欄のまま
 
 export function initTemplatePicker() {
   const screen = document.getElementById('screen-s2');
@@ -21,11 +22,13 @@ export function initTemplatePicker() {
   const chips = screen.querySelectorAll('[data-industry]');
   const preview = screen.querySelector('[data-preview-menu]');
   const previewEmpty = screen.querySelector('[data-preview-empty]');
-  const next = screen.querySelector('[data-s2-next]');
+  const next = screen.querySelector('[data-s2-next]'); // 編集の欄から STEP② へ
+  const toEdit = screen.querySelector('[data-s2-to-edit]'); // 一覧から編集の欄へ
   const saveDraft = screen.querySelector('[data-save-draft]');
 
-  // 画面の上だけの状態：「変更する」で一覧を開き直しているか、「もっと見る」で12種類を出しているか
-  const view = { isChanging: false, isExpanded: false };
+  // 画面の上だけの状態：一覧を出しているか（まだ選んでいないときは、いつも一覧）、「もっと見る」で12種類を出しているか
+  const view = { isPicking: false, isExpanded: false };
+  let lastRoute = null; // 前に開いていた画面。新規作成のポップアップから来たときは一覧から始める
 
   // 12枚のカード（<template> を複製し、文言だけを入れる）
   const cardTemplate = document.getElementById('tpl-template-card');
@@ -40,26 +43,35 @@ export function initTemplatePicker() {
   list.replaceChildren(...cards);
 
   // ---------- 操作 ----------
+  const isSelected = (menu, industry, choice) => Boolean(menu) && menu.source.industry === industry && isChoiceOf(menu, choice);
+  const selectedIndex = (menu) => TEMPLATE_CHOICES.findIndex((choice) => isChoiceOf(menu, choice));
+
+  // 今のテンプレートをもう一度押しても、選び直さない。選び直すと、変えた色がテンプレートのものに戻ってしまうため
   function pick(choice) {
-    // 今のテンプレートをもう一度押したときは、選び直さずに編集へ戻る。選び直すと配色がテンプレートのものに戻ってしまうため
     const { menu, industry } = getState();
-    if (menu && menu.source.industry === industry && isChoiceOf(menu, choice)) {
-      closeChanging();
-      editTitle.focus();
-      return;
-    }
-    view.isChanging = false;
-    view.isExpanded = false;
+    if (isSelected(menu, industry, choice)) return;
     chooseTemplate(choice);
-    editTitle.focus(); // 押したカードは一覧ごとたたまれて消えるので、編集の欄の見出しに移す
   }
 
-  function closeChanging() {
-    view.isChanging = false;
+  // 編集の欄へ。一覧で業種だけ切り替えていたら、編集中のメニューの業種に戻す
+  function closePicking() {
+    view.isPicking = false;
     view.isExpanded = false;
     const { menu } = getState();
-    setState({ industry: menu.source.industry }); // 一覧で業種だけ切り替えていたら、編集中のメニューの業種に戻す
+    setState({ industry: menu.source.industry });
   }
+
+  // 一覧を開く。選んでいるカードが「もっと見る」の中に隠れないようにする
+  function openPicking() {
+    view.isPicking = true;
+    const { menu } = getState();
+    view.isExpanded = Boolean(menu) && selectedIndex(menu) >= FIRST_COUNT;
+  }
+
+  toEdit.addEventListener('click', () => {
+    closePicking();
+    editTitle.focus(); // 押したボタンは消えるので、編集の欄の最初の見出しに移す
+  });
 
   for (const chip of chips) {
     chip.addEventListener('click', () => setState({ industry: chip.dataset.industry }));
@@ -73,28 +85,37 @@ export function initTemplatePicker() {
   // フッターの「戻る」：編集中ならテンプレートの一覧を開き直す。一覧を出しているときは、作り方を選ぶポップアップに戻る
   back.addEventListener('click', () => {
     const { menu } = getState();
-    if (!menu || view.isChanging) {
+    if (!menu || view.isPicking) {
       location.hash = '#s1';
       return;
     }
-    view.isChanging = true;
-    const selected = TEMPLATE_CHOICES.findIndex((choice) => isChoiceOf(menu, choice));
-    view.isExpanded = selected >= FIRST_COUNT; // 選んでいるカードが隠れないように
+    openPicking();
     render(getState());
-    (cards[selected] ?? cards[0]).focus();
+    (cards[selectedIndex(menu)] ?? cards[0]).focus();
   });
 
-  // 一覧を開いたまま別の画面に移ったら、戻ったときはたたんだ状態から始める
+  // S2 に入ったとき：新規作成のポップアップから来たなら一覧、ほかの画面（STEP② や、#s2 を直接開いたとき）からなら編集の欄
   window.addEventListener('routechange', (event) => {
-    if (STAY_ROUTES.has(event.detail.id) || !view.isChanging) return;
-    closeChanging();
+    const { id } = event.detail;
+    const from = lastRoute;
+    lastRoute = id;
+    if (id !== 's2' || STAY_ROUTES.has(from)) return;
+    if (from === 's1') {
+      openPicking();
+    } else {
+      view.isPicking = false;
+      view.isExpanded = false;
+      const { menu } = getState();
+      if (menu) setState({ industry: menu.source.industry });
+    }
+    render(getState());
   });
 
   // ---------- 描画 ----------
   let renderedIndustry = null;
 
   function render({ menu, industry }) {
-    const isPicking = !menu || view.isChanging;
+    const isPicking = !menu || view.isPicking;
     picker.hidden = !isPicking;
     editBody.hidden = isPicking;
     screen.querySelector('[data-template-wait]').hidden = Boolean(menu);
@@ -103,13 +124,9 @@ export function initTemplatePicker() {
     preview.hidden = !menu;
     previewEmpty.hidden = Boolean(menu);
     saveDraft.hidden = !menu; // 保存するものがまだ無い（ログ #59）
-    if (menu) {
-      next.setAttribute('href', '#s4');
-      next.removeAttribute('aria-disabled');
-    } else {
-      next.removeAttribute('href');
-      next.setAttribute('aria-disabled', 'true');
-    }
+    toEdit.hidden = !isPicking;
+    toEdit.disabled = !menu; // 選ぶまでは押せない
+    next.hidden = isPicking;
 
     for (const chip of chips) {
       chip.setAttribute('aria-pressed', String(chip.dataset.industry === industry));
@@ -122,8 +139,7 @@ export function initTemplatePicker() {
 
     cards.forEach((card, index) => {
       card.hidden = index >= FIRST_COUNT && !view.isExpanded;
-      const isSelected = Boolean(menu) && menu.source.industry === industry && isChoiceOf(menu, TEMPLATE_CHOICES[index]);
-      card.setAttribute('aria-pressed', String(isSelected));
+      card.setAttribute('aria-pressed', String(isSelected(menu, industry, TEMPLATE_CHOICES[index])));
     });
     more.setAttribute('aria-expanded', String(view.isExpanded));
     moreLabel.textContent = view.isExpanded ? '閉じる' : `もっと見る（全${TEMPLATE_CHOICES.length}種類）`;

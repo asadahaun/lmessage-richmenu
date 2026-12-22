@@ -187,7 +187,7 @@
                       <button type="button" class="c-button c-button--small p-template__more" aria-expanded="false" aria-controls="s2-template-list" data-template-more><span data-template-more-label>もっと見る（全12種類）</span><svg class="c-icon c-icon--sm p-template__more-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg></button>
                     </div>
                   </section>
-                  <p class="p-template__wait" data-template-wait>テンプレートを選ぶと、ここで文字・色・アイコンを変えられます</p>
+                  <p class="p-template__wait" data-template-wait>テンプレートを選んで「次へ」を押すと、文字・色・アイコンを変えられます</p>
                 </div>
 
                 <div class="p-edit" data-edit-body>
@@ -367,7 +367,8 @@
             <div class="l-editor__actions">
               <button type="button" class="c-button" data-save-draft>下書き保存</button>
               <button type="button" class="c-button" data-s2-back><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-left"></use></svg>戻る</button>
-              <a class="c-button c-button--primary" href="#s4" data-s2-next>次へ<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></a>
+              <button type="button" class="c-button c-button--primary" data-s2-to-edit disabled>次へ<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></button>
+              <a class="c-button c-button--primary" href="#s4" data-s2-next hidden>次へ<svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-right"></use></svg></a>
             </div>
           </footer>
         </section>
