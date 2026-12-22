@@ -17,9 +17,12 @@ export function initIconDialog() {
   const panel = dialog.querySelector('[data-icon-panel]');
   const status = dialog.querySelector('[data-icon-status]');
   const query = dialog.querySelector('[data-icon-query]');
+  const drop = dialog.querySelector('[data-icon-drop]'); // アップロードのタブで、まだ画像が無いときのドロップ枠
+  const addTile = document.getElementById('tpl-icon-add').content.firstElementChild.cloneNode(true); // 画像があるときの先頭の「＋ 追加」
 
   // モーダルの中だけの下書き。「このアイコンにする」を押すまでメニューには当てない
   const draft = { target: 0, choice: null, tab: 'suggest' };
+  let uploadError = ''; // 入れられない形式のファイルを入れたときの知らせ
 
   window.addEventListener('routechange', (event) => {
     if (event.detail.id !== 's3') return;
@@ -29,10 +32,12 @@ export function initIconDialog() {
     draft.choice = area.image ? uploadIdOf(area.image) : area.icon;
     const isHead = area.kind === 'head';
     draft.tab = isHead ? 'industry' : 'suggest';
+    uploadError = '';
     query.value = '';
 
     const name = partName(menu, draft.target);
     const words = area.sub || name;
+    dialog.querySelector('[data-icon-heading]').textContent = isHead ? 'アイコン・ロゴを選ぶ' : 'アイコンを選ぶ'; // 看板はロゴも入れる（ログ #108）
     dialog.querySelector('[data-icon-target]').textContent = isHead ? `${name}「${area.label}」` : `「${name}${area.sub ? `（${area.sub}）` : ''}」`;
     tabs[0].textContent = `「${words}」に合うもの`;
     tabs[0].hidden = isHead; // 看板の文言は店名なので、言葉からは候補を出せない
@@ -86,20 +91,25 @@ export function initIconDialog() {
       }
       return option;
     });
-    grid.replaceChildren(legend, ...options);
+    // アップロードのタブ：まだ無いときは一覧の場所いっぱいのドロップ枠、あるときは先頭に「＋ 追加」（ログ #108）
+    const isUploads = draft.tab === 'uploads' && !searching;
+    drop.hidden = !isUploads || ids.length > 0;
+    grid.hidden = !drop.hidden;
+    grid.replaceChildren(legend, ...(isUploads ? [addTile] : []), ...options);
 
     if (searching) {
       status.textContent = ids.length ? `「${query.value.trim()}」の検索結果：${ids.length}件` : `「${query.value.trim()}」に合うアイコンはありません。別の言葉で探すか、「すべて」から選んでください`;
-    } else if (draft.tab === 'uploads' && !ids.length) {
-      status.textContent = 'まだありません。「自分の画像をアップロード」から追加できます（SVG・PNG）';
+    } else if (uploadError) {
+      status.textContent = uploadError;
     } else {
       status.textContent = '';
     }
   }
 
   // ---------- 操作 ----------
+  // 一覧の選択肢（ラジオ）だけを受ける。先頭の「＋ 追加」のファイルの入力欄の change も一覧を通るため（ログ #108）
   grid.addEventListener('change', (event) => {
-    draft.choice = event.target.value;
+    if (event.target.type === 'radio') draft.choice = event.target.value;
   });
 
   // 検索：日本語の変換中（「こ」→「クーポン」の途中）は探さない。決まったとき（compositionend）に探す（ログ #106）
@@ -111,6 +121,7 @@ export function initIconDialog() {
   // タブ：クリックと左右の矢印キーで切り替える（WAI-ARIA のタブの作法）
   const selectTab = (tab) => {
     draft.tab = tab.dataset.tab;
+    uploadError = '';
     query.value = '';
     render();
     tab.focus();
@@ -126,19 +137,45 @@ export function initIconDialog() {
     });
   }
 
-  // 自分の画像：アップロード済みに足して、そのまま選んだ状態にする
-  dialog.querySelector('[data-icon-upload]').addEventListener('change', (event) => {
-    const [file] = event.target.files;
-    if (!file) return;
-    const upload = { id: `upload-${Date.now()}`, url: URL.createObjectURL(file), name: file.name };
-    update((state) => {
-      state.uploads.push(upload);
-    });
-    draft.choice = upload.id;
+  // 自分の画像：アップロードに足して、最後に入れたものを選んだ状態にする。ドロップ枠・「＋ 追加」・一覧の場所へのドロップのどれからでも入る（ログ #108）
+  const TYPES = new Set(['image/png', 'image/jpeg', 'image/svg+xml']);
+  function addUploads(files) {
+    const images = [...files].filter((file) => TYPES.has(file.type));
+    uploadError = images.length === files.length ? '' : '入れられるのは .png .jpg .svg の画像です';
+    if (images.length) {
+      const added = images.map((file, index) => ({ id: `upload-${Date.now()}-${index}`, url: URL.createObjectURL(file), name: file.name }));
+      update((state) => {
+        state.uploads.push(...added);
+      });
+      draft.choice = added.at(-1).id;
+    }
     draft.tab = 'uploads';
     query.value = '';
-    event.target.value = '';
     render();
+  }
+  for (const input of [drop, addTile].map((el) => el.querySelector('[data-icon-upload]'))) {
+    input.addEventListener('change', () => {
+      if (input.files.length) addUploads(input.files);
+      input.value = '';
+    });
+  }
+
+  // 一覧の場所のどこにドロップしても入れる（アップロードのタブのとき）。ドラッグ中は枠を緑にする。
+  // ファイルの入力欄の上に落としたときは、ブラウザがその欄に入れる（change で受ける）ので、ここでは何もしない
+  const isUploadTab = () => draft.tab === 'uploads' && !query.value.trim();
+  panel.addEventListener('dragover', (event) => {
+    if (!isUploadTab()) return;
+    event.preventDefault();
+    panel.setAttribute('data-dragging', '');
+  });
+  panel.addEventListener('dragleave', (event) => {
+    if (!panel.contains(event.relatedTarget)) panel.removeAttribute('data-dragging');
+  });
+  panel.addEventListener('drop', (event) => {
+    panel.removeAttribute('data-dragging');
+    if (!isUploadTab() || event.target.matches('input[type="file"]')) return;
+    event.preventDefault();
+    addUploads(event.dataTransfer.files);
   });
 
   // 確定：対象の部品にアイコンを当てる

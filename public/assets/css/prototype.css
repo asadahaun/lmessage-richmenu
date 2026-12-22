@@ -828,30 +828,6 @@
     font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 
-  .p-logo {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .p-logo__preview {
-    display: grid;
-    place-items: center;
-    width: 72px;
-    height: var(--control-h-md);
-    border: var(--border-w) dashed var(--color-text-disabled);
-    border-radius: var(--radius-sm);
-    color: var(--color-text-sub);
-    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
-  }
-
-  .p-logo__img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-
   /* アイコンの欄：大きく出したアイコンそのものを押すと S3 が開く。右上の「×」で外す（ログ #105）。
      「×」は、乗せたときとキーボードで選んだときに出す（タッチでも押せるよう、外す手段を乗せたときだけにしない） */
   .p-icon-tile {
@@ -965,6 +941,19 @@
     display: none;
   }
 
+  /* アップロードのタブ：まだ画像が無いときは、一覧の場所いっぱいをドロップ枠にする（ログ #108） */
+  .p-icon-drop {
+    flex: 1;
+    align-content: center;
+  }
+
+  /* 一覧の場所に画像をドラッグしている間は、枠を緑にする */
+  .p-icon-panel[data-dragging] {
+    border-radius: var(--radius-md);
+    outline: var(--border-w-strong) dashed var(--color-main);
+    outline-offset: var(--space-1);
+  }
+
   .p-icon-grid {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1014,6 +1003,15 @@
   .p-icon-option__input {
     position: absolute;
     opacity: 0;
+  }
+
+  /* 画像があるときの先頭の「＋ 追加」：点線の四角 */
+  .p-icon-add {
+    align-content: center;
+    gap: var(--space-1);
+    border-style: dashed;
+    color: var(--color-text-sub);
+    font: var(--font-weight-regular) var(--text-optional-size) / var(--text-optional-lh) var(--font-family);
   }
 
   .p-icon-option__icon,

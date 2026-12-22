@@ -173,26 +173,13 @@ export function initEditScreen() {
     }));
   }
 
-  // ロゴ：選んだ画像をその場で看板に出す（保存はしない）
-  screen.querySelector('[data-logo-input]').addEventListener('change', (event) => {
-    const [file] = event.target.files;
-    if (!file) return;
-    editArea((area) => {
-      area.image = URL.createObjectURL(file);
-    });
-    event.target.value = '';
-  });
-  screen.querySelector('[data-logo-remove]').addEventListener('click', () => editArea((area) => {
-    area.image = null;
-  }));
-
-  // アイコンの「×」：アイコンを外す（看板は店名だけ、ボタンは文字だけになる。ボタンは自分の画像も外す。ログ #105）。
+  // アイコンの「×」：アイコンとロゴ（自分の画像）を外す（看板は店名だけ、ボタンは文字だけになる。ログ #105・#108）。
   // 押した「×」は消えるので、アイコンの欄に戻す
   for (const remove of screen.querySelectorAll('[data-icon-remove]')) {
     remove.addEventListener('click', () => {
       editArea((area) => {
         area.icon = null;
-        if (area.kind === 'button') area.image = null;
+        area.image = null;
       });
       remove.closest('.p-icon-tile').querySelector('[data-icon-current]').focus();
     });
@@ -309,22 +296,12 @@ function fillPanel(panel, menu, area, title) {
     setText(panel.querySelector(`[data-range-value="${range.dataset.range}"]`), value);
   }
 
-  if (area.kind === 'head') {
-    const img = panel.querySelector('[data-logo-img]');
-    img.hidden = !area.image;
-    if (area.image) img.src = area.image;
-    panel.querySelector('[data-logo-empty]').hidden = Boolean(area.image);
-    panel.querySelector('[data-logo-remove]').hidden = !area.image;
-    panel.querySelector('[data-icon-row]').hidden = Boolean(area.image);
-  } else {
-    setText(panel.querySelector('[data-button-title]'), title);
-  }
+  if (area.kind !== 'head') setText(panel.querySelector('[data-button-title]'), title);
   // アイコンの色は、アイコンを出しているときだけ（ロゴや自分の画像は色を変えられない）
   panel.querySelector('[data-icon-color-row]').hidden = Boolean(area.image) || !area.icon;
 
-  // アイコンの欄：今のアイコン（看板とボタンで共通）。押すと S3、無いときは「＋」（ログ #105）
-  // 看板の画像はロゴなので、アイコンの欄には出さない（ロゴがあるときは欄ごと隠す）
-  const ownImage = area.kind === 'head' ? null : area.image;
+  // アイコンの欄：今のアイコンか画像（看板ではロゴ）。看板とボタンで共通。押すと S3、無いときは「＋」（ログ #105・#108）
+  const ownImage = area.image;
   const hasIcon = Boolean(ownImage) || Boolean(area.icon);
   const current = panel.querySelector('[data-icon-current]');
   const svg = current.querySelector('.p-icon-tile__icon');
@@ -335,7 +312,8 @@ function fillPanel(panel, menu, area, title) {
   if (ownImage) setAttr(img, 'src', ownImage);
   current.querySelector('.p-icon-tile__add').toggleAttribute('hidden', hasIcon);
   current.dataset.empty = String(!hasIcon);
-  current.setAttribute('aria-label', hasIcon ? `アイコンを変える（今は${iconLabel(ownImage, area.icon)}）` : 'アイコンを選ぶ');
+  const what = area.kind === 'head' ? 'アイコン・ロゴ' : 'アイコン';
+  current.setAttribute('aria-label', hasIcon ? `${what}を変える（今は${iconLabel(ownImage, area.icon)}）` : `${what}を選ぶ`);
   panel.querySelector('[data-icon-remove]').hidden = !hasIcon;
 }
 

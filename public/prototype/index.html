@@ -221,22 +221,13 @@
                 <!-- 看板 -->
                 <section class="p-part-panel" data-part-panel="head" aria-labelledby="s2-head-title" hidden>
                   <h3 class="p-part-panel__title" id="s2-head-title">看板</h3>
-                  <!-- ロゴがあるときは、看板にはロゴだけが出るので隠す（s2-edit.js）。
-                       アイコンを押すとアイコンを選ぶモーダル（S3）、乗せるかフォーカスすると右上に「×」が出て外せる（ログ #105） -->
-                  <div class="p-part-panel__row" data-icon-row>
-                    <p class="p-part-panel__label" id="s2-head-icon-label">アイコン</p>
+                  <!-- アイコンとロゴは1つの欄（ログ #108）。押すとアイコンを選ぶモーダル（S3）で、ロゴはそのアップロードのタブから入れる。
+                       乗せるかフォーカスすると右上に「×」が出て外せる（ログ #105） -->
+                  <div class="p-part-panel__row">
+                    <p class="p-part-panel__label" id="s2-head-icon-label">アイコン・ロゴ</p>
                     <div class="p-icon-tile">
                       <a class="p-icon-tile__button" href="#s3" aria-describedby="s2-head-icon-label" data-icon-current><svg class="p-icon-tile__icon" aria-hidden="true"><use href=""></use></svg><img class="p-icon-tile__img" alt="" hidden><svg class="c-icon p-icon-tile__add" aria-hidden="true" hidden><use href="../assets/icons/sprite.svg#plus"></use></svg></a>
                       <button type="button" class="p-icon-tile__remove" aria-label="アイコンを外す" data-icon-remove><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg></button>
-                    </div>
-                  </div>
-                  <div class="p-part-panel__row">
-                    <p class="p-part-panel__label" id="s2-logo">ロゴ</p>
-                    <div class="p-logo">
-                      <span class="p-logo__preview"><img class="p-logo__img" data-logo-img alt="" hidden><span data-logo-empty>LOGO</span></span>
-                      <label class="c-button c-button--small c-file-button"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#upload"></use></svg>画像をアップロード<input class="c-file-button__input" type="file" accept="image/png,image/jpeg" data-logo-input aria-describedby="s2-logo-note"></label>
-                      <button type="button" class="c-button c-button--small" data-logo-remove hidden>ロゴを外す</button>
-                      <p class="p-panel-section__note" id="s2-logo-note">.png .jpg（背景透過可）。ロゴを入れると看板のアイコンと入れ替わります</p>
                     </div>
                   </div>
                   <div class="c-field">
@@ -764,7 +755,7 @@
 
 <dialog class="c-modal c-modal--large" id="screen-s3" data-screen="アイコンを選ぶ" aria-labelledby="s3-title">
   <div class="c-modal__header">
-    <h2 class="c-modal__title" id="s3-title">アイコンを選ぶ：<span data-icon-target></span></h2>
+    <h2 class="c-modal__title" id="s3-title"><span data-icon-heading>アイコンを選ぶ</span>：<span data-icon-target></span></h2>
     <form method="dialog"><button class="c-modal__close" aria-label="閉じる"><svg class="c-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg></button></form>
   </div>
   <div class="c-modal__body p-icon-body">
@@ -773,16 +764,22 @@
         <svg class="c-icon c-icon--sm p-icon-search__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#search"></use></svg>
         <input class="c-input p-icon-search__input" type="search" placeholder="日本語で検索（例：予約、カット、クーポン）" aria-label="アイコンを日本語で検索" data-icon-query autofocus>
       </div>
-      <label class="c-button c-button--small c-file-button"><svg class="c-icon c-icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#upload"></use></svg>自分の画像をアップロード<input class="c-file-button__input" type="file" accept="image/png,image/svg+xml" data-icon-upload></label>
     </div>
     <div class="c-tabs" role="tablist" aria-label="アイコンの絞り込み" data-icon-tabs>
       <button type="button" class="c-tabs__tab" role="tab" id="s3-tab-suggest" aria-controls="s3-icon-panel" aria-selected="true" data-tab="suggest"></button>
       <button type="button" class="c-tabs__tab" role="tab" id="s3-tab-industry" aria-controls="s3-icon-panel" aria-selected="false" tabindex="-1" data-tab="industry"></button>
       <button type="button" class="c-tabs__tab" role="tab" id="s3-tab-all" aria-controls="s3-icon-panel" aria-selected="false" tabindex="-1" data-tab="all">すべて</button>
-      <button type="button" class="c-tabs__tab" role="tab" id="s3-tab-uploads" aria-controls="s3-icon-panel" aria-selected="false" tabindex="-1" data-tab="uploads">アップロード済み</button>
+      <button type="button" class="c-tabs__tab" role="tab" id="s3-tab-uploads" aria-controls="s3-icon-panel" aria-selected="false" tabindex="-1" data-tab="uploads">アップロード</button>
     </div>
     <div class="p-icon-panel" id="s3-icon-panel" role="tabpanel" aria-labelledby="s3-tab-suggest" data-icon-panel>
       <p class="p-icon-panel__status" role="status" data-icon-status></p>
+      <!-- アップロードのタブで、まだ画像が無いとき。一覧の場所いっぱいに出す（ログ #108） -->
+      <label class="c-file-button p-upload__drop p-icon-drop" data-icon-drop hidden>
+        <svg class="c-icon c-icon--lg p-upload__drop-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#upload"></use></svg>
+        <span><span class="p-upload__drop-link">クリック</span>またはファイルをドラッグ＆ドロップ</span>
+        <span class="p-upload__drop-note">ファイル形式：.png .jpg .svg（背景透過可）。看板のロゴにも使えます</span>
+        <input class="c-file-button__input" type="file" accept="image/png,image/jpeg,image/svg+xml" aria-label="アイコンやロゴの画像を選ぶ（クリックまたはドラッグ＆ドロップ）" data-icon-upload>
+      </label>
       <fieldset class="p-icon-grid" data-icon-grid>
         <legend class="p-icon-grid__legend">アイコン</legend>
       </fieldset>
@@ -934,6 +931,11 @@
       <span class="p-menu__sub"></span>
     </span>
   </span>
+</template>
+
+<!-- アイコンを選ぶモーダルの、アップロードのタブの先頭の「＋ 追加」（s3-icon.js。ログ #108） -->
+<template id="tpl-icon-add">
+  <label class="c-file-button p-icon-option p-icon-add"><svg class="c-icon c-icon--lg" aria-hidden="true"><use href="../assets/icons/sprite.svg#plus"></use></svg><span>追加</span><input class="c-file-button__input" type="file" accept="image/png,image/jpeg,image/svg+xml" aria-label="画像を追加" data-icon-upload></label>
 </template>
 
 <template id="tpl-icon-option">
