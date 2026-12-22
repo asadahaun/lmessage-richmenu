@@ -1,7 +1,7 @@
 # 公開手順（GitHub → Cloudflare Pages）
 
 ## 1. GitHub
-1. このフォルダをGitHubに新しいリポジトリとして作り、pushします。審査員が見るので公開（Public）にします。
+1. このフォルダをGitHubに新しいリポジトリとして作り、pushします。読む人が見られるように公開（Public）にします。
 2. 最初のコミットには、仕様と記録（`docs/`、`CLAUDE.md`、`README.md`、`tokens.css`）だけを入れます。そのあとの実装は画面ごとにコミットします。こうすると、「仕様を決めてから実装した」流れが履歴に残ります。
 
 ## 2. Cloudflare Pages
