@@ -63,6 +63,49 @@
     cursor: pointer;
   }
 
+  /* 状態が変わったときの色の変化を、パキッと切り替えずにふわっとさせる（ログ #130）。
+     押せるものと入力欄の、色・地・枠・影だけ。大きさや位置は動かさない（レイアウトがずれて見えるため）。
+     :where で詳しさを0にしているので、部品が自分の transition を書けばそちらが勝つ。動きを減らす設定では0秒（tokens.css） */
+  :where(a, button, input, select, textarea, summary, label, [role="tab"], [tabindex]) {
+    transition-property: color, background-color, border-color, box-shadow, outline-color, opacity, text-decoration-color;
+    transition-duration: var(--dur-base);
+    transition-timing-function: var(--ease);
+  }
+
+  /* ポップアップ（popover）とモーダル（dialog）は、開くときと閉じるときに薄く出し入れする。
+     閉じているときの非表示はブラウザのまま（display は書かず、allow-discrete で消えるのを待たせるだけ） */
+  :where([popover], dialog) {
+    opacity: 0;
+    transition-property: opacity, overlay, display;
+    transition-duration: var(--dur-fast);
+    transition-timing-function: var(--ease);
+    transition-behavior: allow-discrete;
+  }
+
+  :where([popover]:popover-open, dialog[open]) {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  :where(dialog)::backdrop {
+    opacity: 0;
+    transition-property: opacity, overlay, display;
+    transition-duration: var(--dur-fast);
+    transition-timing-function: var(--ease);
+    transition-behavior: allow-discrete;
+  }
+
+  :where(dialog[open])::backdrop {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
   /* テキストリンク：#5799db は白地で 3.01:1 のため、色だけに頼らず必ず下線を付ける（05の2章） */
   a {
     color: var(--color-link);
