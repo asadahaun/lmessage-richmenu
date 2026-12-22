@@ -131,20 +131,26 @@
         <nav class="l-editor__steps" aria-label="編集のステップ">
           <ol class="c-stepper__list" role="list">
             <li class="c-stepper__item" data-step="1">
-              <a class="c-stepper__link" data-target="#s2">
+              <a class="c-stepper__link" data-target="#s2" data-s2-view="pick">
                 <span class="c-stepper__num"><span class="c-stepper__digit">1</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
-                <span class="c-stepper__label">画像設定</span>
+                <span class="c-stepper__label" data-upload-label="画像をアップロード">テンプレートを選ぶ</span>
               </a>
             </li>
             <li class="c-stepper__item" data-step="2">
-              <a class="c-stepper__link" data-target="#s4">
+              <a class="c-stepper__link" data-target="#s2" data-s2-view="edit">
                 <span class="c-stepper__num"><span class="c-stepper__digit">2</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
-                <span class="c-stepper__label">タップエリアとアクション</span>
+                <span class="c-stepper__label">文字・色・アイコンの編集</span>
               </a>
             </li>
             <li class="c-stepper__item" data-step="3">
-              <a class="c-stepper__link" data-target="#s5">
+              <a class="c-stepper__link" data-target="#s4">
                 <span class="c-stepper__num"><span class="c-stepper__digit">3</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
+                <span class="c-stepper__label">タップエリアとアクション</span>
+              </a>
+            </li>
+            <li class="c-stepper__item" data-step="4">
+              <a class="c-stepper__link" data-target="#s5">
+                <span class="c-stepper__num"><span class="c-stepper__digit">4</span><svg class="c-icon c-icon--sm c-stepper__check" aria-hidden="true"><use href="../assets/icons/sprite.svg#check"></use></svg></span>
                 <span class="c-stepper__label">詳細設定</span>
               </a>
             </li>
@@ -153,7 +159,8 @@
 
         <!-- S2 テンプレートを選ぶ・文字・色・ロゴを編集。作り方は S1 のポップアップで選ぶので、切り替えは置かない（ログ #86） -->
         <section class="l-editor__card" id="screen-s2" data-screen="文字・色・ロゴを編集" hidden aria-labelledby="s2-title">
-          <h2 class="l-editor__head" id="s2-title" tabindex="-1">STEP① リッチメニュー画像</h2>
+          <!-- 見出しは、一覧なら STEP①、編集の欄なら STEP②（s2-template.js。ログ #101） -->
+          <h2 class="l-editor__head" id="s2-title" tabindex="-1"><span data-s2-head="pick">STEP① リッチメニュー画像</span><span data-s2-head="edit" hidden>STEP② 文字・色・アイコンの編集</span></h2>
           <div class="l-editor__body">
             <div class="p-workspace">
               <div class="p-workspace__preview">
@@ -342,7 +349,7 @@
 
         <!-- S4 タップエリアとアクション -->
         <section class="l-editor__card" id="screen-s4" data-screen="タップエリアとアクション" hidden aria-labelledby="s4-title">
-          <h2 class="l-editor__head" id="s4-title" tabindex="-1">STEP② タップ時アクションの設定</h2>
+          <h2 class="l-editor__head" id="s4-title" tabindex="-1">STEP③ タップ時アクションの設定</h2>
           <div class="l-editor__body">
             <div class="p-workspace">
               <div class="p-workspace__preview">
@@ -436,7 +443,7 @@
 
         <!-- S5 詳細設定 -->
         <section class="l-editor__card" id="screen-s5" data-screen="詳細設定" hidden aria-labelledby="s5-title">
-          <h2 class="l-editor__head" id="s5-title" tabindex="-1">STEP③ 詳細設定</h2>
+          <h2 class="l-editor__head" id="s5-title" tabindex="-1">STEP④ 詳細設定</h2>
           <div class="l-editor__body">
             <div class="p-workspace">
               <div class="p-workspace__preview">
@@ -473,7 +480,7 @@
                       <p class="c-notice__title" data-check-unset-title></p>
                       <p class="c-notice__text" data-check-unset-text></p>
                     </div>
-                    <a class="c-button c-button--small" href="#s4" data-go-unset>STEP②で設定する</a>
+                    <a class="c-button c-button--small" href="#s4" data-go-unset>STEP③で設定する</a>
                   </div>
                   <div class="c-notice c-notice--success" data-check="ok" hidden>
                     <svg class="c-icon c-notice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-check"></use></svg>
@@ -781,7 +788,7 @@
     </ul>
   </div>
   <div class="c-modal__footer">
-    <a class="c-button" href="#s4" data-go-unset>STEP②に戻って設定する</a>
+    <a class="c-button" href="#s4" data-go-unset>STEP③に戻って設定する</a>
     <form method="dialog" data-confirm-cancel><button class="c-button">キャンセル</button></form>
     <a class="c-button c-button--primary" href="#s7" data-publish-confirm>このまま表示する</a>
   </div>

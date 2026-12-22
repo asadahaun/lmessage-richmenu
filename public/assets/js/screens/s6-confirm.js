@@ -20,12 +20,12 @@ export function initConfirmDialog() {
     unsetItem.hidden = unset.length === 0;
     unsetItem.textContent = `${unsetLabel}はアクションが未設定です。タップしても何も起きません。`;
 
-    // 未設定があれば STEP② に戻れるようにし、なければ「キャンセル」だけにする
+    // 未設定があれば STEP③ に戻れるようにし、なければ「キャンセル」だけにする
     backLink.hidden = unset.length === 0;
     cancelForm.hidden = unset.length > 0;
   });
 
-  // 確認を開いた履歴を、行き先で置きかえる。進んだあとにブラウザで戻っても、確認がまた開かず STEP③ に戻る（ログ #68）
+  // 確認を開いた履歴を、行き先で置きかえる。進んだあとにブラウザで戻っても、確認がまた開かず STEP④ に戻る（ログ #68）
   for (const link of dialog.querySelectorAll('.c-modal__footer a')) {
     link.addEventListener('click', (event) => {
       event.preventDefault();

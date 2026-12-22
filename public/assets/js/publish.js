@@ -38,7 +38,7 @@ export function publish() {
   });
 }
 
-// 「STEP②で設定する」「STEP②に戻って設定する」：S4 を最初の未設定のエリアを選んだ状態で開く
+// 「STEP③で設定する」「STEP③に戻って設定する」：S4 を最初の未設定のエリアを選んだ状態で開く
 export function initGoToUnset() {
   document.addEventListener('click', (event) => {
     if (!event.target.closest('[data-go-unset]')) return;

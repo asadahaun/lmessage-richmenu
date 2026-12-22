@@ -2,9 +2,10 @@
 // カードを押すと選ぶだけ：チェックが付いて左のプレビューに映り、一覧は開いたまま。見比べてから決められる。
 // 選ぶまでフッターの「次へ」は押せず、「次へ」で一覧をたたんで編集の欄を出す。
 // 編集中にフッターの「戻る」を押すと一覧をまた開き、一覧で押すと新規作成のポップアップ（#s1）に戻る（ログ #98）。
-// 編集の欄そのものは s2-edit.js が描く
+// 一覧はステップの 1、編集の欄はステップの 2（見出しも STEP①・STEP②。ログ #101）。編集の欄そのものは s2-edit.js が描く
 import { renderMenu } from '../preview.js';
 import { chooseTemplate, getState, setState, subscribe } from '../state.js';
+import { setTemplateView } from '../stepper.js';
 import { buildChoice, isChoiceOf, LAYOUT_NAMES, LAYOUT_NOTES, TEMPLATE_CHOICES } from '../templates.js';
 
 const FIRST_COUNT = 3; // 「もっと見る」を押す前に見せる数
@@ -22,13 +23,16 @@ export function initTemplatePicker() {
   const chips = screen.querySelectorAll('[data-industry]');
   const preview = screen.querySelector('[data-preview-menu]');
   const previewEmpty = screen.querySelector('[data-preview-empty]');
-  const next = screen.querySelector('[data-s2-next]'); // 編集の欄から STEP② へ
+  const next = screen.querySelector('[data-s2-next]'); // 編集の欄から STEP③ へ
   const toEdit = screen.querySelector('[data-s2-to-edit]'); // 一覧から編集の欄へ
   const saveDraft = screen.querySelector('[data-save-draft]');
+  const title = screen.querySelector('#s2-title');
+  const heads = screen.querySelectorAll('[data-s2-head]');
 
   // 画面の上だけの状態：一覧を出しているか（まだ選んでいないときは、いつも一覧）、「もっと見る」で12種類を出しているか
   const view = { isPicking: false, isExpanded: false };
   let lastRoute = null; // 前に開いていた画面。新規作成のポップアップから来たときは一覧から始める
+  let pendingView = null; // ほかの画面から左のステップの 1・2 を押したとき、S2 で出す方
 
   // 12枚のカード（<template> を複製し、文言だけを入れる）
   const cardTemplate = document.getElementById('tpl-template-card');
@@ -77,6 +81,25 @@ export function initTemplatePicker() {
     chip.addEventListener('click', () => setState({ industry: chip.dataset.industry }));
   }
 
+  // 左のステップの 1（一覧）・2（編集の欄）：どちらも #s2 なので、S2 にいるときはハッシュを変えずに切り替える
+  function showView(name) {
+    if (name === 'edit' && getState().menu) closePicking();
+    else openPicking();
+  }
+  for (const link of document.querySelectorAll('.c-stepper__link[data-s2-view]')) {
+    link.addEventListener('click', (event) => {
+      if (!link.hasAttribute('href')) return; // まだ開いていないステップ
+      if (location.hash !== '#s2') {
+        pendingView = link.dataset.s2View;
+        return;
+      }
+      event.preventDefault();
+      showView(link.dataset.s2View);
+      render(getState());
+      title.focus(); // 画面を切り替えたときと同じく、見出しに移す
+    });
+  }
+
   more.addEventListener('click', () => {
     view.isExpanded = !view.isExpanded;
     render(getState());
@@ -94,13 +117,16 @@ export function initTemplatePicker() {
     (cards[selectedIndex(menu)] ?? cards[0]).focus();
   });
 
-  // S2 に入ったとき：新規作成のポップアップから来たなら一覧、ほかの画面（STEP② や、#s2 を直接開いたとき）からなら編集の欄
+  // S2 に入ったとき：新規作成のポップアップから来たなら一覧、ほかの画面（STEP③ や、#s2 を直接開いたとき）からなら編集の欄
   window.addEventListener('routechange', (event) => {
     const { id } = event.detail;
     const from = lastRoute;
     lastRoute = id;
     if (id !== 's2' || STAY_ROUTES.has(from)) return;
-    if (from === 's1') {
+    if (pendingView) {
+      showView(pendingView);
+      pendingView = null;
+    } else if (from === 's1') {
       openPicking();
     } else {
       view.isPicking = false;
@@ -126,6 +152,10 @@ export function initTemplatePicker() {
     toEdit.hidden = !isPicking;
     toEdit.disabled = !menu; // 選ぶまでは押せない
     next.hidden = isPicking;
+    for (const head of heads) {
+      head.hidden = (head.dataset.s2Head === 'pick') !== isPicking;
+    }
+    setTemplateView(isPicking);
 
     for (const chip of chips) {
       chip.setAttribute('aria-pressed', String(chip.dataset.industry === industry));

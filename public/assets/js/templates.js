@@ -1,6 +1,6 @@
 // 業種別テンプレートのデータ（docs/04 の S1・S2）。
 // 色は tokens.css の --menu-color-* の名前（data-color の値）で持つ。インラインスタイルは使わない。
-// initial：そのエリアのおすすめ。'url' は「予約ページを開く（STEP②でURLを入れる）」、'suggest' は「STEP②でおすすめを表示」。
+// initial：そのエリアのおすすめ。'url' は「予約ページを開く（STEP③でURLを入れる）」、'suggest' は「STEP③でおすすめを表示」。
 // 送信先のテンプレートは決めない（新しいアカウントには送るものがまだないため。意思決定ログ #13）。
 // 業種と型の並びとラベルは index.html の S1 に書いてある。
 
@@ -183,7 +183,7 @@ export function applyPalette(menu, paletteId) {
   }
 }
 
-// 部品の名前（S2 のチップとパネルの見出し）。STEP② のエリアと同じ名前で呼ぶ（ログ #66）
+// 部品の名前（S2 のチップとパネルの見出し）。STEP③ のエリアと同じ名前で呼ぶ（ログ #66）
 export function partName(menu, part) {
   if (part === 'bg') return menu.layout === 'natural' ? '下段の背景' : '背景';
   return areaName(menu, part);

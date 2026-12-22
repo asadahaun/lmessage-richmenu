@@ -26,6 +26,6 @@ function sampleMenu({ id, name, folderId, date, layout, palette }, { edits, sett
   }
   return {
     id, name, folderId, created: date, updated: date, isDraft: false,
-    content: { industry: INDUSTRY, layout, name, menu, edits, settings, reachedStep: 3 },
+    content: { industry: INDUSTRY, layout, name, menu, edits, settings, reachedStep: 4 },
   };
 }

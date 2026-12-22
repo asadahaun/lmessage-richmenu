@@ -12,16 +12,17 @@ import { initConfirmDialog } from './screens/s6-confirm.js';
 import { initListScreen } from './screens/s7-list.js';
 import { initUploadScreen } from './screens/e0-upload.js';
 import { initGoToUnset } from './publish.js';
-import { getState, setState } from './state.js';
+import { setStepRoute } from './stepper.js';
 
-// screen：表示する <section>、step：左のステップ表示の現在地（編集画面以外は null）、dialog：上に開くモーダル
+// screen：表示する <section>、step：左のステップ表示の現在地（編集画面以外は null）、dialog：上に開くモーダル。
+// S2 は一覧なら 1、編集の欄なら 2 で、stepper.js が決める（ログ #101）
 const ROUTES = {
   s1: { screen: 's7', step: null, dialog: 's1' }, // 新規作成は一覧の上に開く（ログ #84）
   s2: { screen: 's2', step: 1 },
   s3: { screen: 's2', step: 1, dialog: 's3' },
-  s4: { screen: 's4', step: 2 },
-  s5: { screen: 's5', step: 3 },
-  s6: { screen: 's5', step: 3, dialog: 's6' },
+  s4: { screen: 's4', step: 3 },
+  s5: { screen: 's5', step: 4 },
+  s6: { screen: 's5', step: 4, dialog: 's6' },
   s7: { screen: 's7', step: null },
   // アップロードした画像で先に進む流れは無いので、先のステップには進めない（ログ #47）
   e0: { screen: 'e0', step: 1, isUpload: true },
@@ -33,7 +34,6 @@ const APP_TITLE = 'リッチメニュー 編集 | L Message 改善案プロト�
 const loadNotice = document.querySelector('[data-load-notice]');
 const editorView = document.getElementById('editor-view');
 const screens = document.querySelectorAll('section[data-screen]');
-const steps = document.querySelectorAll('.c-stepper__item');
 const dialogs = document.querySelectorAll('dialog[data-screen]');
 
 const currentId = () => location.hash.slice(1);
@@ -57,7 +57,7 @@ function render({ moveFocus }) {
     screen.hidden = routeIdOf(screen) !== route.screen;
   }
   editorView.hidden = route.step === null;
-  updateStepper(route);
+  setStepRoute(route);
 
   // 画面ごとの準備（S2 で編集中のメニューを用意する、S3 で対象のボタンを決める など）。
   // モーダルを開く前に知らせるので、開いたときには中身がそろっている
@@ -84,32 +84,6 @@ function render({ moveFocus }) {
   }
   previousRoute = route;
   loadNotice.hidden = true; // 最後まで画面を組み立てられたときだけ、読み込めないときのお知らせを隠す
-}
-
-// 現在のステップに aria-current を付け、一度開いたステップはクリックで行き来できるようにする（docs/04、ログ #67）
-function updateStepper({ step: current, isUpload }) {
-  if (current > getState().reachedStep) setState({ reachedStep: current });
-  const reached = isUpload ? current : getState().reachedStep;
-
-  for (const item of steps) {
-    const step = Number(item.dataset.step);
-    const link = item.querySelector('.c-stepper__link');
-    const isOpen = current !== null && step !== current && step <= reached;
-
-    if (step === current) {
-      link.setAttribute('aria-current', 'step');
-    } else {
-      link.removeAttribute('aria-current');
-    }
-    if (isOpen) {
-      link.setAttribute('href', link.dataset.target);
-    } else {
-      link.removeAttribute('href');
-    }
-    // いちばん先のステップは、開いただけで終えていないので、チェックではなく番号のまま見せる
-    const other = step < reached ? 'done' : 'open';
-    item.dataset.status = step === current ? 'current' : isOpen ? other : 'todo';
-  }
 }
 
 function updateDialogs(openId) {
