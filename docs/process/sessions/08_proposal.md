@@ -26,4 +26,4 @@
 - ガイドから外したフォントと色の理由を、提案ページに書いた（課題の要件にあるため）
 
 ## 残った課題
-- Cloudflare Pages に公開し、README の【URL】を埋める
+- なし（https://lmessage-richmenu-proposal.pages.dev/ に公開し、README にURLを書いた）

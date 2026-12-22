@@ -16,8 +16,8 @@
 ## 読む順番
 | 目的 | 場所 |
 |---|---|
-| 完成形を触る | 【URL】/prototype/ |
-| 提案の全体（テーマ選定・課題分析・提案内容・AI活用） | 【URL】/ |
+| 完成形を触る | [https://lmessage-richmenu-proposal.pages.dev/prototype/](https://lmessage-richmenu-proposal.pages.dev/prototype/) |
+| 提案の全体（テーマ選定・課題分析・提案内容・AI活用） | [https://lmessage-richmenu-proposal.pages.dev/](https://lmessage-richmenu-proposal.pages.dev/) |
 | AIへの指示と判断の経緯（主要プロンプト・意思決定ログ） | [docs/process/](docs/process/) |
 | 仕様 | [docs/04_spec-screens.md](docs/04_spec-screens.md) |
 | デザイン仕様（色・文字・余白） | [docs/05_design-system.md](docs/05_design-system.md) |
