@@ -38,7 +38,7 @@ export const TEMPLATES = [
     id: 'hair-salon', industry: 'salon', name: 'ヘアサロン', note: '写真＋ボタン4つ',
     layout: 'feature', photo: 'hair-salon', bg: 'beige', headStyle: 'plate', headPlace: 'bottom-start', font: { head: 'serif', label: 'serif' },
     areas: [
-      head('Hair Salon 7:00', '', null, look('white', 'cocoa')),
+      head('Hair Salon Lien', '', null, look('white', 'cocoa')),
       button('reserve', 'RESERVE', 'ご予約', 'calendar-check', look('cocoa', 'white')),
       button('menu', 'MENU', 'メニュー', 'book-open', look('white', 'cocoa')),
       button('style', 'STYLE', 'スタイル', 'scissors', look('white', 'cocoa')),
@@ -49,7 +49,7 @@ export const TEMPLATES = [
     id: 'nail-salon', industry: 'salon', name: 'ネイル', note: '写真＋ボタン3つ',
     layout: 'natural', photo: 'nail-salon', bg: 'kinari', headStyle: 'bare', headPlace: 'center', font: { head: 'script', label: 'serif' },
     areas: [
-      head('Nail Salon 7:00', 'NAIL & EYELASH', null, look('clear', 'white')),
+      head('Nail Salon Fleur', 'NAIL & EYELASH', null, look('clear', 'white')),
       button('menu', 'MENU', 'メニュー', 'book-open', look('white', 'rose-deep', { radius: 2 })),
       button('style', 'DESIGN', 'デザイン', 'sparkles', look('white', 'rose-deep', { radius: 2 })),
       button('coupon', 'COUPON', 'クーポン', 'ticket', look('white', 'rose-deep', { radius: 2 })),
@@ -59,7 +59,7 @@ export const TEMPLATES = [
     id: 'arch', industry: 'salon', name: 'アーチ', note: '写真＋ボタン4つ',
     layout: 'arch', photo: 'arch', bg: 'white', headStyle: 'plate', headPlace: 'bottom', font: { head: 'serif', label: 'serif' },
     areas: [
-      head('Salon 7:00', '', null, look('white', 'cocoa')),
+      head('Salon Calme', '', null, look('white', 'cocoa')),
       button('reserve', 'ご予約', '', 'calendar-check', look('taupe', 'white')),
       button('coupon', 'クーポン', '', 'ticket', look('white', 'cocoa')),
       button('menu', 'メニュー', '', 'book-open', look('white', 'cocoa')),
@@ -82,7 +82,7 @@ export const TEMPLATES = [
     id: 'atelier', industry: 'salon', name: 'アトリエ', note: '看板＋ボタン4つ',
     layout: 'feature', photo: null, bg: 'beige', deco: 'inset', font: { head: 'script', label: 'serif' },
     areas: [
-      head('Salon 7:00', 'BEAUTY SALON', null, look('beige', 'cocoa')),
+      head('Atelier Mio', 'BEAUTY SALON', null, look('beige', 'cocoa')),
       button('reserve', 'RESERVE', 'ご予約', 'calendar-check', look('cocoa', 'white', { border: 'white', borderWidth: 1 })),
       button('menu', 'MENU', 'メニュー', 'book-open', look('white', 'cocoa', { border: 'cocoa', borderWidth: 1 })),
       button('coupon', 'COUPON', 'クーポン', 'ticket', look('white', 'cocoa', { border: 'cocoa', borderWidth: 1 })),
@@ -106,7 +106,7 @@ export const TEMPLATES = [
     id: 'dessert-cafe', industry: 'restaurant', name: 'スイーツ', note: '写真＋ボタン3つ',
     layout: 'natural', photo: 'dessert-cafe', bg: 'beige', headStyle: 'plate', headPlace: 'bottom-start', font: { head: 'script', label: 'sans' },
     areas: [
-      head('Sweets 7:00', '', null, look('wine', 'white')),
+      head('Berry Parlor', '', null, look('wine', 'white')),
       button('menu', 'MENU', 'メニュー', 'book-open', look('white', 'wine', { radius: 1 })),
       button('takeout', 'TAKEOUT', 'テイクアウト', 'shopping-bag', look('white', 'wine', { radius: 1 })),
       button('access', 'ACCESS', 'アクセス', 'map-pin', look('white', 'wine', { radius: 1 })),
@@ -116,7 +116,7 @@ export const TEMPLATES = [
     id: 'curry-cafe', industry: 'restaurant', name: 'カレー', note: '写真＋ボタン3つ',
     layout: 'natural', photo: 'curry-cafe', bg: 'white', headStyle: 'bare', headPlace: 'start', font: { head: 'sans', label: 'sans' },
     areas: [
-      head('CURRY 7:00', 'スパイスカレーのお店', null, look('clear', 'white')),
+      head('CURRY TABI', 'スパイスカレーのお店', null, look('clear', 'white')),
       button('menu', 'MENU', 'メニュー', 'utensils', look('white', 'ink')),
       button('takeout', 'TAKEOUT', 'テイクアウト', 'shopping-bag', look('white', 'ink')),
       button('coupon', 'COUPON', 'クーポン', 'ticket', look('white', 'ink')),
@@ -126,7 +126,7 @@ export const TEMPLATES = [
     id: 'bakery', industry: 'restaurant', name: 'ベーカリー', note: '写真＋ボタン3つ',
     layout: 'natural', photo: 'bakery', bg: 'white', headStyle: 'plate', headPlace: 'center', font: { head: 'script', label: 'serif' },
     areas: [
-      head('Bakery 7:00', '', null, look('white', 'cocoa')),
+      head('Bakery Komugi', '', null, look('white', 'cocoa')),
       button('menu', 'MENU', 'メニュー', 'book-open', look('white', 'cocoa', { border: 'cocoa', borderWidth: 1 })),
       button('news', 'NEWS', 'お知らせ', 'bell', look('white', 'cocoa', { border: 'cocoa', borderWidth: 1 })),
       button('access', 'ACCESS', 'アクセス', 'map-pin', look('white', 'cocoa', { border: 'cocoa', borderWidth: 1 })),
