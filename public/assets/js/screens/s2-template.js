@@ -9,6 +9,7 @@ import { setTemplateView } from '../stepper.js';
 import { buildTemplate, isChoiceOf, TEMPLATES } from '../templates.js';
 
 const FIRST_COUNT = 3; // 「もっと見る」を押す前に見せる数
+const SHOW_ALL_MAX = 6; // この数までなら画面に収まるので、「もっと見る」を出さずに全部並べる（ログ #133）
 const STAY_ROUTES = new Set(['s2', 's3']); // アイコンを選ぶモーダル（S3）は S2 の上に開くので、閉じて戻っても今の欄のまま
 
 export function initTemplatePicker() {
@@ -150,10 +151,12 @@ export function initTemplatePicker() {
     for (const chip of chips) {
       chip.setAttribute('aria-pressed', String(chip.dataset.industry === industry));
     }
+    const showAll = countOf(industry) <= SHOW_ALL_MAX;
     cards.forEach((card, index) => {
-      card.hidden = TEMPLATES[index].industry !== industry || (orderOf(index) >= FIRST_COUNT && !view.isExpanded);
+      card.hidden = TEMPLATES[index].industry !== industry || (!showAll && orderOf(index) >= FIRST_COUNT && !view.isExpanded);
       card.setAttribute('aria-pressed', String(isSelected(menu, TEMPLATES[index].id)));
     });
+    more.closest('.p-template__actions').hidden = showAll;
     more.setAttribute('aria-expanded', String(view.isExpanded));
     moreLabel.textContent = view.isExpanded ? '閉じる' : `もっと見る（全${countOf(industry)}種類）`;
   }
