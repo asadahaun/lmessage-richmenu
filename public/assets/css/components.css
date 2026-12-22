@@ -135,9 +135,12 @@
     border-radius: var(--radius-sm);
     background: var(--color-white);
 
-    /* 05 は「main-weak のリング」だが白地ではほぼ見えないため、base.css の main-strong のリングを使う */
+    /* 今の管理画面と同じく、明るい緑の枠と、外にやわらかい緑の影を付ける。
+       base.css の濃い緑のリングは重ねない（枠とリングが二重に見えていた。ログ #99） */
     &:focus-visible {
-      border-color: var(--color-main);
+      border-color: var(--color-focus-field);
+      outline: none;
+      box-shadow: var(--shadow-focus-field);
     }
 
     &[aria-invalid="true"] {
